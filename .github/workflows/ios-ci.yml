@@ -26,7 +26,7 @@ jobs:
         run: |
           xcodebuild \
             -workspace "MUVI-iOS.xcworkspace" \
-            -scheme "Saphhire" \
+            -scheme "Sapphire" \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
