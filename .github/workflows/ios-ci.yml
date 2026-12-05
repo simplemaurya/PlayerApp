@@ -25,7 +25,7 @@ jobs:
       - name: Build iOS app
         run: |
           xcodebuild \
-            -project "MUVI-iOS.xcworkspace" \
+            -workspace "MUVI-iOS.xcworkspace" \
             -scheme "Saphhire" \
             -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
