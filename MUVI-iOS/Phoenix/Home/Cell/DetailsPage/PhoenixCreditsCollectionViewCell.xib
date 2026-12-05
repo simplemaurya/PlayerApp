@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22155" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22131"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell autoresizesSubviews="NO" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleAspectFill" reuseIdentifier="PhoenixCreditsCollectionViewCell" translatesAutoresizingMaskIntoConstraints="NO" id="gTV-IL-0wX" customClass="PhoenixCreditsCollectionViewCell" customModule="MuviOnyx" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="167" height="284"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="167" height="284"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Scarlett Johansson" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2MT-cJ-cGk">
+                        <rect key="frame" x="0.0" y="243.5" width="167" height="20.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Actor" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="PHY-6x-FxD">
+                        <rect key="frame" x="0.0" y="266" width="167" height="16"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="749" image="noimage.png" translatesAutoresizingMaskIntoConstraints="NO" id="ogM-M8-vis">
+                        <rect key="frame" x="0.0" y="0.0" width="167" height="238.5"/>
+                    </imageView>
+                </subviews>
+            </view>
+            <constraints>
+                <constraint firstItem="ogM-M8-vis" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="5mY-Bl-fuB"/>
+                <constraint firstItem="2MT-cJ-cGk" firstAttribute="top" secondItem="ogM-M8-vis" secondAttribute="bottom" constant="5" id="GWI-i4-qMv"/>
+                <constraint firstItem="PHY-6x-FxD" firstAttribute="leading" secondItem="2MT-cJ-cGk" secondAttribute="leading" id="Hjh-uf-Hkk"/>
+                <constraint firstAttribute="bottom" secondItem="PHY-6x-FxD" secondAttribute="bottom" constant="2" id="IyW-Tl-Rx3"/>
+                <constraint firstAttribute="trailing" secondItem="ogM-M8-vis" secondAttribute="trailing" id="MVz-me-9Fv"/>
+                <constraint firstItem="2MT-cJ-cGk" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="XtO-is-fxM"/>
+                <constraint firstItem="ogM-M8-vis" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="fRL-EH-3E6"/>
+                <constraint firstItem="PHY-6x-FxD" firstAttribute="top" secondItem="2MT-cJ-cGk" secondAttribute="bottom" constant="2" id="lrc-TD-F0z"/>
+                <constraint firstItem="PHY-6x-FxD" firstAttribute="trailing" secondItem="2MT-cJ-cGk" secondAttribute="trailing" id="n1p-cR-cLC"/>
+                <constraint firstAttribute="trailing" secondItem="2MT-cJ-cGk" secondAttribute="trailing" id="oPa-p9-yo2"/>
+            </constraints>
+            <size key="customSize" width="167" height="284"/>
+            <connections>
+                <outlet property="imgCredits" destination="ogM-M8-vis" id="s1g-qo-fb3"/>
+                <outlet property="lblCreditName" destination="2MT-cJ-cGk" id="vJN-lc-iOK"/>
+                <outlet property="lblCreditType" destination="PHY-6x-FxD" id="Wz7-tD-QVW"/>
+            </connections>
+            <point key="canvasLocation" x="222.46376811594206" y="131.25"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <image name="noimage.png" width="280" height="400"/>
+    </resources>
+</document>

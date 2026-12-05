@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="RaidenEpisodeListCollectionViewCell" id="gTV-IL-0wX" customClass="RaidenEpisodeListCollectionViewCell" customModule="AFG" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="226" height="179"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="226" height="179"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="4lm-EG-YT5">
+                        <rect key="frame" x="0.0" y="0.0" width="226" height="179"/>
+                    </imageView>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="749" image="overlay_grad" translatesAutoresizingMaskIntoConstraints="NO" id="pEo-O9-2lT">
+                        <rect key="frame" x="0.0" y="0.0" width="226" height="179"/>
+                    </imageView>
+                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillProportionally" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="ZuO-pT-Zrp">
+                        <rect key="frame" x="8" y="126.66666666666667" width="170" height="42.333333333333329"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Episode 1" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8sk-r7-l25">
+                                <rect key="frame" x="0.0" y="0.0" width="170" height="24"/>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Season 1  •  57min" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fuv-fP-ujs">
+                                <rect key="frame" x="0.0" y="28.999999999999982" width="170" height="13.333333333333332"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="11"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                    </stackView>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="wkY-3u-78n">
+                        <rect key="frame" x="0.0" y="0.0" width="226" height="179"/>
+                    </imageView>
+                    <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iLH-LK-G8P">
+                        <rect key="frame" x="5" y="5" width="40" height="20"/>
+                        <color key="backgroundColor" red="0.066666666669999999" green="0.5450980392" blue="0.65098039220000004" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="40" id="HP3-15-lUl"/>
+                            <constraint firstAttribute="height" constant="20" id="HyW-ky-Y8O"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                        <state key="normal" title="Free"/>
+                    </button>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Now Playing" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1Xm-Jg-ng3">
+                        <rect key="frame" x="66.333333333333314" y="79.333333333333329" width="93.666666666666686" height="20.333333333333329"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zL1-gx-sPb" customClass="MuviDownloadButton" customModule="AFG" customModuleProvider="target">
+                        <rect key="frame" x="188" y="142" width="30" height="27"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <color key="tintColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="27" id="4q8-Av-XQx"/>
+                            <constraint firstAttribute="width" constant="30" id="V5l-ma-CCd"/>
+                        </constraints>
+                    </view>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="zL1-gx-sPb" secondAttribute="trailing" constant="8" id="0p6-G7-Ur1"/>
+                <constraint firstItem="4lm-EG-YT5" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="2qd-LE-L0h"/>
+                <constraint firstItem="1Xm-Jg-ng3" firstAttribute="centerX" secondItem="gTV-IL-0wX" secondAttribute="centerX" id="3ZJ-Nf-csA"/>
+                <constraint firstAttribute="bottom" secondItem="ZuO-pT-Zrp" secondAttribute="bottom" constant="10" id="3rc-UI-B9w"/>
+                <constraint firstItem="ZuO-pT-Zrp" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="8" id="6oV-hK-lo7"/>
+                <constraint firstItem="zL1-gx-sPb" firstAttribute="leading" secondItem="ZuO-pT-Zrp" secondAttribute="trailing" constant="10" id="6xT-aY-0Zn"/>
+                <constraint firstItem="iLH-LK-G8P" firstAttribute="leading" secondItem="4lm-EG-YT5" secondAttribute="leading" constant="5" id="9bn-BA-yME"/>
+                <constraint firstAttribute="bottom" secondItem="zL1-gx-sPb" secondAttribute="bottom" constant="10" id="M2W-24-1Ug"/>
+                <constraint firstAttribute="bottom" secondItem="wkY-3u-78n" secondAttribute="bottom" id="SEv-K7-T7L"/>
+                <constraint firstItem="pEo-O9-2lT" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="SQc-RW-Mae"/>
+                <constraint firstItem="pEo-O9-2lT" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="XWR-sk-frf"/>
+                <constraint firstAttribute="bottom" secondItem="4lm-EG-YT5" secondAttribute="bottom" id="Z0V-aL-uTc"/>
+                <constraint firstAttribute="trailing" secondItem="4lm-EG-YT5" secondAttribute="trailing" id="d7e-jf-bN6"/>
+                <constraint firstAttribute="trailing" secondItem="wkY-3u-78n" secondAttribute="trailing" id="eaK-cx-zEn"/>
+                <constraint firstItem="4lm-EG-YT5" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="fNq-vv-qpQ"/>
+                <constraint firstItem="1Xm-Jg-ng3" firstAttribute="centerY" secondItem="gTV-IL-0wX" secondAttribute="centerY" id="gvk-X5-s6L"/>
+                <constraint firstItem="iLH-LK-G8P" firstAttribute="top" secondItem="4lm-EG-YT5" secondAttribute="top" constant="5" id="l0f-q5-IAt"/>
+                <constraint firstAttribute="trailing" secondItem="pEo-O9-2lT" secondAttribute="trailing" id="m8Y-bF-Spr"/>
+                <constraint firstItem="wkY-3u-78n" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="oVe-eZ-FrH"/>
+                <constraint firstItem="wkY-3u-78n" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="v4a-fX-h74"/>
+                <constraint firstAttribute="bottom" secondItem="pEo-O9-2lT" secondAttribute="bottom" id="vQD-dx-xH7"/>
+            </constraints>
+            <size key="customSize" width="226" height="179"/>
+            <connections>
+                <outlet property="contentPoster" destination="4lm-EG-YT5" id="Ggf-wp-3Um"/>
+                <outlet property="downloadButton" destination="zL1-gx-sPb" id="p2M-r4-32n"/>
+                <outlet property="downloadButtonLeading" destination="6xT-aY-0Zn" id="Ipr-Jt-MKG"/>
+                <outlet property="downloadButtonWidth" destination="V5l-ma-CCd" id="nXI-F8-2v6"/>
+                <outlet property="episodeName" destination="8sk-r7-l25" id="Hjt-5g-I2B"/>
+                <outlet property="episodeNameStackView" destination="ZuO-pT-Zrp" id="aU1-W1-a8g"/>
+                <outlet property="freeTag" destination="iLH-LK-G8P" id="W7n-Vr-72d"/>
+                <outlet property="nowPlayingLabel" destination="1Xm-Jg-ng3" id="7Zx-PA-KwD"/>
+                <outlet property="overlayGradient" destination="pEo-O9-2lT" id="Pl5-6e-vTP"/>
+                <outlet property="overlayNowPlaying" destination="wkY-3u-78n" id="hm1-pQ-oAT"/>
+                <outlet property="seasonNameWithDuration" destination="fuv-fP-ujs" id="oXP-4N-9tO"/>
+            </connections>
+            <point key="canvasLocation" x="149.61832061068702" y="65.845070422535215"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <image name="overlay_grad" width="240" height="161"/>
+    </resources>
+</document>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21678"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="PhoenixSeasonDetailsAudioTableViewCell" rowHeight="80" id="KGk-i7-Jjw" customClass="PhoenixSeasonDetailsAudioTableViewCell" customModule="AFG" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="479" height="80"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="479" height="80"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="AIR-b7-R4H">
+                        <rect key="frame" x="20" y="8" width="64" height="64"/>
+                        <color key="backgroundColor" red="1" green="0.61960784310000006" blue="0.1176470588" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="64" id="HFV-Sv-Ua2"/>
+                            <constraint firstAttribute="width" constant="64" id="k3R-FE-jUN"/>
+                        </constraints>
+                    </imageView>
+                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="06c-bg-G7j">
+                        <rect key="frame" x="104" y="17.333333333333332" width="226" height="45.666666666666671"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Like It Us" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TQY-FS-fcz">
+                                <rect key="frame" x="0.0" y="0.0" width="70" height="20.333333333333332"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Song, Zara Larsson, Tyga, Kygo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gMH-g8-85V">
+                                <rect key="frame" x="0.0" y="25.333333333333336" width="226" height="20.333333333333336"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                    </stackView>
+                    <stackView opaque="NO" contentMode="scaleToFill" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="CYo-dr-OlV">
+                        <rect key="frame" x="380" y="23" width="89" height="34"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vM3-fp-sVN" customClass="MuviDownloadButton" customModule="AFG" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="0.0" width="34" height="34"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="34" id="Tmk-zG-ZSO"/>
+                                    <constraint firstAttribute="height" constant="34" id="Zue-jc-4Ny"/>
+                                </constraints>
+                            </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="k7b-Z1-0B5">
+                                <rect key="frame" x="39" y="0.0" width="50" height="34"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="34" id="EQo-np-Uov"/>
+                                    <constraint firstAttribute="width" constant="50" id="sfn-Qf-eJs"/>
+                                </constraints>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" image="IconMore"/>
+                            </button>
+                        </subviews>
+                    </stackView>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="AudioOverlay" translatesAutoresizingMaskIntoConstraints="NO" id="ydL-7q-TVL">
+                        <rect key="frame" x="20" y="8" width="64" height="64"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="64" id="ThK-Dz-Rku"/>
+                            <constraint firstAttribute="width" constant="64" id="kBf-mv-i2p"/>
+                        </constraints>
+                    </imageView>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="IconEqualizerStop" translatesAutoresizingMaskIntoConstraints="NO" id="xWX-Ay-4Gx">
+                        <rect key="frame" x="39" y="26.666666666666671" width="26" height="27"/>
+                    </imageView>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="xDK-1e-2LI">
+                        <rect key="frame" x="39" y="26.666666666666671" width="26" height="27"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="26" id="A5W-7W-cKp"/>
+                            <constraint firstAttribute="height" constant="27" id="ZOH-r1-DKc"/>
+                        </constraints>
+                    </view>
+                    <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OOH-QO-3ig">
+                        <rect key="frame" x="335" y="30" width="40" height="20"/>
+                        <color key="backgroundColor" red="0.066666666669999999" green="0.5450980392" blue="0.65098039220000004" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="20" id="NL4-Jt-9lk"/>
+                            <constraint firstAttribute="width" constant="40" id="OYx-Bg-LCe"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                        <state key="normal" title="Free"/>
+                    </button>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="xWX-Ay-4Gx" firstAttribute="trailing" secondItem="xDK-1e-2LI" secondAttribute="trailing" id="48a-F3-sgv"/>
+                    <constraint firstItem="ydL-7q-TVL" firstAttribute="centerY" secondItem="AIR-b7-R4H" secondAttribute="centerY" id="ABp-5Q-fJ8"/>
+                    <constraint firstAttribute="trailing" secondItem="CYo-dr-OlV" secondAttribute="trailing" constant="10" id="AYI-Jm-9d5"/>
+                    <constraint firstItem="AIR-b7-R4H" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="DPW-tD-SG2"/>
+                    <constraint firstItem="ydL-7q-TVL" firstAttribute="centerX" secondItem="AIR-b7-R4H" secondAttribute="centerX" id="Fgk-cI-vPy"/>
+                    <constraint firstItem="OOH-QO-3ig" firstAttribute="leading" secondItem="06c-bg-G7j" secondAttribute="trailing" constant="5" id="ML8-O2-ZaA"/>
+                    <constraint firstItem="06c-bg-G7j" firstAttribute="leading" secondItem="AIR-b7-R4H" secondAttribute="trailing" constant="20" id="Onj-Rk-YT9"/>
+                    <constraint firstItem="xWX-Ay-4Gx" firstAttribute="bottom" secondItem="xDK-1e-2LI" secondAttribute="bottom" id="Wqs-mJ-VS4"/>
+                    <constraint firstItem="06c-bg-G7j" firstAttribute="centerY" secondItem="AIR-b7-R4H" secondAttribute="centerY" id="aMP-wL-Pad"/>
+                    <constraint firstItem="xDK-1e-2LI" firstAttribute="centerY" secondItem="AIR-b7-R4H" secondAttribute="centerY" id="cbB-s8-VwS"/>
+                    <constraint firstItem="xDK-1e-2LI" firstAttribute="centerX" secondItem="AIR-b7-R4H" secondAttribute="centerX" id="gWl-lu-GX0"/>
+                    <constraint firstItem="OOH-QO-3ig" firstAttribute="centerY" secondItem="06c-bg-G7j" secondAttribute="centerY" id="jWO-hV-wV7"/>
+                    <constraint firstItem="xWX-Ay-4Gx" firstAttribute="top" secondItem="xDK-1e-2LI" secondAttribute="top" id="kRz-cP-IjO"/>
+                    <constraint firstItem="CYo-dr-OlV" firstAttribute="centerY" secondItem="AIR-b7-R4H" secondAttribute="centerY" id="p2g-cx-Nb2"/>
+                    <constraint firstItem="CYo-dr-OlV" firstAttribute="leading" secondItem="OOH-QO-3ig" secondAttribute="trailing" constant="5" id="qO4-LL-hzX"/>
+                    <constraint firstItem="AIR-b7-R4H" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="20" id="wGt-Ns-7LB"/>
+                    <constraint firstItem="xWX-Ay-4Gx" firstAttribute="leading" secondItem="xDK-1e-2LI" secondAttribute="leading" id="wyT-as-hDA"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="audioEqualizerImage" destination="xWX-Ay-4Gx" id="IhM-lk-6Ul"/>
+                <outlet property="audioOverlayImage" destination="ydL-7q-TVL" id="iXQ-FS-mAJ"/>
+                <outlet property="audioPosterLeadingConstraint" destination="wGt-Ns-7LB" id="Od3-qm-BZ3"/>
+                <outlet property="btnDownload" destination="vM3-fp-sVN" id="sGS-eT-xan"/>
+                <outlet property="btnExpand" destination="k7b-Z1-0B5" id="B4G-I0-Ffh"/>
+                <outlet property="currentPlayingIconImage" destination="xDK-1e-2LI" id="4EL-Bq-5Ps"/>
+                <outlet property="freeTag" destination="OOH-QO-3ig" id="j1X-zw-6TW"/>
+                <outlet property="freeTagWidthConst" destination="OYx-Bg-LCe" id="bmM-qi-JTG"/>
+                <outlet property="imgPoster" destination="AIR-b7-R4H" id="Fh1-oI-hE9"/>
+                <outlet property="lblDesc" destination="gMH-g8-85V" id="4op-BG-EMV"/>
+                <outlet property="lblTitle" destination="TQY-FS-fcz" id="kDR-tg-Bxe"/>
+            </connections>
+            <point key="canvasLocation" x="16.030534351145036" y="32.394366197183103"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="AudioOverlay" width="32" height="32"/>
+        <image name="IconEqualizerStop" width="17.333333969116211" height="20"/>
+        <image name="IconMore" width="24" height="24"/>
+    </resources>
+</document>

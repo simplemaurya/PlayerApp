@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="12118" systemVersion="16B2657" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="12086"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="RobotoCondensed-Regular.ttf">
+            <string>RobotoCondensed-Regular</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="DatentimeCellTableViewCell" id="slk-zz-jvh" customClass="DatentimeCellTableViewCell" customModule="Canal_Plus" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="48"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="slk-zz-jvh" id="ouS-hu-WeH">
+                <rect key="frame" x="0.0" y="0.0" width="375" height="47.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" misplaced="YES" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RvC-ft-007">
+                        <rect key="frame" x="8" y="3" width="16" height="21"/>
+                        <fontDescription key="fontDescription" name="RobotoCondensed-Regular" family="Roboto Condensed" pointSize="15"/>
+                        <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ymd-pc-eME">
+                        <rect key="frame" x="8" y="26" width="16" height="21"/>
+                        <fontDescription key="fontDescription" name="RobotoCondensed-Regular" family="Roboto Condensed" pointSize="15"/>
+                        <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                <constraints>
+                    <constraint firstItem="Ymd-pc-eME" firstAttribute="leading" secondItem="ouS-hu-WeH" secondAttribute="leading" constant="8" id="0B6-1y-Zv3"/>
+                    <constraint firstItem="RvC-ft-007" firstAttribute="top" secondItem="ouS-hu-WeH" secondAttribute="top" constant="3" id="7DY-EO-M3U"/>
+                    <constraint firstItem="Ymd-pc-eME" firstAttribute="top" secondItem="RvC-ft-007" secondAttribute="bottom" constant="2" id="9gv-6E-zJO"/>
+                    <constraint firstItem="RvC-ft-007" firstAttribute="leading" secondItem="ouS-hu-WeH" secondAttribute="leading" constant="8" id="AXo-Zk-6W1"/>
+                    <constraint firstAttribute="bottom" secondItem="Ymd-pc-eME" secondAttribute="bottom" constant="0.5" id="Ppe-R8-nzp"/>
+                    <constraint firstItem="Ymd-pc-eME" firstAttribute="top" secondItem="RvC-ft-007" secondAttribute="bottom" constant="2" id="f65-o8-Hsb"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+            <connections>
+                <outlet property="date" destination="RvC-ft-007" id="aPV-tB-4KZ"/>
+                <outlet property="time" destination="Ymd-pc-eME" id="90M-jB-wW5"/>
+            </connections>
+            <point key="canvasLocation" x="41.5" y="-121"/>
+        </tableViewCell>
+    </objects>
+</document>

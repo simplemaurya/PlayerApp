@@ -1,0 +1,908 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="collection view cell content view" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Raiden Single Part Video View Controller-->
+        <scene sceneID="s0d-6b-0kx">
+            <objects>
+                <viewController storyboardIdentifier="RaidenSinglePartVideoViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="Y6W-OH-hqX" customClass="RaidenSinglePartVideoViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="GFw-PE-dGh"/>
+                        <viewControllerLayoutGuide type="bottom" id="zGl-Kf-fhG"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="5EZ-qb-Rvc">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="d3h-0u-bcE">
+                                <rect key="frame" x="0.0" y="59" width="393" height="221"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="banner.jpg" translatesAutoresizingMaskIntoConstraints="NO" id="iFP-IQ-ElM">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="221"/>
+                                    </imageView>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="phoenixOverlay" translatesAutoresizingMaskIntoConstraints="NO" id="LQI-kQ-qZd">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="221"/>
+                                        <color key="tintColor" systemColor="linkColor"/>
+                                    </imageView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DSR-BP-17W">
+                                        <rect key="frame" x="166.66666666666666" y="80.666666666666657" width="60" height="60"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="60" id="Eq9-8M-zjD"/>
+                                            <constraint firstAttribute="width" constant="60" id="gnx-9d-GKF"/>
+                                        </constraints>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="" image="raidenPlayVector"/>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemGreenColor"/>
+                                <constraints>
+                                    <constraint firstItem="LQI-kQ-qZd" firstAttribute="leading" secondItem="d3h-0u-bcE" secondAttribute="leading" id="4Ta-M8-582"/>
+                                    <constraint firstItem="iFP-IQ-ElM" firstAttribute="top" secondItem="d3h-0u-bcE" secondAttribute="top" id="C5G-j5-M0r"/>
+                                    <constraint firstItem="DSR-BP-17W" firstAttribute="centerX" secondItem="LQI-kQ-qZd" secondAttribute="centerX" id="T9K-iQ-WfO"/>
+                                    <constraint firstAttribute="bottom" secondItem="iFP-IQ-ElM" secondAttribute="bottom" id="UdV-Lx-gA8"/>
+                                    <constraint firstAttribute="bottom" secondItem="LQI-kQ-qZd" secondAttribute="bottom" id="Zek-3H-WUe"/>
+                                    <constraint firstAttribute="width" secondItem="d3h-0u-bcE" secondAttribute="height" multiplier="16:9" id="ZrF-EH-2wC"/>
+                                    <constraint firstAttribute="trailing" secondItem="LQI-kQ-qZd" secondAttribute="trailing" id="a1a-ci-zxs"/>
+                                    <constraint firstItem="iFP-IQ-ElM" firstAttribute="leading" secondItem="d3h-0u-bcE" secondAttribute="leading" id="csL-3s-gQe"/>
+                                    <constraint firstItem="DSR-BP-17W" firstAttribute="centerY" secondItem="LQI-kQ-qZd" secondAttribute="centerY" id="izV-hu-zL3"/>
+                                    <constraint firstAttribute="trailing" secondItem="iFP-IQ-ElM" secondAttribute="trailing" id="lTC-n4-tXG"/>
+                                    <constraint firstItem="LQI-kQ-qZd" firstAttribute="top" secondItem="d3h-0u-bcE" secondAttribute="top" id="ohT-oa-fUj"/>
+                                    <constraint firstItem="DSR-BP-17W" firstAttribute="centerX" secondItem="LQI-kQ-qZd" secondAttribute="centerX" id="qlo-Xp-rB7"/>
+                                    <constraint firstItem="DSR-BP-17W" firstAttribute="centerY" secondItem="LQI-kQ-qZd" secondAttribute="centerY" id="yYX-qW-c8u"/>
+                                </constraints>
+                            </view>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" style="grouped" separatorStyle="none" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="1" translatesAutoresizingMaskIntoConstraints="NO" id="MJ6-J2-HBF">
+                                <rect key="frame" x="0.0" y="280" width="393" height="572"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="separatorColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </tableView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="MJ6-J2-HBF" secondAttribute="bottom" id="8bS-Bl-Ost"/>
+                            <constraint firstItem="MJ6-J2-HBF" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="FFk-X7-1P5"/>
+                            <constraint firstAttribute="trailing" secondItem="d3h-0u-bcE" secondAttribute="trailing" id="IFr-HW-ipV"/>
+                            <constraint firstItem="d3h-0u-bcE" firstAttribute="centerX" secondItem="5EZ-qb-Rvc" secondAttribute="centerX" id="RfQ-SL-aYv"/>
+                            <constraint firstItem="d3h-0u-bcE" firstAttribute="leading" secondItem="5EZ-qb-Rvc" secondAttribute="leading" id="ifh-bq-KRl"/>
+                            <constraint firstItem="MJ6-J2-HBF" firstAttribute="top" secondItem="d3h-0u-bcE" secondAttribute="bottom" id="k03-zP-fS7"/>
+                            <constraint firstItem="d3h-0u-bcE" firstAttribute="top" secondItem="5EZ-qb-Rvc" secondAttribute="topMargin" id="ntg-wD-LPB"/>
+                            <constraint firstAttribute="trailing" secondItem="MJ6-J2-HBF" secondAttribute="trailing" id="oq6-eY-2al"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="contentOverlay" destination="LQI-kQ-qZd" id="ZUw-ht-3Lp"/>
+                        <outlet property="contentPoster" destination="iFP-IQ-ElM" id="11f-WM-yd0"/>
+                        <outlet property="headerPlayButton" destination="DSR-BP-17W" id="eiM-NO-CBX"/>
+                        <outlet property="playerContainerView" destination="d3h-0u-bcE" id="0Ty-0w-oJK"/>
+                        <outlet property="tableView" destination="MJ6-J2-HBF" id="LfF-ZS-9KD"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ief-a0-LHa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="40.579710144927539" y="-2.4456521739130435"/>
+        </scene>
+        <!--Raiden Episode View All View Controller-->
+        <scene sceneID="q7b-op-ASV">
+            <objects>
+                <viewController storyboardIdentifier="RaidenEpisodeViewAllViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="Rpw-yS-V3y" customClass="RaidenEpisodeViewAllViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="3rf-uu-2uy"/>
+                        <viewControllerLayoutGuide type="bottom" id="m81-Kq-Rg5"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="8Gn-VX-9hL">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="HRh-fU-vim">
+                                <rect key="frame" x="0.0" y="59" width="393" height="793"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="3hB-53-Zbt">
+                                    <size key="itemSize" width="188" height="168"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="20" minY="10" maxX="20" maxY="10"/>
+                                </collectionViewFlowLayout>
+                                <cells/>
+                            </collectionView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="HRh-fU-vim" secondAttribute="bottom" id="ie4-2J-nN7"/>
+                            <constraint firstItem="HRh-fU-vim" firstAttribute="top" secondItem="3rf-uu-2uy" secondAttribute="bottom" id="jAr-7B-E78"/>
+                            <constraint firstItem="HRh-fU-vim" firstAttribute="leading" secondItem="8Gn-VX-9hL" secondAttribute="leading" id="p5P-Hg-qfM"/>
+                            <constraint firstAttribute="trailing" secondItem="HRh-fU-vim" secondAttribute="trailing" id="wDV-gP-ilI"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="episodeViewAllCollectionView" destination="HRh-fU-vim" id="0cr-91-6WO"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="FVk-A1-KKP" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="39.069767441860463" y="670.8154506437769"/>
+        </scene>
+        <!--Raiden Audio View All View Controller-->
+        <scene sceneID="TZ0-0p-ZDd">
+            <objects>
+                <viewController storyboardIdentifier="RaidenAudioViewAllViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="xSO-u4-ChI" customClass="RaidenAudioViewAllViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="X4f-J7-Nfr"/>
+                        <viewControllerLayoutGuide type="bottom" id="Dvb-kI-5nY"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="Zza-bo-pvu">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="p6U-vi-2BH" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="758" y="671"/>
+        </scene>
+        <!--Raiden Video Playlist View Controller-->
+        <scene sceneID="cOV-0D-tHF">
+            <objects>
+                <viewController storyboardIdentifier="RaidenVideoPlaylistViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="3yU-8d-CUh" customClass="RaidenVideoPlaylistViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="AZJ-kL-bcB"/>
+                        <viewControllerLayoutGuide type="bottom" id="5eZ-hu-jnZ"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="MeX-kl-CwE">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cc3-B7-h7d">
+                                <rect key="frame" x="0.0" y="59" width="393" height="221"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="banner.jpg" translatesAutoresizingMaskIntoConstraints="NO" id="EP4-b4-3ZL">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="221"/>
+                                    </imageView>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="overlay_grad" translatesAutoresizingMaskIntoConstraints="NO" id="UF9-Az-gmn">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="221"/>
+                                    </imageView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="piY-om-6GD">
+                                        <rect key="frame" x="166.66666666666666" y="80.666666666666657" width="60" height="60"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="60" id="hAN-IG-ywD"/>
+                                            <constraint firstAttribute="width" constant="60" id="kWb-Ch-eMV"/>
+                                        </constraints>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" image="raidenPlayVector"/>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemBlueColor"/>
+                                <constraints>
+                                    <constraint firstItem="piY-om-6GD" firstAttribute="centerY" secondItem="EP4-b4-3ZL" secondAttribute="centerY" id="JzO-9E-nKG"/>
+                                    <constraint firstAttribute="width" secondItem="cc3-B7-h7d" secondAttribute="height" multiplier="16:9" id="Ng1-pn-vsx"/>
+                                    <constraint firstAttribute="trailing" secondItem="EP4-b4-3ZL" secondAttribute="trailing" id="OI7-kK-w2Z"/>
+                                    <constraint firstAttribute="bottom" secondItem="EP4-b4-3ZL" secondAttribute="bottom" id="Yzd-Dg-x7r"/>
+                                    <constraint firstAttribute="bottom" secondItem="UF9-Az-gmn" secondAttribute="bottom" id="ZI9-ve-JWO"/>
+                                    <constraint firstAttribute="trailing" secondItem="UF9-Az-gmn" secondAttribute="trailing" id="bLM-Xv-Vi9"/>
+                                    <constraint firstItem="UF9-Az-gmn" firstAttribute="leading" secondItem="cc3-B7-h7d" secondAttribute="leading" id="cRR-hw-Jsl"/>
+                                    <constraint firstItem="UF9-Az-gmn" firstAttribute="top" secondItem="cc3-B7-h7d" secondAttribute="top" id="gMq-0U-og0"/>
+                                    <constraint firstItem="EP4-b4-3ZL" firstAttribute="top" secondItem="cc3-B7-h7d" secondAttribute="top" id="mpT-bR-dw8"/>
+                                    <constraint firstItem="piY-om-6GD" firstAttribute="centerX" secondItem="EP4-b4-3ZL" secondAttribute="centerX" id="q61-gA-hFm"/>
+                                    <constraint firstItem="EP4-b4-3ZL" firstAttribute="leading" secondItem="cc3-B7-h7d" secondAttribute="leading" id="y17-fc-N4Z"/>
+                                </constraints>
+                            </view>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="grouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="s1S-hN-sVz">
+                                <rect key="frame" x="0.0" y="280" width="393" height="572"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="separatorColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </tableView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="s1S-hN-sVz" secondAttribute="bottom" id="1le-9J-GlN"/>
+                            <constraint firstItem="s1S-hN-sVz" firstAttribute="leading" secondItem="MeX-kl-CwE" secondAttribute="leading" id="IGB-YA-LuN"/>
+                            <constraint firstItem="cc3-B7-h7d" firstAttribute="centerX" secondItem="MeX-kl-CwE" secondAttribute="centerX" id="Yg4-97-JMx"/>
+                            <constraint firstAttribute="trailing" secondItem="cc3-B7-h7d" secondAttribute="trailing" id="afJ-wC-ySZ"/>
+                            <constraint firstItem="cc3-B7-h7d" firstAttribute="leading" secondItem="MeX-kl-CwE" secondAttribute="leading" id="mIj-Qo-9S4"/>
+                            <constraint firstItem="cc3-B7-h7d" firstAttribute="top" secondItem="AZJ-kL-bcB" secondAttribute="bottom" id="oRe-j0-EsO"/>
+                            <constraint firstItem="s1S-hN-sVz" firstAttribute="top" secondItem="cc3-B7-h7d" secondAttribute="bottom" id="pLL-jW-Y5G"/>
+                            <constraint firstAttribute="trailing" secondItem="s1S-hN-sVz" secondAttribute="trailing" id="vwY-QD-IkS"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="contentOverlay" destination="UF9-Az-gmn" id="Epw-iw-edD"/>
+                        <outlet property="contentPoster" destination="EP4-b4-3ZL" id="mhJ-nM-nnK"/>
+                        <outlet property="headerPlayPauseButton" destination="piY-om-6GD" id="hj7-WB-tRc"/>
+                        <outlet property="playerMainContainerView" destination="cc3-B7-h7d" id="vaA-oz-hf1"/>
+                        <outlet property="tableview" destination="s1S-hN-sVz" id="Ve7-H0-Qd6"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Mxl-su-Rnd" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1475" y="671"/>
+        </scene>
+        <!--Raiden Audio Playlist View Controller-->
+        <scene sceneID="bPZ-Dd-lAw">
+            <objects>
+                <viewController storyboardIdentifier="RaidenAudioPlaylistViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="J5y-6e-HXK" customClass="RaidenAudioPlaylistViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="5ZV-UC-szY"/>
+                        <viewControllerLayoutGuide type="bottom" id="zbh-Um-eOM"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="dHD-C9-3RV">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" estimatedSectionHeaderHeight="-1" sectionFooterHeight="28" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="ofi-0A-VUd">
+                                <rect key="frame" x="0.0" y="59" width="393" height="793"/>
+                            </tableView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="ofi-0A-VUd" firstAttribute="top" secondItem="5ZV-UC-szY" secondAttribute="bottom" id="5Bt-k0-0DK"/>
+                            <constraint firstItem="ofi-0A-VUd" firstAttribute="leading" secondItem="dHD-C9-3RV" secondAttribute="leading" id="AGe-ew-xrM"/>
+                            <constraint firstAttribute="bottom" secondItem="ofi-0A-VUd" secondAttribute="bottom" id="jmy-vb-woz"/>
+                            <constraint firstAttribute="trailing" secondItem="ofi-0A-VUd" secondAttribute="trailing" id="odR-kh-0io"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="adminPlaylistTableView" destination="ofi-0A-VUd" id="zsA-n2-4CF"/>
+                        <outlet property="seasonButton" destination="Xob-pN-i1S" id="F8d-TK-p9K"/>
+                        <outlet property="seasonHeaderView" destination="KF3-Gm-gbF" id="VLw-QG-nd6"/>
+                        <outlet property="tableviewBottomConst" destination="jmy-vb-woz" id="tzd-8Z-dLE"/>
+                        <outlet property="viewMoreButton" destination="jpD-uo-k7n" id="grt-Gi-3G0"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dba-uA-B8g" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <view contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="KF3-Gm-gbF">
+                    <rect key="frame" x="0.0" y="0.0" width="240" height="128"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" semanticContentAttribute="forceRightToLeft" contentHorizontalAlignment="leading" contentVerticalAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xob-pN-i1S">
+                            <rect key="frame" x="8" y="46.666666666666657" width="30" height="35"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <accessibility key="accessibilityConfiguration">
+                                <accessibilityTraits key="traits" button="YES" image="YES"/>
+                            </accessibility>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="35" id="g7U-jj-SJv"/>
+                            </constraints>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jpD-uo-k7n">
+                            <rect key="frame" x="152" y="46.666666666666657" width="80" height="35"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="35" id="ir7-yz-9yd"/>
+                                <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="80" id="zzj-1v-va1"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            <connections>
+                                <action selector="viewAllButtonAction:" destination="J5y-6e-HXK" eventType="touchUpInside" id="Bb4-mg-rqR"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <viewLayoutGuide key="safeArea" id="kxR-W4-gXT"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="trailing" secondItem="jpD-uo-k7n" secondAttribute="trailing" constant="8" id="GY9-Au-nww"/>
+                        <constraint firstItem="jpD-uo-k7n" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="Xob-pN-i1S" secondAttribute="trailing" constant="10" id="TTc-pw-LTR"/>
+                        <constraint firstItem="jpD-uo-k7n" firstAttribute="centerY" secondItem="KF3-Gm-gbF" secondAttribute="centerY" id="c8m-gv-32P"/>
+                        <constraint firstItem="Xob-pN-i1S" firstAttribute="centerY" secondItem="KF3-Gm-gbF" secondAttribute="centerY" id="gEa-IK-SpZ"/>
+                        <constraint firstItem="Xob-pN-i1S" firstAttribute="leading" secondItem="KF3-Gm-gbF" secondAttribute="leading" constant="8" id="nXH-kJ-uut"/>
+                    </constraints>
+                </view>
+            </objects>
+            <point key="canvasLocation" x="2216" y="780"/>
+        </scene>
+        <!--Raiden Singlepart Audio View Controller-->
+        <scene sceneID="oGb-DP-DG4">
+            <objects>
+                <viewController storyboardIdentifier="RaidenSinglepartAudioViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="rDo-mH-Xo2" customClass="RaidenSinglepartAudioViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="5V5-hX-N2T"/>
+                        <viewControllerLayoutGuide type="bottom" id="NoT-ze-ncp"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="eYg-dF-dLM">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" style="grouped" separatorStyle="default" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="cPS-Qv-NF9">
+                                <rect key="frame" x="0.0" y="59" width="393" height="793"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="separatorColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </tableView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="cPS-Qv-NF9" firstAttribute="leading" secondItem="eYg-dF-dLM" secondAttribute="leading" id="3aw-6B-waQ"/>
+                            <constraint firstItem="cPS-Qv-NF9" firstAttribute="top" secondItem="5V5-hX-N2T" secondAttribute="bottom" id="L1s-pv-j6n"/>
+                            <constraint firstAttribute="trailing" secondItem="cPS-Qv-NF9" secondAttribute="trailing" id="TVo-5X-LvE"/>
+                            <constraint firstAttribute="bottom" secondItem="cPS-Qv-NF9" secondAttribute="bottom" id="kv2-uc-2eg"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="tableView" destination="cPS-Qv-NF9" id="JK1-s7-2Yt"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="H54-Xs-1x6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="759" y="-2"/>
+        </scene>
+        <!--Raiden Multipart Video View Controller-->
+        <scene sceneID="jLa-hg-GQe">
+            <objects>
+                <viewController storyboardIdentifier="RaidenMultipartVideoViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="GUM-qJ-P57" customClass="RaidenMultipartVideoViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="40Z-0d-90k"/>
+                        <viewControllerLayoutGuide type="bottom" id="ePX-kx-PcI"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="DRH-pn-pdj">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ApI-aZ-mNo">
+                                <rect key="frame" x="0.0" y="59" width="393" height="221"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="banner.jpg" translatesAutoresizingMaskIntoConstraints="NO" id="XSL-bS-bE8">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="221"/>
+                                    </imageView>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="overlay_grad" translatesAutoresizingMaskIntoConstraints="NO" id="ehe-2c-GbG">
+                                        <rect key="frame" x="0.0" y="0.0" width="393" height="221"/>
+                                    </imageView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="LvP-z2-Twv">
+                                        <rect key="frame" x="166.66666666666666" y="80.666666666666657" width="60" height="60"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="60" id="RHu-H7-88j"/>
+                                            <constraint firstAttribute="height" constant="60" id="qJb-Zh-MZ3"/>
+                                        </constraints>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" image="raidenPlayVector"/>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" systemColor="systemCyanColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="ApI-aZ-mNo" secondAttribute="height" multiplier="16:9" id="0BM-b5-vgz"/>
+                                    <constraint firstAttribute="trailing" secondItem="ehe-2c-GbG" secondAttribute="trailing" id="3tB-G5-0s0"/>
+                                    <constraint firstItem="XSL-bS-bE8" firstAttribute="top" secondItem="ApI-aZ-mNo" secondAttribute="top" id="Ate-4v-Nyi"/>
+                                    <constraint firstItem="LvP-z2-Twv" firstAttribute="centerX" secondItem="ApI-aZ-mNo" secondAttribute="centerX" id="HcW-Df-gIZ"/>
+                                    <constraint firstItem="XSL-bS-bE8" firstAttribute="leading" secondItem="ApI-aZ-mNo" secondAttribute="leading" id="ITw-sZ-3oY"/>
+                                    <constraint firstAttribute="trailing" secondItem="XSL-bS-bE8" secondAttribute="trailing" id="LgE-nm-2nn"/>
+                                    <constraint firstAttribute="bottom" secondItem="ehe-2c-GbG" secondAttribute="bottom" id="WPs-4k-LYT"/>
+                                    <constraint firstItem="ehe-2c-GbG" firstAttribute="leading" secondItem="ApI-aZ-mNo" secondAttribute="leading" id="fss-2j-hCe"/>
+                                    <constraint firstAttribute="bottom" secondItem="XSL-bS-bE8" secondAttribute="bottom" id="oDa-CB-eto"/>
+                                    <constraint firstItem="LvP-z2-Twv" firstAttribute="centerY" secondItem="ApI-aZ-mNo" secondAttribute="centerY" id="oV4-0E-q7Q"/>
+                                    <constraint firstItem="ehe-2c-GbG" firstAttribute="top" secondItem="ApI-aZ-mNo" secondAttribute="top" id="zqD-Pn-UUR"/>
+                                </constraints>
+                            </view>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" style="plain" separatorStyle="none" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" estimatedSectionHeaderHeight="-1" sectionFooterHeight="28" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="HBH-Xe-ZUJ">
+                                <rect key="frame" x="0.0" y="280" width="393" height="572"/>
+                                <color key="separatorColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </tableView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="ApI-aZ-mNo" firstAttribute="top" secondItem="40Z-0d-90k" secondAttribute="bottom" id="MhG-xr-myD"/>
+                            <constraint firstAttribute="bottom" secondItem="HBH-Xe-ZUJ" secondAttribute="bottom" id="VmH-hY-WNY"/>
+                            <constraint firstItem="HBH-Xe-ZUJ" firstAttribute="leading" secondItem="DRH-pn-pdj" secondAttribute="leading" id="c8A-Rh-pCH"/>
+                            <constraint firstAttribute="trailing" secondItem="HBH-Xe-ZUJ" secondAttribute="trailing" id="epG-t4-Hwu"/>
+                            <constraint firstAttribute="trailing" secondItem="ApI-aZ-mNo" secondAttribute="trailing" id="fvA-7e-HpC"/>
+                            <constraint firstItem="ApI-aZ-mNo" firstAttribute="centerX" secondItem="DRH-pn-pdj" secondAttribute="centerX" id="hSY-0G-tzg"/>
+                            <constraint firstItem="ApI-aZ-mNo" firstAttribute="leading" secondItem="DRH-pn-pdj" secondAttribute="leading" id="lGD-r7-jI9"/>
+                            <constraint firstItem="HBH-Xe-ZUJ" firstAttribute="top" secondItem="ApI-aZ-mNo" secondAttribute="bottom" id="qlG-ep-skg"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="contentOverlay" destination="ehe-2c-GbG" id="Dor-gI-fe0"/>
+                        <outlet property="contentPoster" destination="XSL-bS-bE8" id="hJ6-m4-4Sc"/>
+                        <outlet property="headerPlayPauseButton" destination="LvP-z2-Twv" id="inK-1R-1Hb"/>
+                        <outlet property="playerMainContainerView" destination="ApI-aZ-mNo" id="F98-Fl-hfc"/>
+                        <outlet property="seasonListCollectionView" destination="Kaw-i2-Dar" id="6AN-7l-MIl"/>
+                        <outlet property="seasonListView" destination="2Ir-VY-lXq" id="Orf-w1-lVk"/>
+                        <outlet property="tableview" destination="HBH-Xe-ZUJ" id="ZfC-jA-cWl"/>
+                        <outlet property="viewMoreButton" destination="Wgg-IQ-WQm" id="AWL-1Z-D7H"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="VHc-vS-Rwe" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <view contentMode="scaleToFill" id="2Ir-VY-lXq">
+                    <rect key="frame" x="0.0" y="0.0" width="420" height="128"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <subviews>
+                        <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="Kaw-i2-Dar">
+                            <rect key="frame" x="0.0" y="0.0" width="312" height="128"/>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" automaticEstimatedItemSize="YES" minimumLineSpacing="12" minimumInteritemSpacing="12" id="D56-sW-l4l">
+                                <size key="itemSize" width="90" height="107"/>
+                                <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                <inset key="sectionInset" minX="8" minY="0.0" maxX="8" maxY="0.0"/>
+                            </collectionViewFlowLayout>
+                            <cells>
+                                <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="RaidenSeasonListCollectionViewCell" id="UPM-AH-wH3" customClass="RaidenSeasonListCollectionViewCell" customModule="AFG" customModuleProvider="target">
+                                    <rect key="frame" x="8" y="10.666666666666666" width="90" height="107"/>
+                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="LEA-3p-4dA">
+                                        <rect key="frame" x="0.0" y="0.0" width="90" height="107"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vRJ-Iv-scQ">
+                                                <rect key="frame" x="0.0" y="9" width="90" height="89"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hUN-aH-gLS">
+                                                <rect key="frame" x="0.0" y="106" width="90" height="1"/>
+                                                <color key="backgroundColor" systemColor="systemGreenColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="1" id="bzy-Yh-rOU"/>
+                                                </constraints>
+                                            </view>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="vRJ-Iv-scQ" firstAttribute="centerX" secondItem="LEA-3p-4dA" secondAttribute="centerX" id="15U-62-hvH"/>
+                                            <constraint firstItem="hUN-aH-gLS" firstAttribute="top" secondItem="vRJ-Iv-scQ" secondAttribute="bottom" constant="8" id="EuT-pO-AfG"/>
+                                            <constraint firstItem="hUN-aH-gLS" firstAttribute="centerX" secondItem="vRJ-Iv-scQ" secondAttribute="centerX" id="Jw4-8v-V6y"/>
+                                            <constraint firstItem="vRJ-Iv-scQ" firstAttribute="leading" secondItem="LEA-3p-4dA" secondAttribute="leading" id="PSl-c2-O12"/>
+                                            <constraint firstItem="vRJ-Iv-scQ" firstAttribute="centerY" secondItem="LEA-3p-4dA" secondAttribute="centerY" id="bAJ-Vo-Acq"/>
+                                            <constraint firstAttribute="bottom" secondItem="hUN-aH-gLS" secondAttribute="bottom" id="nh4-dd-xwi"/>
+                                            <constraint firstItem="hUN-aH-gLS" firstAttribute="width" secondItem="vRJ-Iv-scQ" secondAttribute="width" id="twI-jz-JDi"/>
+                                        </constraints>
+                                    </collectionViewCellContentView>
+                                    <size key="customSize" width="90" height="107"/>
+                                    <connections>
+                                        <outlet property="seasonBottomView" destination="hUN-aH-gLS" id="yVu-FE-Rmp"/>
+                                        <outlet property="seasonNameLable" destination="vRJ-Iv-scQ" id="dnM-fA-EZN"/>
+                                    </connections>
+                                </collectionViewCell>
+                            </cells>
+                        </collectionView>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Wgg-IQ-WQm">
+                            <rect key="frame" x="327" y="47" width="85" height="34"/>
+                            <constraints>
+                                <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="60" id="Ape-1e-Zvq"/>
+                            </constraints>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            <state key="normal" title="View More">
+                                <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </state>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="Kaw-i2-Dar" firstAttribute="top" secondItem="2Ir-VY-lXq" secondAttribute="top" id="8ou-D4-zzd"/>
+                        <constraint firstAttribute="bottom" secondItem="Kaw-i2-Dar" secondAttribute="bottom" id="Apq-a0-sN4"/>
+                        <constraint firstItem="Wgg-IQ-WQm" firstAttribute="centerY" secondItem="Kaw-i2-Dar" secondAttribute="centerY" id="DP6-30-Yhs"/>
+                        <constraint firstItem="Kaw-i2-Dar" firstAttribute="leading" secondItem="2Ir-VY-lXq" secondAttribute="leading" id="bbc-MZ-ywa"/>
+                        <constraint firstItem="Wgg-IQ-WQm" firstAttribute="leading" secondItem="Kaw-i2-Dar" secondAttribute="trailing" constant="15" id="cPW-tb-FeZ"/>
+                        <constraint firstAttribute="trailing" secondItem="Wgg-IQ-WQm" secondAttribute="trailing" constant="8" id="cvW-Qz-fJ2"/>
+                    </constraints>
+                </view>
+            </objects>
+            <point key="canvasLocation" x="1490" y="-2"/>
+        </scene>
+        <!--Raiden Multipart Audio View Controller-->
+        <scene sceneID="FDO-WG-MDg">
+            <objects>
+                <viewController storyboardIdentifier="RaidenMultipartAudioViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="605-69-A0s" customClass="RaidenMultipartAudioViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="GUv-98-eBR"/>
+                        <viewControllerLayoutGuide type="bottom" id="sT3-Of-PGI"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="qN6-r3-svn">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" style="grouped" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Una-fp-zlq">
+                                <rect key="frame" x="0.0" y="59" width="393" height="793"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="separatorColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </tableView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Una-fp-zlq" firstAttribute="top" secondItem="GUv-98-eBR" secondAttribute="bottom" id="7nN-f9-ohs"/>
+                            <constraint firstItem="Una-fp-zlq" firstAttribute="leading" secondItem="qN6-r3-svn" secondAttribute="leading" id="GCA-OP-I5M"/>
+                            <constraint firstAttribute="bottom" secondItem="Una-fp-zlq" secondAttribute="bottom" id="SY8-7c-JGf"/>
+                            <constraint firstAttribute="trailing" secondItem="Una-fp-zlq" secondAttribute="trailing" id="gaR-ZN-3Mj"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="multipartTableView" destination="Una-fp-zlq" id="TfZ-nA-1jA"/>
+                        <outlet property="seasonListCollectionView" destination="ZVj-pO-1V3" id="pmv-Zd-4Fg"/>
+                        <outlet property="seasonListView" destination="wnv-mj-nI2" id="YSX-f5-H9t"/>
+                        <outlet property="viewMoreButton" destination="Lp9-ig-S7B" id="aeA-H8-lVP"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="gin-Ab-ufC" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <exit id="dQU-Nk-Pv9" userLabel="Exit" sceneMemberID="exit"/>
+                <view contentMode="scaleToFill" id="wnv-mj-nI2">
+                    <rect key="frame" x="0.0" y="0.0" width="420" height="128"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <subviews>
+                        <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="ZVj-pO-1V3">
+                            <rect key="frame" x="0.0" y="0.0" width="312" height="128"/>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" automaticEstimatedItemSize="YES" minimumLineSpacing="20" minimumInteritemSpacing="20" id="gzF-qV-GoE">
+                                <size key="itemSize" width="60" height="100"/>
+                                <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                <inset key="sectionInset" minX="8" minY="0.0" maxX="8" maxY="0.0"/>
+                            </collectionViewFlowLayout>
+                            <cells>
+                                <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="RaidenSeasonListCollectionViewCell" id="KRH-ES-ohp" customClass="RaidenSeasonListCollectionViewCell" customModule="AFG" customModuleProvider="target">
+                                    <rect key="frame" x="8" y="0.0" width="41.333333333333336" height="38.333333333333343"/>
+                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="9mR-mk-ZCx">
+                                        <rect key="frame" x="0.0" y="0.0" width="41.333333333333336" height="38.333333333333343"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="cXo-PW-dZw">
+                                                <rect key="frame" x="0.0" y="8.9999999999999982" width="41.333333333333336" height="20.333333333333329"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qdX-IF-Flb">
+                                                <rect key="frame" x="0.0" y="37.333333333333336" width="41.333333333333336" height="1"/>
+                                                <color key="backgroundColor" systemColor="systemGreenColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="1" id="AhB-uZ-7dT"/>
+                                                </constraints>
+                                            </view>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="qdX-IF-Flb" firstAttribute="leading" secondItem="9mR-mk-ZCx" secondAttribute="leading" id="HUD-o4-9Xk"/>
+                                            <constraint firstAttribute="trailing" secondItem="qdX-IF-Flb" secondAttribute="trailing" id="IDu-yR-xpu"/>
+                                            <constraint firstItem="cXo-PW-dZw" firstAttribute="centerY" secondItem="9mR-mk-ZCx" secondAttribute="centerY" id="JME-6w-zin"/>
+                                            <constraint firstAttribute="bottom" secondItem="qdX-IF-Flb" secondAttribute="bottom" id="YNa-vJ-FY1"/>
+                                            <constraint firstAttribute="trailing" secondItem="cXo-PW-dZw" secondAttribute="trailing" id="aEj-yD-wGS"/>
+                                            <constraint firstItem="cXo-PW-dZw" firstAttribute="centerX" secondItem="9mR-mk-ZCx" secondAttribute="centerX" id="iDp-fI-avp"/>
+                                            <constraint firstItem="cXo-PW-dZw" firstAttribute="leading" secondItem="9mR-mk-ZCx" secondAttribute="leading" id="jZj-46-fCB"/>
+                                            <constraint firstItem="qdX-IF-Flb" firstAttribute="top" secondItem="cXo-PW-dZw" secondAttribute="bottom" constant="8" id="sK3-Xd-OSo"/>
+                                        </constraints>
+                                    </collectionViewCellContentView>
+                                    <connections>
+                                        <outlet property="seasonBottomView" destination="qdX-IF-Flb" id="86w-82-qqv"/>
+                                        <outlet property="seasonNameLable" destination="cXo-PW-dZw" id="eGk-Zd-9NA"/>
+                                    </connections>
+                                </collectionViewCell>
+                            </cells>
+                        </collectionView>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Lp9-ig-S7B">
+                            <rect key="frame" x="327" y="47" width="85" height="34"/>
+                            <constraints>
+                                <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="60" id="y1Q-rE-IqL"/>
+                            </constraints>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            <state key="normal" title="View More">
+                                <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </state>
+                            <connections>
+                                <action selector="viewMoreButtonAction:" destination="605-69-A0s" eventType="touchUpInside" id="3OM-jh-U7L"/>
+                                <action selector="viewMoreButtonAction:" destination="dQU-Nk-Pv9" eventType="touchUpInside" id="nRW-7I-sY4"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstAttribute="trailing" secondItem="Lp9-ig-S7B" secondAttribute="trailing" constant="8" id="Ata-IX-JoK"/>
+                        <constraint firstItem="Lp9-ig-S7B" firstAttribute="centerY" secondItem="ZVj-pO-1V3" secondAttribute="centerY" id="Ljb-MP-fR2"/>
+                        <constraint firstItem="ZVj-pO-1V3" firstAttribute="leading" secondItem="wnv-mj-nI2" secondAttribute="leading" id="PXb-nb-25U"/>
+                        <constraint firstItem="Lp9-ig-S7B" firstAttribute="leading" secondItem="ZVj-pO-1V3" secondAttribute="trailing" constant="15" id="W2F-Be-Nhp"/>
+                        <constraint firstItem="ZVj-pO-1V3" firstAttribute="top" secondItem="wnv-mj-nI2" secondAttribute="top" id="Wos-Uh-3mv"/>
+                        <constraint firstAttribute="bottom" secondItem="ZVj-pO-1V3" secondAttribute="bottom" id="nFH-Eq-UWc"/>
+                    </constraints>
+                </view>
+            </objects>
+            <point key="canvasLocation" x="2217" y="-2"/>
+        </scene>
+        <!--Raiden Cast Details View Controller-->
+        <scene sceneID="wPS-eS-RgX">
+            <objects>
+                <viewController storyboardIdentifier="RaidenCastDetailsViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="oMb-dB-kzU" customClass="RaidenCastDetailsViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="tHd-Lm-1qk"/>
+                        <viewControllerLayoutGuide type="bottom" id="z4h-Aj-Yzh"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="Q09-Jb-nyl">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" style="grouped" separatorStyle="default" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="18" estimatedSectionHeaderHeight="-1" sectionFooterHeight="18" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Vh1-va-hbQ">
+                                <rect key="frame" x="0.0" y="59" width="393" height="793"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <color key="separatorColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </tableView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Vh1-va-hbQ" firstAttribute="leading" secondItem="Q09-Jb-nyl" secondAttribute="leading" id="7mK-nt-G2U"/>
+                            <constraint firstAttribute="bottom" secondItem="Vh1-va-hbQ" secondAttribute="bottom" id="MFX-W9-Sth"/>
+                            <constraint firstAttribute="trailing" secondItem="Vh1-va-hbQ" secondAttribute="trailing" id="mO7-yi-5fg"/>
+                            <constraint firstItem="Vh1-va-hbQ" firstAttribute="top" secondItem="tHd-Lm-1qk" secondAttribute="bottom" id="wip-rZ-dRL"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="castDetailsTableView" destination="Vh1-va-hbQ" id="WOz-ER-e0b"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="rEV-ZU-8tO" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2999" y="-3"/>
+        </scene>
+        <!--Raiden Multi Part Document View Controller-->
+        <scene sceneID="D1w-2v-2UE">
+            <objects>
+                <viewController storyboardIdentifier="RaidenMultiPartDocumentViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="g81-T3-jY9" customClass="RaidenMultiPartDocumentViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="uH8-AK-XpG">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="JNn-Cc-dmI">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="naD-zT-iZM"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="JNn-Cc-dmI" firstAttribute="top" secondItem="uH8-AK-XpG" secondAttribute="top" id="Jw0-Kr-hh0"/>
+                            <constraint firstItem="JNn-Cc-dmI" firstAttribute="trailing" secondItem="uH8-AK-XpG" secondAttribute="trailing" id="epq-yx-dRX"/>
+                            <constraint firstItem="JNn-Cc-dmI" firstAttribute="leading" secondItem="uH8-AK-XpG" secondAttribute="leading" id="h96-5E-hVI"/>
+                            <constraint firstItem="JNn-Cc-dmI" firstAttribute="bottom" secondItem="uH8-AK-XpG" secondAttribute="bottom" id="zeL-1j-PIW"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="multipartTableView" destination="JNn-Cc-dmI" id="C7a-1Y-tmn"/>
+                        <outlet property="seasonListCollectionView" destination="bIN-UB-dc0" id="fgL-dO-tdO"/>
+                        <outlet property="seasonListView" destination="ZVv-aa-hzc" id="c9w-s8-Kbt"/>
+                        <outlet property="viewMoreButton" destination="pwv-aa-79T" id="yfy-xk-qbp"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Jnd-xl-rpZ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <view contentMode="scaleToFill" id="ZVv-aa-hzc">
+                    <rect key="frame" x="0.0" y="0.0" width="420" height="128"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <subviews>
+                        <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="bIN-UB-dc0">
+                            <rect key="frame" x="0.0" y="0.0" width="312" height="128"/>
+                            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" automaticEstimatedItemSize="YES" minimumLineSpacing="20" minimumInteritemSpacing="20" id="UW2-0c-i8p">
+                                <size key="itemSize" width="60" height="100"/>
+                                <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                <inset key="sectionInset" minX="8" minY="0.0" maxX="8" maxY="0.0"/>
+                            </collectionViewFlowLayout>
+                            <cells>
+                                <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="RaidenSeasonListCollectionViewCell" id="PzV-FT-kfx" customClass="RaidenSeasonListCollectionViewCell" customModule="AFG" customModuleProvider="target">
+                                    <rect key="frame" x="8" y="0.0" width="41.333333333333336" height="38.333333333333343"/>
+                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="4Z9-cU-NqK">
+                                        <rect key="frame" x="0.0" y="0.0" width="41.333333333333336" height="38.333333333333343"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZK6-lc-a9f">
+                                                <rect key="frame" x="0.0" y="8.9999999999999982" width="41.333333333333336" height="20.333333333333329"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="wbX-uZ-q1o">
+                                                <rect key="frame" x="0.0" y="37.333333333333336" width="41.333333333333336" height="1"/>
+                                                <color key="backgroundColor" systemColor="systemGreenColor"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="1" id="8Nz-Zp-pZX"/>
+                                                </constraints>
+                                            </view>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstAttribute="trailing" secondItem="wbX-uZ-q1o" secondAttribute="trailing" id="0Ty-ft-Tfr"/>
+                                            <constraint firstItem="ZK6-lc-a9f" firstAttribute="centerY" secondItem="4Z9-cU-NqK" secondAttribute="centerY" id="IxC-wx-ZJ9"/>
+                                            <constraint firstAttribute="bottom" secondItem="wbX-uZ-q1o" secondAttribute="bottom" id="MYW-1d-PCW"/>
+                                            <constraint firstItem="ZK6-lc-a9f" firstAttribute="leading" secondItem="4Z9-cU-NqK" secondAttribute="leading" id="U4h-9t-mp8"/>
+                                            <constraint firstItem="wbX-uZ-q1o" firstAttribute="leading" secondItem="4Z9-cU-NqK" secondAttribute="leading" id="U98-uk-exC"/>
+                                            <constraint firstItem="wbX-uZ-q1o" firstAttribute="top" secondItem="ZK6-lc-a9f" secondAttribute="bottom" constant="8" id="VTP-CT-oW6"/>
+                                            <constraint firstItem="ZK6-lc-a9f" firstAttribute="centerX" secondItem="4Z9-cU-NqK" secondAttribute="centerX" id="ebz-w2-O1D"/>
+                                            <constraint firstAttribute="trailing" secondItem="ZK6-lc-a9f" secondAttribute="trailing" id="n39-X6-WEK"/>
+                                        </constraints>
+                                    </collectionViewCellContentView>
+                                    <connections>
+                                        <outlet property="seasonBottomView" destination="wbX-uZ-q1o" id="cbs-r2-LzV"/>
+                                        <outlet property="seasonNameLable" destination="ZK6-lc-a9f" id="YNd-XD-Q2l"/>
+                                    </connections>
+                                </collectionViewCell>
+                            </cells>
+                        </collectionView>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="pwv-aa-79T">
+                            <rect key="frame" x="327" y="47" width="85" height="34"/>
+                            <constraints>
+                                <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="60" id="VhU-Qp-tm7"/>
+                            </constraints>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            <state key="normal" title="View More">
+                                <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </state>
+                            <connections>
+                                <action selector="viewMoreButtonAction:" destination="g81-T3-jY9" eventType="touchUpInside" id="FCG-MS-c5y"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="pwv-aa-79T" firstAttribute="leading" secondItem="bIN-UB-dc0" secondAttribute="trailing" constant="15" id="05Q-RO-9XD"/>
+                        <constraint firstItem="bIN-UB-dc0" firstAttribute="leading" secondItem="ZVv-aa-hzc" secondAttribute="leading" id="SHm-Gv-BUP"/>
+                        <constraint firstAttribute="bottom" secondItem="bIN-UB-dc0" secondAttribute="bottom" id="T6K-bH-gLK"/>
+                        <constraint firstItem="pwv-aa-79T" firstAttribute="centerY" secondItem="bIN-UB-dc0" secondAttribute="centerY" id="T8j-MX-5cN"/>
+                        <constraint firstAttribute="trailing" secondItem="pwv-aa-79T" secondAttribute="trailing" constant="8" id="vBK-tQ-wbx"/>
+                        <constraint firstItem="bIN-UB-dc0" firstAttribute="top" secondItem="ZVv-aa-hzc" secondAttribute="top" id="vCQ-MR-AD9"/>
+                    </constraints>
+                </view>
+            </objects>
+            <point key="canvasLocation" x="2374" y="1626"/>
+        </scene>
+        <!--Raiden Single Part Document View Controller-->
+        <scene sceneID="pUn-1t-yzc">
+            <objects>
+                <viewController storyboardIdentifier="RaidenSinglePartDocumentViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="en2-if-tZU" customClass="RaidenSinglePartDocumentViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="xzJ-J1-P3T">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" allowsSelection="NO" rowHeight="44" sectionHeaderHeight="1" sectionFooterHeight="1" translatesAutoresizingMaskIntoConstraints="NO" id="LLB-VF-iFb">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                <color key="separatorColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <color key="sectionIndexBackgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <connections>
+                                    <outlet property="dataSource" destination="en2-if-tZU" id="giP-0E-ZBu"/>
+                                    <outlet property="delegate" destination="en2-if-tZU" id="xea-pH-y8i"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="IeF-WA-4hV"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                        <constraints>
+                            <constraint firstItem="LLB-VF-iFb" firstAttribute="leading" secondItem="xzJ-J1-P3T" secondAttribute="leading" id="9Ft-cO-vqF"/>
+                            <constraint firstAttribute="trailing" secondItem="LLB-VF-iFb" secondAttribute="trailing" id="Fam-9Q-EVn"/>
+                            <constraint firstAttribute="bottom" secondItem="LLB-VF-iFb" secondAttribute="bottom" id="HP6-TM-QEE"/>
+                            <constraint firstItem="LLB-VF-iFb" firstAttribute="top" secondItem="xzJ-J1-P3T" secondAttribute="top" id="c6z-y9-CAe"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="tableView" destination="LLB-VF-iFb" id="3PU-2E-Jnk"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Eua-A2-LSJ" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1588" y="1626"/>
+        </scene>
+        <!--Raiden Document View All View Controller-->
+        <scene sceneID="cHD-U3-iAT">
+            <objects>
+                <viewController storyboardIdentifier="RaidenDocumentViewAllViewController" id="NS9-t3-v43" customClass="RaidenDocumentViewAllViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="wcM-99-rIh">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Ppw-ZY-4rx">
+                                <rect key="frame" x="0.0" y="59" width="393" height="793"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="cnm-2O-zFQ"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="cnm-2O-zFQ" firstAttribute="trailing" secondItem="Ppw-ZY-4rx" secondAttribute="trailing" id="L29-yz-n1U"/>
+                            <constraint firstItem="Ppw-ZY-4rx" firstAttribute="leading" secondItem="cnm-2O-zFQ" secondAttribute="leading" id="QVC-Li-mAN"/>
+                            <constraint firstItem="Ppw-ZY-4rx" firstAttribute="top" secondItem="cnm-2O-zFQ" secondAttribute="top" id="fKU-kb-pUi"/>
+                            <constraint firstAttribute="bottom" secondItem="Ppw-ZY-4rx" secondAttribute="bottom" id="mL6-JX-Eha"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="documentViewAllTableView" destination="Ppw-ZY-4rx" id="FtT-GU-NEl"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="5Dk-wk-aoH" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3098" y="1626"/>
+        </scene>
+        <!--Raiden Document Playlist View Controller-->
+        <scene sceneID="dLL-uY-4WX">
+            <objects>
+                <viewController storyboardIdentifier="RaidenDocumentPlaylistViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="h8S-IP-KfR" customClass="RaidenDocumentPlaylistViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="LJH-yt-2Nf"/>
+                        <viewControllerLayoutGuide type="bottom" id="qjj-K7-W8y"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="gc1-WP-dOJ">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="prototypes" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" estimatedSectionHeaderHeight="-1" sectionFooterHeight="28" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="RI2-ZV-oZe">
+                                <rect key="frame" x="0.0" y="59" width="393" height="793"/>
+                            </tableView>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="RI2-ZV-oZe" secondAttribute="trailing" id="4h3-ZF-p4F"/>
+                            <constraint firstItem="RI2-ZV-oZe" firstAttribute="top" secondItem="LJH-yt-2Nf" secondAttribute="bottom" id="57i-Lb-q1w"/>
+                            <constraint firstAttribute="bottom" secondItem="RI2-ZV-oZe" secondAttribute="bottom" id="X8X-7e-pNV"/>
+                            <constraint firstItem="RI2-ZV-oZe" firstAttribute="leading" secondItem="gc1-WP-dOJ" secondAttribute="leading" id="nj4-Bh-dBG"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="adminPlaylistTableView" destination="RI2-ZV-oZe" id="AAv-yr-ERE"/>
+                        <outlet property="seasonButton" destination="QBF-NV-D7s" id="9rA-2E-Zgi"/>
+                        <outlet property="seasonHeaderView" destination="9H5-Ux-fxy" id="fDx-1G-xyz"/>
+                        <outlet property="viewMoreButton" destination="5GZ-2s-heZ" id="fSn-qw-jNg"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Wvf-mC-Vf9" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <view contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="9H5-Ux-fxy">
+                    <rect key="frame" x="0.0" y="0.0" width="240" height="128"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <subviews>
+                        <button opaque="NO" contentMode="scaleToFill" semanticContentAttribute="forceRightToLeft" contentHorizontalAlignment="leading" contentVerticalAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="QBF-NV-D7s">
+                            <rect key="frame" x="8" y="46.666666666666657" width="30" height="35"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <accessibility key="accessibilityConfiguration">
+                                <accessibilityTraits key="traits" button="YES" image="YES"/>
+                            </accessibility>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="35" id="eYR-9n-Q36"/>
+                            </constraints>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                        </button>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="5GZ-2s-heZ">
+                            <rect key="frame" x="152" y="46.666666666666657" width="80" height="35"/>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="35" id="7xN-Og-eiV"/>
+                                <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="80" id="DW2-nq-7uo"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            <connections>
+                                <action selector="viewAllButtonAction:" destination="h8S-IP-KfR" eventType="touchUpInside" id="eZf-em-IiM"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <viewLayoutGuide key="safeArea" id="63m-jb-OPJ"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="5GZ-2s-heZ" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="QBF-NV-D7s" secondAttribute="trailing" constant="10" id="2ja-gw-vlx"/>
+                        <constraint firstAttribute="trailing" secondItem="5GZ-2s-heZ" secondAttribute="trailing" constant="8" id="4rm-M2-ybF"/>
+                        <constraint firstItem="QBF-NV-D7s" firstAttribute="leading" secondItem="9H5-Ux-fxy" secondAttribute="leading" constant="8" id="IUj-H4-h0Y"/>
+                        <constraint firstItem="QBF-NV-D7s" firstAttribute="centerY" secondItem="9H5-Ux-fxy" secondAttribute="centerY" id="nan-HN-ORB"/>
+                        <constraint firstItem="5GZ-2s-heZ" firstAttribute="centerY" secondItem="9H5-Ux-fxy" secondAttribute="centerY" id="nru-o2-vhz"/>
+                    </constraints>
+                </view>
+            </objects>
+            <point key="canvasLocation" x="2216" y="780"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="banner.jpg" width="1600" height="900"/>
+        <image name="overlay_grad" width="240" height="161"/>
+        <image name="phoenixOverlay" width="720" height="483"/>
+        <image name="raidenPlayVector" width="19.333333969116211" height="24"/>
+        <systemColor name="linkColor">
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBlueColor">
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemCyanColor">
+            <color red="0.19607843137254902" green="0.67843137254901964" blue="0.90196078431372551" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

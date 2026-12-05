@@ -1,0 +1,21 @@
+{
+  "images" : [
+    {
+      "filename" : "Ipad2048_splash_screen_ios-1733925848816-1733925867044.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

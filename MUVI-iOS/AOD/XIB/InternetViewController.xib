@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="InternetViewController" customModule="AppStoreCollectionViewLayout_Demo" customModuleProvider="target">
+            <connections>
+                <outlet property="backgroundImage" destination="hZo-6P-mVh" id="HRw-o7-Xtq"/>
+                <outlet property="noInternetConnection" destination="Zmv-Xl-IRF" id="yFW-Cw-zLB"/>
+                <outlet property="tryAgain" destination="DJH-sG-5MZ" id="5Ru-xg-TwY"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BackgroundImage" translatesAutoresizingMaskIntoConstraints="NO" id="hZo-6P-mVh">
+                    <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                </imageView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No internet connection" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zmv-Xl-IRF">
+                    <rect key="frame" x="100" y="305.5" width="175.5" height="56"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="56" id="WQV-ip-JSQ"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="DJH-sG-5MZ">
+                    <rect key="frame" x="154" y="384" width="67" height="30"/>
+                    <state key="normal" title="Try again!"/>
+                    <connections>
+                        <action selector="tryAgainFunc:" destination="-1" eventType="touchUpInside" id="0Fo-lK-2zM"/>
+                    </connections>
+                </button>
+            </subviews>
+            <color key="backgroundColor" cocoaTouchSystemColor="viewFlipsideBackgroundColor"/>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="hZo-6P-mVh" secondAttribute="trailing" id="8fi-xK-SnP"/>
+                <constraint firstItem="Zmv-Xl-IRF" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" id="Cnz-T7-6Jp"/>
+                <constraint firstItem="hZo-6P-mVh" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="KWF-hQ-ysx"/>
+                <constraint firstAttribute="bottom" secondItem="hZo-6P-mVh" secondAttribute="bottom" id="Pt0-lz-iqM"/>
+                <constraint firstItem="DJH-sG-5MZ" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="rgK-Mb-ecX"/>
+                <constraint firstItem="hZo-6P-mVh" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="rlo-aD-DGS"/>
+                <constraint firstItem="DJH-sG-5MZ" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" constant="65.5" id="sVL-ge-bFT"/>
+                <constraint firstItem="Zmv-Xl-IRF" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="ye9-td-5pd"/>
+            </constraints>
+            <point key="canvasLocation" x="33.5" y="73.5"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="BackgroundImage" width="1536" height="2048"/>
+    </resources>
+</document>

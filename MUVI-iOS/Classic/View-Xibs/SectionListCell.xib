@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="12120" systemVersion="16F73" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="12088"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="RobotoCondensed-Bold.ttf">
+            <string>RobotoCondensed-Bold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="SectionListCell" rowHeight="174" id="8RX-fR-QjZ" customClass="SectionListCell" customModule="Vishwam_tv" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="174"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="8RX-fR-QjZ" id="6XG-a5-mUk">
+                <rect key="frame" x="0.0" y="0.0" width="375" height="173.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="61h-LD-JCG">
+                        <rect key="frame" x="8" y="5" width="263" height="21"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="21" id="ORE-nT-b1s"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" name="RobotoCondensed-Bold" family="Roboto Condensed" pointSize="17"/>
+                        <color key="textColor" white="0.33333333333333331" alpha="1" colorSpace="calibratedWhite"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <button opaque="NO" contentMode="scaleToFill" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bnv-29-FHJ">
+                        <rect key="frame" x="290" y="5" width="77" height="21"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="21" id="j7k-Z4-3An"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" name="RobotoCondensed-Bold" family="Roboto Condensed" pointSize="14"/>
+                        <state key="normal" title="View More">
+                            <color key="titleColor" red="0.92156862750000001" green="0.023529411760000001" blue="0.035294117649999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        </state>
+                    </button>
+                    <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="DsS-Oa-GaB">
+                        <rect key="frame" x="0.0" y="34" width="375" height="140"/>
+                        <color key="backgroundColor" red="0.086274509803921567" green="0.086274509803921567" blue="0.086274509803921567" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="pAW-aD-Nxc">
+                            <size key="itemSize" width="50" height="50"/>
+                            <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                            <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                            <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                        </collectionViewFlowLayout>
+                        <connections>
+                            <outlet property="dataSource" destination="8RX-fR-QjZ" id="kcB-Yz-ou9"/>
+                            <outlet property="delegate" destination="8RX-fR-QjZ" id="Xik-1o-RHW"/>
+                        </connections>
+                    </collectionView>
+                </subviews>
+                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="DsS-Oa-GaB" secondAttribute="bottom" constant="-0.5" id="MtR-Al-4xJ"/>
+                    <constraint firstItem="DsS-Oa-GaB" firstAttribute="top" secondItem="bnv-29-FHJ" secondAttribute="bottom" constant="8" id="Uss-TN-roz"/>
+                    <constraint firstItem="DsS-Oa-GaB" firstAttribute="leading" secondItem="6XG-a5-mUk" secondAttribute="leading" id="X43-FY-kjS"/>
+                    <constraint firstAttribute="trailing" secondItem="DsS-Oa-GaB" secondAttribute="trailing" id="cJC-3X-BCV"/>
+                    <constraint firstItem="bnv-29-FHJ" firstAttribute="top" secondItem="6XG-a5-mUk" secondAttribute="top" constant="5" id="fbr-SF-a0A"/>
+                    <constraint firstItem="61h-LD-JCG" firstAttribute="leading" secondItem="6XG-a5-mUk" secondAttribute="leading" constant="8" id="ju6-9k-XzK"/>
+                    <constraint firstItem="61h-LD-JCG" firstAttribute="top" secondItem="6XG-a5-mUk" secondAttribute="top" constant="5" id="otj-CT-hoc"/>
+                    <constraint firstAttribute="trailing" secondItem="bnv-29-FHJ" secondAttribute="trailing" constant="8" id="xd7-gh-S8W"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" red="0.086274509803921567" green="0.086274509803921567" blue="0.086274509803921567" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <connections>
+                <outlet property="collectionViewCell" destination="DsS-Oa-GaB" id="Y6c-VQ-DlF"/>
+                <outlet property="sectionName" destination="61h-LD-JCG" id="7m4-5n-0GW"/>
+            </connections>
+            <point key="canvasLocation" x="31.5" y="94"/>
+        </tableViewCell>
+    </objects>
+</document>

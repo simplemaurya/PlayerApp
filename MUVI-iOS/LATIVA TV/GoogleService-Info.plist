@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>495427619123-g283potbfn6botbvl99nhl9ht09r8cvo.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.495427619123-g283potbfn6botbvl99nhl9ht09r8cvo</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>495427619123-unn1ebuutadts49ak8jkmcr4usahsdv3.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyAtGxdcq12eP3VQdvDUncEjwFrT08bL_dk</string>
+	<key>GCM_SENDER_ID</key>
+	<string>495427619123</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.release.lativo</string>
+	<key>PROJECT_ID</key>
+	<string>lativotv</string>
+	<key>STORAGE_BUCKET</key>
+	<string>lativotv.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:495427619123:ios:fb619874d5971bf8391646</string>
+</dict>
+</plist>

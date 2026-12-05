@@ -1,0 +1,21 @@
+{
+  "images" : [
+    {
+      "filename" : "Ipadtribenew_2048_x_2732_px_-1724789100626.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

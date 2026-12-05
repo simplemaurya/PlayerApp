@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="258" id="KGk-i7-Jjw" customClass="EPGChannelDetailsProgramTableViewCell" customModule="AFG" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="869" height="258"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="869" height="258"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="sVI-cv-fTs">
+                        <rect key="frame" x="0.0" y="0.0" width="869" height="50"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="50" id="Vkt-Fp-Bk5"/>
+                        </constraints>
+                        <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="8Gk-5x-dvP">
+                            <size key="itemSize" width="128" height="128"/>
+                            <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                            <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                            <inset key="sectionInset" minX="15" minY="0.0" maxX="15" maxY="0.0"/>
+                        </collectionViewFlowLayout>
+                    </collectionView>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="eAz-BW-ln3">
+                        <rect key="frame" x="5" y="50" width="859" height="208"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Syw-Ex-HVM">
+                                <rect key="frame" x="0.0" y="0.0" width="100" height="208"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="100" id="qid-kR-mEV"/>
+                                </constraints>
+                            </tableView>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="2QM-0A-Dbq">
+                                <rect key="frame" x="100" y="0.0" width="759" height="208"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" scrollDirection="horizontal" minimumLineSpacing="10" minimumInteritemSpacing="10" id="VFI-Ip-V6l">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                            </collectionView>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="Syw-Ex-HVM" firstAttribute="top" secondItem="eAz-BW-ln3" secondAttribute="top" id="HQy-HW-Oql"/>
+                            <constraint firstAttribute="trailing" secondItem="2QM-0A-Dbq" secondAttribute="trailing" id="R8c-fz-6Vf"/>
+                            <constraint firstItem="2QM-0A-Dbq" firstAttribute="top" secondItem="eAz-BW-ln3" secondAttribute="top" id="Rej-1v-0r6"/>
+                            <constraint firstItem="Syw-Ex-HVM" firstAttribute="leading" secondItem="eAz-BW-ln3" secondAttribute="leading" id="bfC-xK-e9E"/>
+                            <constraint firstAttribute="bottom" secondItem="Syw-Ex-HVM" secondAttribute="bottom" id="gzj-rT-xJ4"/>
+                            <constraint firstItem="2QM-0A-Dbq" firstAttribute="leading" secondItem="Syw-Ex-HVM" secondAttribute="trailing" id="qeg-OK-sfb"/>
+                            <constraint firstAttribute="bottom" secondItem="2QM-0A-Dbq" secondAttribute="bottom" id="zMa-MF-Whl"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="eAz-BW-ln3" firstAttribute="top" secondItem="sVI-cv-fTs" secondAttribute="bottom" id="0N6-yd-CXa"/>
+                    <constraint firstAttribute="bottom" secondItem="eAz-BW-ln3" secondAttribute="bottom" id="DJF-ZO-sZQ"/>
+                    <constraint firstAttribute="trailing" secondItem="sVI-cv-fTs" secondAttribute="trailing" id="E7f-GD-Kpo"/>
+                    <constraint firstAttribute="trailing" secondItem="eAz-BW-ln3" secondAttribute="trailing" constant="5" id="ICu-TX-LxW"/>
+                    <constraint firstItem="sVI-cv-fTs" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="LlY-8E-4Ag"/>
+                    <constraint firstItem="eAz-BW-ln3" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="5" id="a20-fV-DEh"/>
+                    <constraint firstItem="sVI-cv-fTs" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" id="nS0-1J-mwo"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="bottomView" destination="eAz-BW-ln3" id="6FA-Qb-C5K"/>
+                <outlet property="collectionView" destination="2QM-0A-Dbq" id="gi1-pR-kvt"/>
+                <outlet property="daysCollectionView" destination="sVI-cv-fTs" id="HRV-5t-Diw"/>
+                <outlet property="tableView" destination="Syw-Ex-HVM" id="FqA-jE-dta"/>
+            </connections>
+            <point key="canvasLocation" x="303.05343511450383" y="77.464788732394368"/>
+        </tableViewCell>
+    </objects>
+</document>

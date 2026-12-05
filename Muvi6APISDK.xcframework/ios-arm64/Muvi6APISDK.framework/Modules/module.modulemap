@@ -1,0 +1,3 @@
+framework module Muvi6APISDK {
+  header "Muvi6APISDK-Swift.h"
+}

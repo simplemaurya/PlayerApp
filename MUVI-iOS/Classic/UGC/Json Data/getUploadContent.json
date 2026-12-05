@@ -1,0 +1,13 @@
+{
+    "code": 200,
+    "status": "OK",
+    "msg": "Broadcast Content created successfully.",
+    "feed_url": "rtmp://52.20.205.94/live/demo-1534254235?user=0n6k8hHz&pass=lPGOj15K",
+    "stream_url": "rtmp://52.20.205.94/live",
+    "stream_key": "demo-1534254235?user=0n6k8hHz&pass=lPGOj15K",
+    "movie_id": "128961",
+    "uniq_id": "1ae6ca225d8515c0e2942e7a25c91503",
+    "movie_stream_uniq_id": "8f294b79e720b79f12db98af8d33649c",
+    "upload_video_path":"https://www.muvi.com/upload.php"
+    
+}

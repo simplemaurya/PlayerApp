@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyApjnQ7V3ZbE_DJPi5x00S9EJJZ9CssPXY</string>
+	<key>GCM_SENDER_ID</key>
+	<string>598073114254</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.release.tribedigitaltv</string>
+	<key>PROJECT_ID</key>
+	<string>tribedigitaltv-b3dbb</string>
+	<key>STORAGE_BUCKET</key>
+	<string>tribedigitaltv-b3dbb.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:598073114254:ios:887757292dc3efdffc53df</string>
+</dict>
+</plist>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_5" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21678"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ViewallShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+            <connections>
+                <outlet property="collectionViews" destination="FK8-k2-Lky" id="vyM-Co-t5F"/>
+                <outlet property="mainViews" destination="iN0-l3-epB" id="fT7-a4-9m8"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" scrollEnabled="NO" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="FK8-k2-Lky">
+                    <rect key="frame" x="0.0" y="54" width="414" height="808"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="12" minimumInteritemSpacing="12" id="koe-hG-wJ8">
+                        <size key="itemSize" width="128" height="128"/>
+                        <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                        <inset key="sectionInset" minX="20" minY="0.0" maxX="20" maxY="0.0"/>
+                    </collectionViewFlowLayout>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="86S-Pk-avf"/>
+                        <outlet property="delegate" destination="-1" id="9CZ-Ny-t1g"/>
+                    </connections>
+                </collectionView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="FK8-k2-Lky" secondAttribute="trailing" id="E9e-Om-RD6"/>
+                <constraint firstItem="FK8-k2-Lky" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" constant="10" id="WDF-PS-MaR"/>
+                <constraint firstItem="FK8-k2-Lky" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="twG-h5-LTX"/>
+                <constraint firstItem="FK8-k2-Lky" firstAttribute="bottom" secondItem="vUN-kp-3ea" secondAttribute="bottom" id="txu-ii-yL1"/>
+            </constraints>
+            <point key="canvasLocation" x="-30" y="74"/>
+        </view>
+    </objects>
+</document>

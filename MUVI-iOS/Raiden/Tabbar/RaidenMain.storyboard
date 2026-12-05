@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24412" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24405"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Raiden Tabbar View Controller-->
+        <scene sceneID="twK-97-C04">
+            <objects>
+                <tabBarController storyboardIdentifier="RaidenTabbarViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="GYu-hV-CIB" customClass="RaidenTabbarViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" translucent="NO" id="0Za-SH-8iS">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="49"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </tabBar>
+                    <connections>
+                        <outlet property="audioStickyPlayer" destination="Pdt-Id-kj8" id="RDE-QQ-ljN"/>
+                        <outlet property="castView" destination="kB2-3I-49e" id="nCF-io-FkL"/>
+                        <segue destination="gJ6-ok-pUs" kind="relationship" relationship="viewControllers" id="Ebd-Zu-CLo"/>
+                        <segue destination="wye-hQ-NkD" kind="relationship" relationship="viewControllers" id="K76-fK-Mmb"/>
+                        <segue destination="709-8u-7nz" kind="relationship" relationship="viewControllers" id="zJc-YZ-n0m"/>
+                        <segue destination="S1K-1T-kPo" kind="relationship" relationship="viewControllers" id="er6-De-Mer"/>
+                        <segue destination="r8Z-ZZ-NnT" kind="relationship" relationship="viewControllers" id="aGG-FE-hZT"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="3sO-3p-RXo" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <view contentMode="scaleToFill" id="kB2-3I-49e">
+                    <rect key="frame" x="0.0" y="0.0" width="388" height="128"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <viewLayoutGuide key="safeArea" id="H0j-WF-063"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                </view>
+                <view hidden="YES" contentMode="scaleToFill" id="Pdt-Id-kj8">
+                    <rect key="frame" x="0.0" y="0.0" width="388" height="128"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <viewLayoutGuide key="safeArea" id="VHv-fZ-Xsr"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                </view>
+            </objects>
+            <point key="canvasLocation" x="-1011" y="-904"/>
+        </scene>
+        <!--Custom Navigation Controller-->
+        <scene sceneID="0rp-UA-XDi">
+            <objects>
+                <navigationController id="gJ6-ok-pUs" customClass="CustomNavigationController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="" image="tab_home_unselected" selectedImage="tab_home_selected" id="t5u-1p-m4a"/>
+                    <nil key="simulatedTopBarMetrics"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" translucent="NO" id="ab0-bQ-sW7">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <toolbar key="toolbar" opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="pO8-9d-YDy">
+                        <autoresizingMask key="autoresizingMask"/>
+                    </toolbar>
+                    <connections>
+                        <segue destination="Yar-Yu-bP5" kind="relationship" relationship="rootViewController" id="VxK-ZG-F69"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="B0H-2c-U7J" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="285" y="-1856"/>
+        </scene>
+        <!--RaidenHomeViewController-->
+        <scene sceneID="9um-D8-v6y">
+            <objects>
+                <viewControllerPlaceholder storyboardName="RaidenHome" referencedIdentifier="RaidenHomeViewController" id="Yar-Yu-bP5" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="jNL-QH-Gav"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="J7v-je-nlr" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1314" y="-1856"/>
+        </scene>
+        <!--Custom Navigation Controller-->
+        <scene sceneID="0t9-Ck-sli">
+            <objects>
+                <navigationController id="wye-hQ-NkD" customClass="CustomNavigationController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" tag="1" title="" image="epgSelectedIcon" selectedImage="epgSelectedIcon" id="CnL-eb-jPS"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" translucent="NO" id="W6o-Gm-LZA">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="3YL-kX-zFo" kind="relationship" relationship="rootViewController" id="ufW-SE-eUm"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="cgu-qt-MJX" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="285" y="-1157"/>
+        </scene>
+        <!--EPGViewController-->
+        <scene sceneID="ffn-gF-0BC">
+            <objects>
+                <viewControllerPlaceholder storyboardName="EPG" referencedIdentifier="EPGViewController" id="3YL-kX-zFo" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="YFi-gS-lqp"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Ceu-Zl-zZH" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1419" y="-1157"/>
+        </scene>
+        <!--Custom Navigation Controller-->
+        <scene sceneID="vuB-6U-bkm">
+            <objects>
+                <navigationController id="r8Z-ZZ-NnT" customClass="CustomNavigationController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" tag="3" title="" image="tab_profile_unselected" selectedImage="tab_profile_selected" id="CPt-xy-pBY"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" translucent="NO" id="KbR-3Q-PzX">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="8ut-w0-Tri" kind="relationship" relationship="rootViewController" id="7W0-vD-GxL"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="L2G-DY-j1h" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="285" y="220"/>
+        </scene>
+        <!--RaidenProfileViewController-->
+        <scene sceneID="FFC-fx-7yZ">
+            <objects>
+                <viewControllerPlaceholder storyboardName="RaidenProfile" referencedIdentifier="RaidenProfileViewController" id="8ut-w0-Tri" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="k9m-AW-Kmm"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="AcW-iv-WZu" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1375" y="220"/>
+        </scene>
+        <!--Custom Navigation Controller-->
+        <scene sceneID="ceO-sR-wxf">
+            <objects>
+                <navigationController id="wtk-m0-Wqu" customClass="CustomNavigationController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" tag="4" title="" image="menuIcon" selectedImage="menuIcon" id="qIz-oA-gHF"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" translucent="NO" id="jVo-vy-CcK">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="fS2-Dd-CW7" kind="relationship" relationship="rootViewController" id="iSI-6i-54w"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="zMQ-wk-1fQ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="285" y="1559"/>
+        </scene>
+        <!--RaidenMenuViewController-->
+        <scene sceneID="ylV-xr-gO2">
+            <objects>
+                <viewControllerPlaceholder storyboardName="RaidenMenu" referencedIdentifier="RaidenMenuViewController" id="fS2-Dd-CW7" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="tYm-dK-GU3"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="HUH-5R-fCz" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1253" y="1558"/>
+        </scene>
+        <!--RaidenShortsViewController-->
+        <scene sceneID="Brc-O7-yfQ">
+            <objects>
+                <viewControllerPlaceholder storyboardName="RaidenShorts" referencedIdentifier="RaidenShortsViewController" id="rA0-re-PYv" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="XUk-xB-OFh"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="KiQ-2K-RPz" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1258" y="887"/>
+        </scene>
+        <!--Custom Navigation Controller-->
+        <scene sceneID="C5k-Eo-ch5">
+            <objects>
+                <navigationController id="709-8u-7nz" customClass="CustomNavigationController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="" image="shorts_icon" selectedImage="shorts_icon" id="aJK-vz-WBW"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="fwW-GY-4ZR">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="rA0-re-PYv" kind="relationship" relationship="rootViewController" id="cKb-ah-feV"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Pym-id-sAm" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="285" y="888"/>
+        </scene>
+        <!--Custom Navigation Controller-->
+        <scene sceneID="46l-FO-AlI">
+            <objects>
+                <navigationController id="S1K-1T-kPo" customClass="CustomNavigationController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" tag="2" title="" image="tab_search_unselected" selectedImage="tab_search_selected" id="xoe-4l-0ET"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" translucent="NO" id="ZPe-Ka-qL1">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="G7E-Tl-XYP" kind="relationship" relationship="rootViewController" id="N43-7G-bRs"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dPo-0f-1t1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="285" y="-465"/>
+        </scene>
+        <!--RaidenSearchViewController-->
+        <scene sceneID="Y0k-W4-x4u">
+            <objects>
+                <viewControllerPlaceholder storyboardName="RaidenSearch" referencedIdentifier="RaidenSearchViewController" id="G7E-Tl-XYP" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="hqj-tG-6rc"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="axs-Qb-U9a" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1318" y="-465"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="epgSelectedIcon" width="24.333333969116211" height="24"/>
+        <image name="menuIcon" width="24" height="24"/>
+        <image name="shorts_icon" width="32" height="23"/>
+        <image name="tab_home_selected" width="24" height="24"/>
+        <image name="tab_home_unselected" width="24" height="24"/>
+        <image name="tab_profile_selected" width="24.333333969116211" height="24"/>
+        <image name="tab_profile_unselected" width="24.333333969116211" height="24"/>
+        <image name="tab_search_selected" width="24" height="24"/>
+        <image name="tab_search_unselected" width="24" height="24"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

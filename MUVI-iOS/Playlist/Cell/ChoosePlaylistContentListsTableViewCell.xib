@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" rowHeight="80" id="KGk-i7-Jjw" customClass="ChoosePlaylistContentListsTableViewCell" customModule="MuviOnyx" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="366" height="80"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="366" height="80"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Gii-In-pCJ">
+                        <rect key="frame" x="0.0" y="5" width="366" height="70"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ymJ-EF-P1E">
+                                <rect key="frame" x="0.0" y="3" width="120" height="64"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </view>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="1k3-yX-22k">
+                                <rect key="frame" x="0.0" y="3" width="120" height="64"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="64" id="KgI-27-iSo"/>
+                                    <constraint firstAttribute="width" constant="120" id="RYb-fl-Gxw"/>
+                                </constraints>
+                            </imageView>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="r1A-zu-idv">
+                                <rect key="frame" x="130" y="13.666666666666668" width="201" height="42.666666666666657"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Today’s Hits" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d9q-ct-Fhn">
+                                        <rect key="frame" x="0.0" y="0.0" width="201" height="20.333333333333332"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="5th Dec, 2023" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nAK-RQ-In0">
+                                        <rect key="frame" x="0.0" y="28.333333333333332" width="201" height="14.333333333333332"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JnP-vN-czE">
+                                <rect key="frame" x="341" y="23" width="25" height="24"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="24" id="U7f-Oi-4EF"/>
+                                    <constraint firstAttribute="width" constant="25" id="xDG-R9-gFV"/>
+                                </constraints>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" image="choosePlaylistUnselectIcon"/>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="ymJ-EF-P1E" firstAttribute="bottom" secondItem="1k3-yX-22k" secondAttribute="bottom" id="4c7-qa-C3C"/>
+                            <constraint firstItem="1k3-yX-22k" firstAttribute="centerY" secondItem="Gii-In-pCJ" secondAttribute="centerY" id="4gz-Q4-EWK"/>
+                            <constraint firstItem="ymJ-EF-P1E" firstAttribute="leading" secondItem="1k3-yX-22k" secondAttribute="leading" id="5X2-Hc-v5H"/>
+                            <constraint firstItem="r1A-zu-idv" firstAttribute="centerY" secondItem="1k3-yX-22k" secondAttribute="centerY" id="Dd1-fe-kaw"/>
+                            <constraint firstItem="JnP-vN-czE" firstAttribute="centerY" secondItem="Gii-In-pCJ" secondAttribute="centerY" id="RYr-tW-lVZ"/>
+                            <constraint firstItem="ymJ-EF-P1E" firstAttribute="top" secondItem="1k3-yX-22k" secondAttribute="top" id="ShU-Yv-VMD"/>
+                            <constraint firstAttribute="trailing" secondItem="JnP-vN-czE" secondAttribute="trailing" id="Tu2-J2-uQb"/>
+                            <constraint firstItem="r1A-zu-idv" firstAttribute="leading" secondItem="1k3-yX-22k" secondAttribute="trailing" constant="10" id="Zbh-q3-K0g"/>
+                            <constraint firstItem="1k3-yX-22k" firstAttribute="leading" secondItem="Gii-In-pCJ" secondAttribute="leading" id="fXV-gD-nbp"/>
+                            <constraint firstItem="JnP-vN-czE" firstAttribute="leading" secondItem="r1A-zu-idv" secondAttribute="trailing" constant="10" id="t2A-cZ-M6D"/>
+                            <constraint firstItem="ymJ-EF-P1E" firstAttribute="trailing" secondItem="1k3-yX-22k" secondAttribute="trailing" id="v9s-aH-zRw"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="Gii-In-pCJ" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="KWl-Px-pPB"/>
+                    <constraint firstAttribute="bottom" secondItem="Gii-In-pCJ" secondAttribute="bottom" constant="5" id="fyN-fL-bfg"/>
+                    <constraint firstItem="Gii-In-pCJ" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="nxG-sM-ngl"/>
+                    <constraint firstAttribute="trailing" secondItem="Gii-In-pCJ" secondAttribute="trailing" id="wH8-Ca-dzP"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="innerView" destination="Gii-In-pCJ" id="oW5-PZ-qHn"/>
+                <outlet property="playlistContentDetailsStackView" destination="r1A-zu-idv" id="F7C-D4-y1j"/>
+                <outlet property="playlistCreatedDateLabel" destination="nAK-RQ-In0" id="WaH-6Z-ae5"/>
+                <outlet property="playlistMenuButton" destination="JnP-vN-czE" id="1oK-L1-uHh"/>
+                <outlet property="playlistNameLabel" destination="d9q-ct-Fhn" id="EMD-ve-qBU"/>
+                <outlet property="playlistPosterImage" destination="1k3-yX-22k" id="fPD-NK-CzP"/>
+                <outlet property="posterHeightConstraint" destination="KgI-27-iSo" id="zcl-bI-cTU"/>
+                <outlet property="posterInnerView" destination="ymJ-EF-P1E" id="bXa-Af-bpw"/>
+                <outlet property="posterWidthConstraint" destination="RYb-fl-Gxw" id="rku-6Z-S0E"/>
+            </connections>
+            <point key="canvasLocation" x="-54.961832061068698" y="32.394366197183103"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="choosePlaylistUnselectIcon" width="24" height="24"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

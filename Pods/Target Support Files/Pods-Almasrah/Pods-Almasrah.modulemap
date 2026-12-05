@@ -1,0 +1,6 @@
+framework module Pods_Almasrah {
+  umbrella header "Pods-Almasrah-umbrella.h"
+
+  export *
+  module * { export * }
+}

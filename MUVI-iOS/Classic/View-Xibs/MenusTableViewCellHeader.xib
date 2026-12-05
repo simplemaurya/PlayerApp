@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14109" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14088"/>
+        <capability name="Aspect ratio constraints" minToolsVersion="5.1"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="RobotoCondensed-Bold.ttf">
+            <string>RobotoCondensed-Bold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="MenusTableViewCellHeader" id="vll-RF-106" customClass="MenusTableViewCellHeader" customModule="AppStoreCollectionViewLayout_Demo" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="50"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="vll-RF-106" id="nry-kd-Z19">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="49.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="aRn-2T-YUM">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="50"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="wordWrap" translatesAutoresizingMaskIntoConstraints="NO" id="HX4-Tz-ItG">
+                                <rect key="frame" x="15" y="15" width="296" height="27"/>
+                                <fontDescription key="fontDescription" name="RobotoCondensed-Bold" family="Roboto Condensed" pointSize="20"/>
+                                <color key="tintColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <state key="normal">
+                                    <color key="titleColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
+                                    <color key="titleShadowColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                </state>
+                            </button>
+                            <imageView hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="camera.png" translatesAutoresizingMaskIntoConstraints="NO" id="kfX-Pi-ILV">
+                                <rect key="frame" x="4" y="17" width="25" height="25"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="25" id="Ne9-Na-J5b"/>
+                                    <constraint firstAttribute="height" constant="25" id="l0x-WF-xpt"/>
+                                </constraints>
+                            </imageView>
+                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="4l5-W6-0ZX">
+                                <rect key="frame" x="0.0" y="6" width="320" height="1"/>
+                                <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="1" id="haL-l4-SM4"/>
+                                </constraints>
+                            </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="q0Z-J0-6Om">
+                                <rect key="frame" x="292" y="19" width="20" height="20"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" secondItem="q0Z-J0-6Om" secondAttribute="height" multiplier="1:1" id="ngY-05-gQl"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="16"/>
+                                <state key="normal" image="collapsed.png">
+                                    <color key="titleColor" red="0.015686274510000001" green="0.31372549020000001" blue="0.44705882349999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </state>
+                                <state key="selected" image="expanded.png">
+                                    <color key="titleColor" red="0.015686274510000001" green="0.31372549020000001" blue="0.44705882349999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </state>
+                            </button>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="drawer-devider.png" translatesAutoresizingMaskIntoConstraints="NO" id="xvZ-6Z-dF7">
+                                <rect key="frame" x="0.0" y="1" width="320" height="2"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="2" id="mZw-C2-a3C"/>
+                                </constraints>
+                            </imageView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="4l5-W6-0ZX" secondAttribute="trailing" id="4b5-RL-6ub"/>
+                            <constraint firstItem="4l5-W6-0ZX" firstAttribute="top" secondItem="aRn-2T-YUM" secondAttribute="top" constant="6" id="D9u-Gb-SzO"/>
+                            <constraint firstAttribute="trailing" secondItem="xvZ-6Z-dF7" secondAttribute="trailing" id="DO4-Wb-gJe"/>
+                            <constraint firstItem="q0Z-J0-6Om" firstAttribute="centerY" secondItem="aRn-2T-YUM" secondAttribute="centerY" constant="3.5" id="E7F-sw-2nD"/>
+                            <constraint firstItem="HX4-Tz-ItG" firstAttribute="bottom" secondItem="kfX-Pi-ILV" secondAttribute="bottom" id="GOb-U2-LDb"/>
+                            <constraint firstItem="HX4-Tz-ItG" firstAttribute="leading" secondItem="aRn-2T-YUM" secondAttribute="leading" constant="15" id="IEd-fw-El0"/>
+                            <constraint firstAttribute="bottom" secondItem="kfX-Pi-ILV" secondAttribute="bottom" constant="8" id="KqP-b1-zhY"/>
+                            <constraint firstAttribute="width" constant="320" id="Mvf-St-eV7"/>
+                            <constraint firstItem="kfX-Pi-ILV" firstAttribute="leading" secondItem="HX4-Tz-ItG" secondAttribute="leading" constant="-11" id="VNI-zg-reG"/>
+                            <constraint firstAttribute="trailing" secondItem="q0Z-J0-6Om" secondAttribute="trailing" constant="8" id="XtY-qy-IR4"/>
+                            <constraint firstItem="xvZ-6Z-dF7" firstAttribute="top" secondItem="aRn-2T-YUM" secondAttribute="top" constant="1" id="ZPV-W3-qGW"/>
+                            <constraint firstItem="xvZ-6Z-dF7" firstAttribute="leading" secondItem="aRn-2T-YUM" secondAttribute="leading" id="aEe-ui-Gfr"/>
+                            <constraint firstItem="4l5-W6-0ZX" firstAttribute="leading" secondItem="aRn-2T-YUM" secondAttribute="leading" id="b5E-as-m3L"/>
+                            <constraint firstItem="HX4-Tz-ItG" firstAttribute="trailing" secondItem="q0Z-J0-6Om" secondAttribute="trailing" constant="-1" id="h7b-Fl-uUA"/>
+                            <constraint firstItem="HX4-Tz-ItG" firstAttribute="centerY" secondItem="q0Z-J0-6Om" secondAttribute="centerY" id="iBr-Qg-nLC"/>
+                            <constraint firstItem="kfX-Pi-ILV" firstAttribute="top" secondItem="aRn-2T-YUM" secondAttribute="top" constant="17" id="zal-wU-aAa"/>
+                            <constraint firstItem="q0Z-J0-6Om" firstAttribute="top" secondItem="4l5-W6-0ZX" secondAttribute="bottom" constant="12" id="zwm-js-9fv"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="aRn-2T-YUM" secondAttribute="bottom" constant="-1" id="WtZ-Eu-1uz"/>
+                    <constraint firstAttribute="trailing" secondItem="aRn-2T-YUM" secondAttribute="trailing" id="YSh-ZJ-mdS"/>
+                    <constraint firstItem="aRn-2T-YUM" firstAttribute="leading" secondItem="nry-kd-Z19" secondAttribute="leading" id="f9t-Ch-KiA"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+            <connections>
+                <outlet property="btnExpandable" destination="q0Z-J0-6Om" id="pL5-gl-LuV"/>
+                <outlet property="btnforView" destination="aRn-2T-YUM" id="w4f-h1-Kef"/>
+                <outlet property="dividerImage" destination="xvZ-6Z-dF7" id="IbB-cC-8hd"/>
+                <outlet property="images1" destination="kfX-Pi-ILV" id="VMG-vX-DTg"/>
+                <outlet property="label1" destination="HX4-Tz-ItG" id="bxh-4c-nEH"/>
+                <outlet property="myView1" destination="4l5-W6-0ZX" id="anO-2F-TUi"/>
+            </connections>
+            <point key="canvasLocation" x="249" y="182"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="camera.png" width="16" height="16"/>
+        <image name="collapsed.png" width="16" height="16"/>
+        <image name="drawer-devider.png" width="497" height="3"/>
+        <image name="expanded.png" width="16" height="16"/>
+    </resources>
+</document>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="VideoPlayListCreateTableViewCell" rowHeight="84" id="KGk-i7-Jjw" customClass="VideoPlayListCreateTableViewCell" customModule="MuviOnyx" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="387" height="84"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="387" height="84"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="WbM-xn-NCi">
+                        <rect key="frame" x="0.0" y="5" width="387" height="73"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8hZ-1I-4Cc">
+                                <rect key="frame" x="0.0" y="4.6666666666666643" width="120" height="63.999999999999993"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="64" id="QZs-6H-EQU"/>
+                                    <constraint firstAttribute="width" constant="120" id="icx-pO-VU4"/>
+                                </constraints>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            </button>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="plusPlaylistIcon" translatesAutoresizingMaskIntoConstraints="NO" id="QAu-nW-kMT">
+                                <rect key="frame" x="42" y="18.666666666666671" width="36" height="36"/>
+                                <color key="tintColor" systemColor="secondarySystemBackgroundColor"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="36" id="07H-2q-V2a"/>
+                                    <constraint firstAttribute="height" constant="36" id="mXD-ha-I6k"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Create Playlist" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uON-if-jLY">
+                                <rect key="frame" x="130" y="26.333333333333336" width="257" height="20.333333333333336"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tnD-2d-pTm">
+                                <rect key="frame" x="0.0" y="4.6666666666666643" width="120" height="63.999999999999993"/>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="uON-if-jLY" secondAttribute="trailing" id="1Zv-Ar-Xir"/>
+                            <constraint firstItem="uON-if-jLY" firstAttribute="leading" secondItem="8hZ-1I-4Cc" secondAttribute="trailing" constant="10" id="3K8-hl-Cg7"/>
+                            <constraint firstItem="8hZ-1I-4Cc" firstAttribute="centerY" secondItem="WbM-xn-NCi" secondAttribute="centerY" id="3S8-eb-NBe"/>
+                            <constraint firstItem="tnD-2d-pTm" firstAttribute="leading" secondItem="8hZ-1I-4Cc" secondAttribute="leading" id="8Iw-VQ-7yn"/>
+                            <constraint firstItem="tnD-2d-pTm" firstAttribute="top" secondItem="8hZ-1I-4Cc" secondAttribute="top" id="DDp-DU-GiH"/>
+                            <constraint firstItem="uON-if-jLY" firstAttribute="centerY" secondItem="WbM-xn-NCi" secondAttribute="centerY" id="J1H-FH-I07"/>
+                            <constraint firstItem="QAu-nW-kMT" firstAttribute="centerX" secondItem="8hZ-1I-4Cc" secondAttribute="centerX" id="Q1h-TJ-aBW"/>
+                            <constraint firstItem="tnD-2d-pTm" firstAttribute="bottom" secondItem="8hZ-1I-4Cc" secondAttribute="bottom" id="VQO-Kz-x3F"/>
+                            <constraint firstItem="QAu-nW-kMT" firstAttribute="centerY" secondItem="8hZ-1I-4Cc" secondAttribute="centerY" id="VUk-li-0cV"/>
+                            <constraint firstItem="tnD-2d-pTm" firstAttribute="trailing" secondItem="8hZ-1I-4Cc" secondAttribute="trailing" id="dU0-yZ-fc4"/>
+                            <constraint firstItem="8hZ-1I-4Cc" firstAttribute="leading" secondItem="WbM-xn-NCi" secondAttribute="leading" id="ru2-4j-RT5"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="trailing" secondItem="WbM-xn-NCi" secondAttribute="trailing" id="Gzi-dn-ud3"/>
+                    <constraint firstItem="WbM-xn-NCi" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" id="Xmw-ga-J5i"/>
+                    <constraint firstAttribute="bottom" secondItem="WbM-xn-NCi" secondAttribute="bottom" constant="6" id="kVL-ct-xFU"/>
+                    <constraint firstItem="WbM-xn-NCi" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="rSm-ec-OqC"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="createPlaylistLabel" destination="uON-if-jLY" id="jv7-3Z-Pue"/>
+                <outlet property="createVideoPlaylistButton" destination="8hZ-1I-4Cc" id="oSP-j2-EPi"/>
+                <outlet property="innerView" destination="WbM-xn-NCi" id="IRy-iI-n2W"/>
+                <outlet property="plusButton" destination="tnD-2d-pTm" id="A4J-hL-3Bb"/>
+                <outlet property="plusIconImageView" destination="QAu-nW-kMT" id="4rk-qF-vZL"/>
+                <outlet property="videoPlusIconWidthConstraint" destination="icx-pO-VU4" id="rKh-ys-8PV"/>
+            </connections>
+            <point key="canvasLocation" x="132.06106870229007" y="33.802816901408455"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="plusPlaylistIcon" width="36" height="36"/>
+        <systemColor name="secondarySystemBackgroundColor">
+            <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

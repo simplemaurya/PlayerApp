@@ -1,0 +1,6 @@
+framework module Pods_Sapphire {
+  umbrella header "Pods-Sapphire-umbrella.h"
+
+  export *
+  module * { export * }
+}

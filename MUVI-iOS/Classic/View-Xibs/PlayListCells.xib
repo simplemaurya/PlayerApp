@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="PlayListCells" rowHeight="68" id="NTo-tx-fuo" customClass="PlayListCells" customModule="AWM" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="68"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="NTo-tx-fuo" id="hxl-3m-i0K">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="67.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" text="Label" lineBreakMode="wordWrap" numberOfLines="0" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CUT-SI-FfX">
+                        <rect key="frame" x="54" y="20" width="256" height="21"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="21" id="HAM-qY-cUF"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Label" lineBreakMode="wordWrap" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ywG-pK-fCU">
+                        <rect key="frame" x="71" y="44" width="31" height="15"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                        <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <button hidden="YES" opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" showsTouchWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="8d8-if-mhW">
+                        <rect key="frame" x="277" y="13" width="43" height="40"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <state key="normal" image="option"/>
+                    </button>
+                    <label opaque="NO" userInteractionEnabled="NO" alpha="0.20000000000000001" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iKN-ZG-KdN">
+                        <rect key="frame" x="10" y="65.5" width="300" height="1"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="1" id="m36-X5-LUL"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="playList" translatesAutoresizingMaskIntoConstraints="NO" id="HxC-dq-6lK">
+                        <rect key="frame" x="8" y="17" width="30" height="30"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="30" id="jDo-7h-qDN"/>
+                            <constraint firstAttribute="width" constant="30" id="rKQ-qN-tD9"/>
+                        </constraints>
+                    </imageView>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                <constraints>
+                    <constraint firstItem="HxC-dq-6lK" firstAttribute="leading" secondItem="hxl-3m-i0K" secondAttribute="leading" constant="8" id="2DD-vo-Y2L"/>
+                    <constraint firstItem="CUT-SI-FfX" firstAttribute="top" secondItem="hxl-3m-i0K" secondAttribute="top" constant="20" id="7V1-7P-Ch5"/>
+                    <constraint firstAttribute="trailing" secondItem="iKN-ZG-KdN" secondAttribute="trailing" constant="10" id="FhB-FI-z0o"/>
+                    <constraint firstAttribute="trailing" secondItem="CUT-SI-FfX" secondAttribute="trailing" constant="10" id="Laf-9T-OkK"/>
+                    <constraint firstItem="CUT-SI-FfX" firstAttribute="leading" secondItem="HxC-dq-6lK" secondAttribute="trailing" constant="16" id="T7v-Y3-704"/>
+                    <constraint firstAttribute="bottom" secondItem="iKN-ZG-KdN" secondAttribute="bottom" constant="1" id="XrZ-OL-wIj"/>
+                    <constraint firstItem="HxC-dq-6lK" firstAttribute="top" secondItem="hxl-3m-i0K" secondAttribute="top" constant="17" id="ZOa-Kv-A6y"/>
+                    <constraint firstItem="iKN-ZG-KdN" firstAttribute="leading" secondItem="hxl-3m-i0K" secondAttribute="leading" constant="10" id="naj-Xd-PMI"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+            <connections>
+                <outlet property="bottomView" destination="iKN-ZG-KdN" id="MW1-zr-qDT"/>
+                <outlet property="ganre" destination="ywG-pK-fCU" id="7Xy-gP-uV5"/>
+                <outlet property="images" destination="HxC-dq-6lK" id="sG2-ya-8dA"/>
+                <outlet property="optionButton" destination="8d8-if-mhW" id="Xpa-Ck-Cs6"/>
+                <outlet property="songName" destination="CUT-SI-FfX" id="7MX-wf-LtZ"/>
+            </connections>
+            <point key="canvasLocation" x="33.600000000000001" y="76.46176911544228"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="option" width="60" height="60"/>
+        <image name="playList" width="51.200000762939453" height="51.200000762939453"/>
+    </resources>
+</document>

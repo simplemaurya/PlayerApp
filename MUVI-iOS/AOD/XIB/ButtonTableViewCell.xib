@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="12120" systemVersion="16F73" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="12088"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" id="KGk-i7-Jjw" customClass="ButtonTableViewCell" customModule="AppStoreCollectionViewLayout_Demo" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="43.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="wPL-gT-XPa">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" showsTouchWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TiO-tn-0hr">
+                                <rect key="frame" x="20" y="7" width="110" height="30"/>
+                                <color key="backgroundColor" red="0.47058823529999999" green="0.25490196079999999" blue="0.15686274510000001" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="110" id="SP7-s0-3UB"/>
+                                    <constraint firstAttribute="height" constant="30" id="sC5-qh-GoO"/>
+                                </constraints>
+                                <state key="normal" title="CLEAR ALL">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" showsTouchWhenHighlighted="YES" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EBl-jd-tVJ">
+                                <rect key="frame" x="190" y="7" width="110" height="30"/>
+                                <color key="backgroundColor" red="0.47058823529999999" green="0.25490196079999999" blue="0.15686274510000001" alpha="1" colorSpace="calibratedRGB"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="30" id="HI9-zh-J0c"/>
+                                    <constraint firstAttribute="width" constant="110" id="jkt-g0-Jcn"/>
+                                </constraints>
+                                <state key="normal" title="APPLY">
+                                    <color key="titleColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                        <constraints>
+                            <constraint firstItem="TiO-tn-0hr" firstAttribute="top" secondItem="wPL-gT-XPa" secondAttribute="top" constant="7" id="0zG-AZ-itM"/>
+                            <constraint firstItem="TiO-tn-0hr" firstAttribute="leading" secondItem="wPL-gT-XPa" secondAttribute="leading" constant="20" id="2Dp-qf-Qvd"/>
+                            <constraint firstItem="EBl-jd-tVJ" firstAttribute="top" secondItem="wPL-gT-XPa" secondAttribute="top" constant="7" id="BdJ-Kh-Vko"/>
+                            <constraint firstAttribute="trailing" secondItem="EBl-jd-tVJ" secondAttribute="trailing" constant="20" id="U3f-di-fyl"/>
+                            <constraint firstAttribute="width" constant="320" id="bKh-zV-SNs"/>
+                            <constraint firstAttribute="height" constant="44" id="lnD-7x-efc"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                <constraints>
+                    <constraint firstItem="wPL-gT-XPa" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="0rv-NP-dCn"/>
+                    <constraint firstItem="wPL-gT-XPa" firstAttribute="centerX" secondItem="H2p-sc-9uM" secondAttribute="centerX" id="MhF-9u-BSt"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+            <connections>
+                <outlet property="clearButton" destination="TiO-tn-0hr" id="Knq-O4-kUg"/>
+                <outlet property="okayButton" destination="EBl-jd-tVJ" id="17B-F0-m0s"/>
+            </connections>
+        </tableViewCell>
+    </objects>
+</document>

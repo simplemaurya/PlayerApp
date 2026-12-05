@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14313.18" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14283.14"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="TableScrollViewReviews" rowHeight="86" id="MCS-TL-3YV" customClass="TableScrollViewReviewsCell" customModule="Aeon_Video" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="477" height="86"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="MCS-TL-3YV" id="Fmm-gG-wSn">
+                <rect key="frame" x="0.0" y="0.0" width="477" height="85.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jz3-7Q-vmp">
+                        <rect key="frame" x="20" y="8" width="437" height="19"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="19" id="L05-3z-uI3"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1Ds-Pt-LpB" customClass="CosmosView" customModule="Aeon_Video" customModuleProvider="target">
+                        <rect key="frame" x="20" y="35" width="145" height="20"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="145" id="DyL-XO-U7f"/>
+                        </constraints>
+                        <userDefinedRuntimeAttributes>
+                            <userDefinedRuntimeAttribute type="number" keyPath="rating">
+                                <real key="value" value="0.0"/>
+                            </userDefinedRuntimeAttribute>
+                            <userDefinedRuntimeAttribute type="color" keyPath="filledColor">
+                                <color key="value" red="0.96050801699999999" green="0.63067274699999998" blue="0.080463064619999997" alpha="1" colorSpace="calibratedRGB"/>
+                            </userDefinedRuntimeAttribute>
+                            <userDefinedRuntimeAttribute type="color" keyPath="emptyBorderColor">
+                                <color key="value" red="0.92156862750000001" green="0.023529411760000001" blue="0.035294117649999998" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </userDefinedRuntimeAttribute>
+                            <userDefinedRuntimeAttribute type="number" keyPath="emptyBorderWidth">
+                                <real key="value" value="1"/>
+                            </userDefinedRuntimeAttribute>
+                            <userDefinedRuntimeAttribute type="color" keyPath="filledBorderColor">
+                                <color key="value" red="0.96050801699999999" green="0.63067274699999998" blue="0.080463064619999997" alpha="1" colorSpace="calibratedRGB"/>
+                            </userDefinedRuntimeAttribute>
+                            <userDefinedRuntimeAttribute type="number" keyPath="starSize">
+                                <real key="value" value="20"/>
+                            </userDefinedRuntimeAttribute>
+                            <userDefinedRuntimeAttribute type="number" keyPath="totalStars">
+                                <integer key="value" value="5"/>
+                            </userDefinedRuntimeAttribute>
+                            <userDefinedRuntimeAttribute type="number" keyPath="fillMode">
+                                <integer key="value" value="1"/>
+                            </userDefinedRuntimeAttribute>
+                        </userDefinedRuntimeAttributes>
+                    </view>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iWc-er-vGX">
+                        <rect key="frame" x="164" y="35" width="305" height="19"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="19" id="KGt-KZ-zCJ"/>
+                            <constraint firstAttribute="width" constant="305" id="nCR-eg-9or"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aQp-od-BXQ">
+                        <rect key="frame" x="20" y="62" width="449" height="13.5"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                <constraints>
+                    <constraint firstAttribute="trailing" secondItem="iWc-er-vGX" secondAttribute="trailing" constant="8" id="B3R-uh-wHV"/>
+                    <constraint firstItem="1Ds-Pt-LpB" firstAttribute="leading" secondItem="Fmm-gG-wSn" secondAttribute="leading" constant="20" id="BhG-0d-xiH"/>
+                    <constraint firstItem="aQp-od-BXQ" firstAttribute="leading" secondItem="Fmm-gG-wSn" secondAttribute="leading" constant="20" id="CjU-yI-Bfd"/>
+                    <constraint firstItem="jz3-7Q-vmp" firstAttribute="leading" secondItem="Fmm-gG-wSn" secondAttribute="leadingMargin" id="CuM-jK-Mf2"/>
+                    <constraint firstItem="iWc-er-vGX" firstAttribute="leading" secondItem="1Ds-Pt-LpB" secondAttribute="trailing" constant="-1" id="JEl-A8-768"/>
+                    <constraint firstItem="aQp-od-BXQ" firstAttribute="centerX" secondItem="jz3-7Q-vmp" secondAttribute="centerX" constant="6" id="LTc-kC-zbN"/>
+                    <constraint firstItem="iWc-er-vGX" firstAttribute="top" secondItem="jz3-7Q-vmp" secondAttribute="bottom" constant="8" id="NZu-ko-dux"/>
+                    <constraint firstItem="jz3-7Q-vmp" firstAttribute="trailing" secondItem="Fmm-gG-wSn" secondAttribute="trailingMargin" id="P1c-IB-nSk"/>
+                    <constraint firstItem="jz3-7Q-vmp" firstAttribute="leading" secondItem="Fmm-gG-wSn" secondAttribute="leading" constant="20" id="SP0-wH-fxZ"/>
+                    <constraint firstItem="jz3-7Q-vmp" firstAttribute="top" secondItem="Fmm-gG-wSn" secondAttribute="top" constant="8" id="SS7-ht-QhH"/>
+                    <constraint firstItem="1Ds-Pt-LpB" firstAttribute="top" secondItem="jz3-7Q-vmp" secondAttribute="bottom" constant="8" id="WSD-IA-giZ"/>
+                    <constraint firstAttribute="bottomMargin" secondItem="aQp-od-BXQ" secondAttribute="bottom" constant="-0.5" id="nws-Ri-qZy"/>
+                    <constraint firstItem="aQp-od-BXQ" firstAttribute="top" secondItem="iWc-er-vGX" secondAttribute="bottom" constant="8" symbolic="YES" id="oWs-rG-9xI"/>
+                    <constraint firstItem="aQp-od-BXQ" firstAttribute="trailing" secondItem="iWc-er-vGX" secondAttribute="trailing" id="uzK-46-UQ9"/>
+                    <constraint firstItem="aQp-od-BXQ" firstAttribute="top" secondItem="1Ds-Pt-LpB" secondAttribute="bottom" constant="7" id="zdH-15-g6t"/>
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet property="ratingForList" destination="1Ds-Pt-LpB" id="cba-Al-xTR"/>
+                <outlet property="textForDate" destination="iWc-er-vGX" id="UGo-O4-xiF"/>
+                <outlet property="textForList" destination="aQp-od-BXQ" id="1V3-cj-GVv"/>
+                <outlet property="textForName" destination="jz3-7Q-vmp" id="ygf-Cw-as3"/>
+            </connections>
+            <point key="canvasLocation" x="130.40000000000001" y="-196.10194902548727"/>
+        </tableViewCell>
+    </objects>
+</document>

@@ -1,0 +1,10 @@
+framework module MinisPlayer {
+  umbrella header "MinisPlayer.h"
+  export *
+
+  module * { export * }
+}
+
+module MinisPlayer.Swift {
+  header "MinisPlayer-Swift.h"
+}

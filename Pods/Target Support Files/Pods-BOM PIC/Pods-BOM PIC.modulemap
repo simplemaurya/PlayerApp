@@ -1,0 +1,6 @@
+framework module Pods_BOM_PIC {
+  umbrella header "Pods-BOM PIC-umbrella.h"
+
+  export *
+  module * { export * }
+}

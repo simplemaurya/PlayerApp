@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" contentMode="center" reuseIdentifier="SearchDataCollectionViewCell" id="gTV-IL-0wX" customClass="SearchDataCollectionViewCell" customModule="AppStoreCollectionViewLayout_Demo" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="205" height="215"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="205" height="215"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BRG-y0-3Yw">
+                        <rect key="frame" x="5" y="175" width="200" height="40"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="40" id="BcN-6I-YcF"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <imageView contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="logo2" translatesAutoresizingMaskIntoConstraints="NO" id="fHS-c7-fmn">
+                        <rect key="frame" x="0.0" y="0.0" width="205" height="175"/>
+                    </imageView>
+                    <button hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="afE-hJ-nwG">
+                        <rect key="frame" x="77.5" y="61" width="50" height="50"/>
+                        <state key="normal" image="contentPlay"/>
+                    </button>
+                </subviews>
+            </view>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="fHS-c7-fmn" secondAttribute="trailing" id="8ZI-Jm-QEd"/>
+                <constraint firstItem="afE-hJ-nwG" firstAttribute="centerX" secondItem="gTV-IL-0wX" secondAttribute="centerX" id="BE5-dD-Aaa"/>
+                <constraint firstItem="fHS-c7-fmn" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="Nzj-cb-DVh"/>
+                <constraint firstItem="fHS-c7-fmn" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="OxK-4a-LW5"/>
+                <constraint firstAttribute="bottom" secondItem="BRG-y0-3Yw" secondAttribute="bottom" id="ajZ-vq-jn5"/>
+                <constraint firstItem="BRG-y0-3Yw" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="5" id="fON-di-9d0"/>
+                <constraint firstAttribute="trailing" secondItem="BRG-y0-3Yw" secondAttribute="trailing" id="oZQ-bC-lC8"/>
+                <constraint firstItem="afE-hJ-nwG" firstAttribute="centerY" secondItem="gTV-IL-0wX" secondAttribute="centerY" constant="-21.5" id="rEM-iz-1aD"/>
+                <constraint firstItem="BRG-y0-3Yw" firstAttribute="top" secondItem="fHS-c7-fmn" secondAttribute="bottom" id="sl2-Mo-BLo"/>
+            </constraints>
+            <size key="customSize" width="205" height="172"/>
+            <connections>
+                <outlet property="images" destination="fHS-c7-fmn" id="rat-e9-rBe"/>
+                <outlet property="label" destination="BRG-y0-3Yw" id="bv1-Cr-lAk"/>
+            </connections>
+            <point key="canvasLocation" x="25.5" y="-7.5"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <image name="contentPlay" width="50" height="50"/>
+        <image name="logo2" width="1024" height="1024"/>
+    </resources>
+</document>

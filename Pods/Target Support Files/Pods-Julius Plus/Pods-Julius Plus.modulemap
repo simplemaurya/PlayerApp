@@ -1,0 +1,6 @@
+framework module Pods_Julius_Plus {
+  umbrella header "Pods-Julius Plus-umbrella.h"
+
+  export *
+  module * { export * }
+}

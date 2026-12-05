@@ -1,0 +1,17 @@
+{
+  "last_seen_stream_uniq_id": "a585946cb555b3864c51574d750377a9",
+  "last_seen_muvi_uniq_id": "df9e7e1c718bca821968901032380228",
+  "series_no": "1",
+  "completd_status": 1,
+  "next_episodes": [
+    {
+      "stream_uniq_id": "0d30a8a9283c5fcff5e8bbc56aa1113e"
+    },
+    {
+      "stream_uniq_id": "4565d591238186981887171623bacc30"
+    }
+  ],
+  "code": 200,
+  "status": "Success",
+  "msg": "Success"
+}

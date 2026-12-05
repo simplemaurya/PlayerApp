@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="PlayerCollectionViewCell" id="gTV-IL-0wX" customClass="PlayerCollectionViewCell" customModule="Sapphire" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="293" height="160"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="293" height="160"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ZYY-0N-Nct" customClass="MinisVideoContainerView" customModule="Sapphire" customModuleProvider="target">
+                        <rect key="frame" x="0.0" y="0.0" width="293" height="160"/>
+                        <color key="backgroundColor" systemColor="systemGreenColor"/>
+                    </view>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstItem="ZYY-0N-Nct" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="33w-mq-Elk"/>
+                <constraint firstAttribute="bottom" secondItem="ZYY-0N-Nct" secondAttribute="bottom" id="IBv-zV-BxA"/>
+                <constraint firstAttribute="trailing" secondItem="ZYY-0N-Nct" secondAttribute="trailing" id="M9c-p0-nGe"/>
+                <constraint firstItem="ZYY-0N-Nct" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="v4s-j5-heK"/>
+            </constraints>
+            <size key="customSize" width="293" height="160"/>
+            <connections>
+                <outlet property="playerContainerView" destination="ZYY-0N-Nct" id="bmm-Xr-rlx"/>
+            </connections>
+            <point key="canvasLocation" x="228.24427480916029" y="59.154929577464792"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

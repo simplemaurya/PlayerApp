@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14113" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14088"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="RobotoCondensed-Bold.ttf">
+            <string>RobotoCondensed-Bold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="CastCrewCollectionViewCell" id="b72-FW-cDz" customClass="CastCrewCollectionViewCell" customModule="Aeon_Video" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="161" height="149"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="161" height="149"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="O7F-B9-b0M">
+                        <rect key="frame" x="0.0" y="0.0" width="161" height="147"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                    </imageView>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Z42-UO-VkD">
+                        <rect key="frame" x="13" y="141" width="135" height="0.0"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <fontDescription key="fontDescription" name="RobotoCondensed-Bold" family="Roboto Condensed" pointSize="17"/>
+                        <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+            </view>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="O7F-B9-b0M" firstAttribute="leading" secondItem="b72-FW-cDz" secondAttribute="leading" id="20S-zM-G8X"/>
+                <constraint firstItem="Z42-UO-VkD" firstAttribute="bottom" secondItem="O7F-B9-b0M" secondAttribute="bottom" constant="-6" id="3Kv-WQ-aEV"/>
+                <constraint firstAttribute="trailing" secondItem="O7F-B9-b0M" secondAttribute="trailing" id="PsF-TY-BUs"/>
+                <constraint firstItem="O7F-B9-b0M" firstAttribute="top" secondItem="b72-FW-cDz" secondAttribute="top" id="Vpb-RQ-vNt"/>
+                <constraint firstAttribute="trailing" secondItem="Z42-UO-VkD" secondAttribute="trailing" constant="13" id="ZQS-0M-cml"/>
+                <constraint firstItem="Z42-UO-VkD" firstAttribute="leading" secondItem="b72-FW-cDz" secondAttribute="leading" constant="13" id="hCA-9B-hCA"/>
+                <constraint firstAttribute="bottom" secondItem="Z42-UO-VkD" secondAttribute="bottom" constant="8" id="jTr-9j-adc"/>
+            </constraints>
+            <size key="customSize" width="161" height="149"/>
+            <connections>
+                <outlet property="imageLabel" destination="Z42-UO-VkD" id="ZiJ-gs-bSk"/>
+                <outlet property="imageSetInCollectionView" destination="O7F-B9-b0M" id="f1Q-0W-y0V"/>
+            </connections>
+            <point key="canvasLocation" x="10.5" y="-15.5"/>
+        </collectionViewCell>
+    </objects>
+</document>

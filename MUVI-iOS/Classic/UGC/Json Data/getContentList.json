@@ -1,0 +1,76 @@
+{
+	"status": 200,
+	"msg": "Ok",
+	"movieList": [
+		{
+			"movie_stream_uniq_id": "c84ea181faa023c1042a413ba4ad078b",
+			"movie_id": "33932",
+			"content_publish_date": null,
+			"movie_stream_id": "68378",
+			"is_episode": 0,
+			"muvi_uniq_id": "21ce9cb79ffbdb55a22e70a9a76f8b76",
+			"content_type_id": null,
+			"ppv_plan_id": "2129",
+			"permalink": "allied",
+			"name": "Allied",
+			"full_movie": "Allied.mp4",
+			"story": "Max Vatan (Brad Pitt) and Marianne Beauséjour (Marion Cotillard) are World War II operatives who never reveal their true identities. After falling in love during a risky mission, they hope to leave all that double-dealing behind them and start new lives. Instead, suspicion and danger envelop their marriage as both husband and wife become pitted against each other in an escalating, potentially lethal test that has global consequences.",
+			"genre": [
+				"Entertainment"
+			],
+			"release_date": "2016-11-23",
+			"content_types_id": "1",
+			"is_converted": "1",
+			"last_updated_date": "2017-03-22 00:00:00",
+			"content_language": null,
+			"censor_rating": null,
+			"is_downloadable": "0",
+			"custom1": "",
+			"custom2": "",
+			"custom3": "",
+			"custom4": "",
+			"custom5": "",
+			"custom6": "",
+			"custom7": "",
+			"custom8": "",
+			"custom9": "",
+			"custom10": "",
+			"movieid": null,
+			"geocategory_id": null,
+			"studio_id": null,
+			"category_id": null,
+			"country_code": null,
+			"ip": null,
+			"poster_url": "https:\/\/d2sal5lpzsf102.cloudfront.net\/4050\/public\/public\/system\/posters\/64911\/thumb\/allied_1490166020.png",
+			"is_favorite": 0,
+			"isFreeContent": 0,
+			"embeddedUrl": "http:\/\/mobplay.muvi.com\/embed\/c84ea181faa023c1042a413ba4ad078b",
+			"is_ppv": 1,
+			"posterForTv": "https:\/\/d2sal5lpzsf102.cloudfront.net\/4050\/public\/public\/system\/posters\/185334\/original\/Demotivational.Poster.full.646273_1486433096_1531221500.jpg",
+			"poster_url_for_tv": "https:\/\/d2sal5lpzsf102.cloudfront.net\/4050\/public\/public\/system\/posters\/185334\/original\/Demotivational.Poster.full.646273_1486433096_1531221500.jpg",
+			"viewStatus": {
+				"viewcount": "2025",
+				"uniq_view_count": "179"
+			},
+			"custom_meta_data": {
+				"episode": "",
+				"season": "",
+				"genr": "",
+				"link": "",
+				"censr_rating": "",
+				"censor_rating1": ""
+			},
+			"allposters": {
+				"original": "https:\/\/d2sal5lpzsf102.cloudfront.net\/4050\/public\/public\/system\/posters\/64911\/original\/allied_1490166020.png",
+				"standard": "https:\/\/d2sal5lpzsf102.cloudfront.net\/4050\/public\/public\/system\/posters\/64911\/standard\/allied_1490166020.png",
+				"thumb": "https:\/\/d2sal5lpzsf102.cloudfront.net\/4050\/public\/public\/system\/posters\/64911\/thumb\/allied_1490166020.png"
+			}
+		}],
+	"orderby": "",
+	"item_count": "105",
+	"limit": "10",
+	"Ads": {
+		"channelId": "85394"
+	},
+	"menu_title": "Movie"
+}

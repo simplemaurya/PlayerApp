@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ContentPartnerDetailView" customModule="MecaTVNetwork" customModuleProvider="target">
+            <connections>
+                <outlet property="companyNameLabel" destination="9Sv-S8-2Dw" id="ARK-fg-7Re"/>
+                <outlet property="coverImageView" destination="Ypa-p6-xqq" id="S3E-4U-tU3"/>
+                <outlet property="followButton" destination="Xlm-RY-Wlt" id="HEH-Vs-2cR"/>
+                <outlet property="followersVideoDetailsLbl" destination="T8a-ky-p69" id="vH7-3W-al0"/>
+                <outlet property="mainContentPartnerView" destination="iN0-l3-epB" id="YOf-on-KP4"/>
+                <outlet property="partnerProfileImageview" destination="aba-Cz-Cl6" id="eZP-CL-2jR"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="600" height="450"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="partnerdummyheader" translatesAutoresizingMaskIntoConstraints="NO" id="Ypa-p6-xqq">
+                    <rect key="frame" x="0.0" y="0.0" width="600" height="330"/>
+                </imageView>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="partnerProfile" translatesAutoresizingMaskIntoConstraints="NO" id="aba-Cz-Cl6">
+                    <rect key="frame" x="10" y="350" width="90" height="90"/>
+                    <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="width" secondItem="aba-Cz-Cl6" secondAttribute="height" multiplier="1:1" id="8RZ-dQ-AjN"/>
+                        <constraint firstAttribute="width" constant="90" id="SDp-Ls-kLg"/>
+                    </constraints>
+                </imageView>
+                <stackView opaque="NO" contentMode="center" axis="vertical" distribution="fillProportionally" alignment="top" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="1kL-La-hXu">
+                    <rect key="frame" x="120" y="350.66666666666669" width="470" height="88.666666666666686"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Company/Channel Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9Sv-S8-2Dw">
+                            <rect key="frame" x="0.0" y="0.0" width="212.33333333333334" height="23"/>
+                            <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="56 videos" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="T8a-ky-p69">
+                            <rect key="frame" x="0.0" y="28" width="73" height="20.666666666666671"/>
+                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
+                            <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Xlm-RY-Wlt">
+                            <rect key="frame" x="0.0" y="53.666666666666629" width="80" height="35"/>
+                            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="35" id="I2k-BK-KLw"/>
+                                <constraint firstAttribute="width" constant="80" id="fWW-4e-nC7"/>
+                            </constraints>
+                            <color key="tintColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <state key="normal" title="Button"/>
+                            <buttonConfiguration key="configuration" style="plain" title="Follow">
+                                <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="15"/>
+                            </buttonConfiguration>
+                            <connections>
+                                <action selector="followAction:" destination="-1" eventType="touchUpInside" id="Qqc-IH-b8a"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="1kL-La-hXu" firstAttribute="leading" secondItem="aba-Cz-Cl6" secondAttribute="trailing" constant="20" id="7WO-9s-0ps"/>
+                <constraint firstAttribute="bottom" secondItem="aba-Cz-Cl6" secondAttribute="bottom" constant="10" id="90j-bE-XMA"/>
+                <constraint firstItem="Ypa-p6-xqq" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="Cl3-gS-J46"/>
+                <constraint firstAttribute="trailing" secondItem="Ypa-p6-xqq" secondAttribute="trailing" id="LGq-u9-EGB"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="1kL-La-hXu" secondAttribute="trailing" constant="10" id="QeN-vq-1E1"/>
+                <constraint firstItem="Ypa-p6-xqq" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="RGh-OA-h7k"/>
+                <constraint firstItem="1kL-La-hXu" firstAttribute="centerY" secondItem="aba-Cz-Cl6" secondAttribute="centerY" id="e4R-eQ-Rz9"/>
+                <constraint firstItem="aba-Cz-Cl6" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="10" id="mx3-yF-267"/>
+                <constraint firstItem="aba-Cz-Cl6" firstAttribute="top" secondItem="Ypa-p6-xqq" secondAttribute="bottom" constant="20" id="s9Y-Mh-VvY"/>
+            </constraints>
+            <nil key="simulatedTopBarMetrics"/>
+            <nil key="simulatedBottomBarMetrics"/>
+            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
+            <point key="canvasLocation" x="50.381679389312978" y="20.422535211267608"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="partnerProfile" width="90" height="90"/>
+        <image name="partnerdummyheader" width="390" height="137"/>
+    </resources>
+</document>

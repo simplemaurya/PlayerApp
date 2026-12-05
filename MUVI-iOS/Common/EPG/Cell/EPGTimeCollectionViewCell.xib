@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="EPGTimeCollectionViewCell" id="gTV-IL-0wX" customClass="EPGTimeCollectionViewCell" customModule="AFG" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="196" height="52"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="196" height="52"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="07:00 AM" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hs7-tp-GmV">
+                        <rect key="frame" x="5" y="15.666666666666664" width="190" height="21"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fdQ-ty-NBW">
+                        <rect key="frame" x="195" y="5" width="1" height="42"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="1" id="h9X-ek-wAu"/>
+                        </constraints>
+                    </view>
+                </subviews>
+            </view>
+            <constraints>
+                <constraint firstItem="hs7-tp-GmV" firstAttribute="centerY" secondItem="gTV-IL-0wX" secondAttribute="centerY" id="5jw-Vv-QPq"/>
+                <constraint firstAttribute="trailing" secondItem="fdQ-ty-NBW" secondAttribute="trailing" id="KnK-0w-W9I"/>
+                <constraint firstAttribute="bottom" secondItem="fdQ-ty-NBW" secondAttribute="bottom" constant="5" id="kWR-bK-C6u"/>
+                <constraint firstItem="fdQ-ty-NBW" firstAttribute="leading" secondItem="hs7-tp-GmV" secondAttribute="trailing" id="ohS-70-KZN"/>
+                <constraint firstItem="hs7-tp-GmV" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" constant="5" id="un0-5g-Qe6"/>
+                <constraint firstItem="fdQ-ty-NBW" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="5" id="x15-MX-API"/>
+            </constraints>
+            <size key="customSize" width="196" height="52"/>
+            <connections>
+                <outlet property="rightBorderview" destination="fdQ-ty-NBW" id="fJq-yW-gVG"/>
+                <outlet property="timeLabel" destination="hs7-tp-GmV" id="T6S-Cs-DGT"/>
+            </connections>
+            <point key="canvasLocation" x="76.33587786259541" y="69.014084507042256"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

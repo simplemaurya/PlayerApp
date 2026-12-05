@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="12118" systemVersion="16B2657" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="12086"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="FilterbyandSortbyViewController" customModule="AppStoreCollectionViewLayout_Demo" customModuleProvider="target">
+            <connections>
+                <outlet property="tableView" destination="gJB-4w-Uvl" id="tMi-fK-9yY"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="44" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="gJB-4w-Uvl">
+                    <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="Gf2-nU-5e4"/>
+                        <outlet property="delegate" destination="-1" id="Qp9-r6-KU9"/>
+                    </connections>
+                </tableView>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="gJB-4w-Uvl" secondAttribute="trailing" id="QRy-jl-Dga"/>
+                <constraint firstItem="gJB-4w-Uvl" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="frG-bT-3u5"/>
+                <constraint firstItem="gJB-4w-Uvl" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="o4u-FE-b6I"/>
+                <constraint firstAttribute="bottom" secondItem="gJB-4w-Uvl" secondAttribute="bottom" id="rL3-q5-hZD"/>
+            </constraints>
+            <point key="canvasLocation" x="33.5" y="90.5"/>
+        </view>
+    </objects>
+</document>

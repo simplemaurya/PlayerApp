@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyAay2ZTUI6oc66yhl0He9JTaZAt3OUCivw</string>
+	<key>GCM_SENDER_ID</key>
+	<string>675789152468</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.release.stripestv</string>
+	<key>PROJECT_ID</key>
+	<string>stripestv-70866</string>
+	<key>STORAGE_BUCKET</key>
+	<string>stripestv-70866.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:675789152468:ios:3ffcfb8e73981168e51b41</string>
+</dict>
+</plist>

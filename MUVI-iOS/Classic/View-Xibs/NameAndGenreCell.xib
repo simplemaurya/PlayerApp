@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="12118" systemVersion="16B2657" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="12086"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="RobotoCondensed-Regular.ttf">
+            <string>RobotoCondensed-Regular</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="NameAndGenreCell" id="H5y-QQ-ChW" customClass="NameAndGenreCell" customModule="Vishwam_tv" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="H5y-QQ-ChW" id="20z-sj-JBq">
+                <rect key="frame" x="0.0" y="0.0" width="375" height="43.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalCompressionResistancePriority="751" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="EUl-sh-xlr">
+                        <rect key="frame" x="8" y="2" width="367" height="37"/>
+                        <fontDescription key="fontDescription" name="RobotoCondensed-Regular" family="Roboto Condensed" pointSize="17"/>
+                        <color key="textColor" red="0.43137254899999999" green="0.43529411759999997" blue="0.46274509800000002" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZLS-LH-joR">
+                        <rect key="frame" x="8" y="44" width="367" height="0.0"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                        <fontDescription key="fontDescription" name="RobotoCondensed-Regular" family="Roboto Condensed" pointSize="15"/>
+                        <color key="textColor" red="0.43137254899999999" green="0.43529411759999997" blue="0.46274509800000002" alpha="1" colorSpace="calibratedRGB"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                <constraints>
+                    <constraint firstItem="ZLS-LH-joR" firstAttribute="top" secondItem="EUl-sh-xlr" secondAttribute="bottom" constant="5" id="2Sp-tV-Hqo"/>
+                    <constraint firstItem="ZLS-LH-joR" firstAttribute="leading" secondItem="20z-sj-JBq" secondAttribute="leading" constant="8" id="5UF-TY-d7y"/>
+                    <constraint firstAttribute="bottom" secondItem="ZLS-LH-joR" secondAttribute="bottom" id="5ox-07-sUX"/>
+                    <constraint firstItem="EUl-sh-xlr" firstAttribute="top" secondItem="20z-sj-JBq" secondAttribute="top" constant="2" id="Cdy-Ef-3EK"/>
+                    <constraint firstAttribute="trailing" secondItem="ZLS-LH-joR" secondAttribute="trailing" id="OdF-q4-SHg"/>
+                    <constraint firstItem="EUl-sh-xlr" firstAttribute="leading" secondItem="20z-sj-JBq" secondAttribute="leading" constant="8" id="ikv-M7-svN"/>
+                    <constraint firstAttribute="trailing" secondItem="EUl-sh-xlr" secondAttribute="trailing" id="xqi-Nb-Meh"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+            <connections>
+                <outlet property="NameTitle" destination="EUl-sh-xlr" id="ngb-wa-zHq"/>
+                <outlet property="genreTitle" destination="ZLS-LH-joR" id="BdT-Ka-M2e"/>
+            </connections>
+            <point key="canvasLocation" x="24.5" y="39"/>
+        </tableViewCell>
+    </objects>
+</document>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="21513" systemVersion="22C65" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="MiniPlayerList" representedClassName="MiniPlayerList" syncable="YES" codeGenerationType="class">
+        <attribute name="contentDescription" optional="YES" attributeType="String"/>
+        <attribute name="contentPoster" optional="YES" attributeType="String"/>
+        <attribute name="contentTitle" optional="YES" attributeType="String"/>
+        <attribute name="contentUuid" optional="YES" attributeType="String"/>
+        <attribute name="videoUrl" optional="YES" attributeType="String"/>
+    </entity>
+    <entity name="UploadingVideo" representedClassName="UploadingVideo" syncable="YES" codeGenerationType="class">
+        <attribute name="contentCategoryUuid" optional="YES" attributeType="String"/>
+        <attribute name="contentDescription" optional="YES" attributeType="String"/>
+        <attribute name="contentName" optional="YES" attributeType="String"/>
+        <attribute name="contentTemplateUuid" optional="YES" attributeType="String"/>
+        <attribute name="contentUniqueId" optional="YES" attributeType="String"/>
+        <attribute name="fileUrl" optional="YES" attributeType="URI" storedInTruthFile="YES"/>
+    </entity>
+</model>

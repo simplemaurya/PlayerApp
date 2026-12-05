@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ListingGridPageViewController" customModule="AppStoreCollectionViewLayout_Demo" customModuleProvider="target">
+            <connections>
+                <outlet property="backImage" destination="Va5-9F-u95" id="3cq-Aa-5mh"/>
+                <outlet property="collectionView" destination="4G4-kz-EIY" id="jxT-cy-bbR"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="search-page-bg.png" translatesAutoresizingMaskIntoConstraints="NO" id="Va5-9F-u95">
+                    <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                </imageView>
+                <collectionView clipsSubviews="YES" contentMode="scaleToFill" showsHorizontalScrollIndicator="NO" showsVerticalScrollIndicator="NO" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="4G4-kz-EIY">
+                    <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="64O-Q6-UFJ">
+                        <size key="itemSize" width="50" height="50"/>
+                        <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                        <inset key="sectionInset" minX="15" minY="10" maxX="15" maxY="0.0"/>
+                    </collectionViewFlowLayout>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="KIw-3r-FKV"/>
+                        <outlet property="delegate" destination="-1" id="a9e-FK-sge"/>
+                    </connections>
+                </collectionView>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+            <constraints>
+                <constraint firstItem="Va5-9F-u95" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="6W6-fs-1KZ"/>
+                <constraint firstItem="Va5-9F-u95" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="Crm-i0-4Ae"/>
+                <constraint firstAttribute="bottom" secondItem="4G4-kz-EIY" secondAttribute="bottom" id="IrY-4d-RZX"/>
+                <constraint firstItem="4G4-kz-EIY" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="OXQ-JA-1Ev"/>
+                <constraint firstItem="4G4-kz-EIY" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="OeI-7f-nlR"/>
+                <constraint firstAttribute="bottom" secondItem="Va5-9F-u95" secondAttribute="bottom" id="lZa-hJ-qqv"/>
+                <constraint firstAttribute="trailing" secondItem="4G4-kz-EIY" secondAttribute="trailing" id="pmc-u6-79a"/>
+                <constraint firstAttribute="trailing" secondItem="Va5-9F-u95" secondAttribute="trailing" id="wxT-iR-rHk"/>
+            </constraints>
+            <point key="canvasLocation" x="33.5" y="76.5"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="search-page-bg.png" width="718" height="1280"/>
+    </resources>
+</document>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21225" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina5_5" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21207"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PhoenixNoInternetView" customModule="MuviOnyx" customModuleProvider="target">
+            <connections>
+                <outlet property="activityIndicatorView" destination="TWi-EK-ReF" id="Z1C-3E-sJe"/>
+                <outlet property="iconRss" destination="WVq-Q6-PnH" id="Hb9-U1-owN"/>
+                <outlet property="mainView" destination="iN0-l3-epB" id="ZyB-iY-ptL"/>
+                <outlet property="noConnectionLabel" destination="kCa-H0-Dv0" id="AGW-FA-BBj"/>
+                <outlet property="pleaseCheckConnectionLabel" destination="KZ5-BF-LSr" id="RvX-6f-6Ea"/>
+                <outlet property="retryButton" destination="sDu-Da-zZd" id="AWZ-YA-kxo"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="736"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="IconRss" translatesAutoresizingMaskIntoConstraints="NO" id="WVq-Q6-PnH">
+                    <rect key="frame" x="182" y="234.66666666666663" width="50" height="50"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="50" id="aUh-TP-q3x"/>
+                        <constraint firstAttribute="height" constant="50" id="mF9-dp-HsK"/>
+                    </constraints>
+                </imageView>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No Connection" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kCa-H0-Dv0">
+                    <rect key="frame" x="150" y="322.66666666666669" width="114" height="21"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Please check your internet connection and try again." textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KZ5-BF-LSr">
+                    <rect key="frame" x="94" y="347.66666666666669" width="226" height="40.666666666666686"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                    <nil key="textColor"/>
+                    <nil key="highlightedColor"/>
+                </label>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sDu-Da-zZd">
+                    <rect key="frame" x="132" y="420.33333333333331" width="150" height="42"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="42" id="9aR-Ks-uLr"/>
+                    </constraints>
+                    <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                    <state key="normal" title="Retry"/>
+                </button>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="TWi-EK-ReF">
+                    <rect key="frame" x="187" y="516" width="40" height="40"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="40" id="TvM-n0-STJ"/>
+                        <constraint firstAttribute="height" constant="40" id="uWG-Uz-BxK"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <color key="backgroundColor" systemColor="systemBrownColor"/>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="KZ5-BF-LSr" secondAttribute="trailing" constant="94" id="4cN-Ns-iQW"/>
+                <constraint firstItem="KZ5-BF-LSr" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" constant="94" id="6kY-Bk-9su"/>
+                <constraint firstItem="KZ5-BF-LSr" firstAttribute="top" secondItem="kCa-H0-Dv0" secondAttribute="bottom" constant="4" id="BXO-dA-80l"/>
+                <constraint firstItem="KZ5-BF-LSr" firstAttribute="centerX" secondItem="iN0-l3-epB" secondAttribute="centerX" id="FCk-qU-4KW"/>
+                <constraint firstItem="sDu-Da-zZd" firstAttribute="centerX" secondItem="KZ5-BF-LSr" secondAttribute="centerX" id="KdM-Gx-5KG"/>
+                <constraint firstItem="TWi-EK-ReF" firstAttribute="centerX" secondItem="iN0-l3-epB" secondAttribute="centerX" id="Ple-WY-GZw"/>
+                <constraint firstItem="kCa-H0-Dv0" firstAttribute="top" secondItem="WVq-Q6-PnH" secondAttribute="bottom" constant="38" id="T1l-LC-iDv"/>
+                <constraint firstItem="kCa-H0-Dv0" firstAttribute="centerX" secondItem="WVq-Q6-PnH" secondAttribute="centerX" id="Trw-y3-0wf"/>
+                <constraint firstItem="sDu-Da-zZd" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" constant="132" id="Ug7-Uo-x5O"/>
+                <constraint firstItem="KZ5-BF-LSr" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="X64-bU-dCu"/>
+                <constraint firstItem="KZ5-BF-LSr" firstAttribute="centerX" secondItem="kCa-H0-Dv0" secondAttribute="centerX" id="YZd-EF-gEn"/>
+                <constraint firstItem="TWi-EK-ReF" firstAttribute="top" secondItem="sDu-Da-zZd" secondAttribute="bottom" constant="53.666666666666686" id="bJX-Ym-v6N"/>
+                <constraint firstItem="sDu-Da-zZd" firstAttribute="top" secondItem="KZ5-BF-LSr" secondAttribute="bottom" constant="32" id="dSF-6s-64Z"/>
+                <constraint firstAttribute="trailing" secondItem="sDu-Da-zZd" secondAttribute="trailing" constant="132" id="gie-3b-SaO"/>
+            </constraints>
+            <point key="canvasLocation" x="58" y="21"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="IconRss" width="32.333332061767578" height="32"/>
+        <systemColor name="systemBrownColor">
+            <color red="0.63529411764705879" green="0.51764705882352946" blue="0.36862745098039218" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

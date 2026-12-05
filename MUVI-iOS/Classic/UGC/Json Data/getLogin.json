@@ -1,0 +1,20 @@
+{
+  "id": "189182",
+  "email": "debashish@muvi.com",
+  "display_name": "Debashish12",
+  "nick_name": null,
+  "studio_id": "4050",
+  "isFree": "1",
+  "profile_image": "https:\/\/d2sal5lpzsf102.cloudfront.net\/4050\/public\/public\/system\/profile_images\/161365\/thumb\/Invalid+Login+Credential.png",
+  "isSubscribed": 0,
+  "is_broadcaster": "0",
+  "language_list": {
+    "en": "English",
+    "da": "Danis",
+    "fr": "French"
+  },
+  "login_history_id": "350550",
+  "code": 200,
+  "status": "OK",
+  "msg": "Login Success"
+}

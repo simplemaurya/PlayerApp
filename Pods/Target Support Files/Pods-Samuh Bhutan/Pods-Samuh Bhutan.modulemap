@@ -1,0 +1,6 @@
+framework module Pods_Samuh_Bhutan {
+  umbrella header "Pods-Samuh Bhutan-umbrella.h"
+
+  export *
+  module * { export * }
+}

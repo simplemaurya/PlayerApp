@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24412" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24405"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="collection view cell content view" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="PhoenixShortsBannerIndicatorCVCell" id="SCh-uz-CjC" customClass="PhoenixShortsBannerIndicatorCVCell" customModule="AFG" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="75" height="55"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="OYx-6e-2O3">
+                <rect key="frame" x="0.0" y="0.0" width="75" height="55"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="eRm-02-dIh">
+                        <rect key="frame" x="2" y="2" width="71" height="51"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="eRm-02-dIh" secondAttribute="bottom" constant="2" id="4Dn-Om-cHp"/>
+                    <constraint firstItem="eRm-02-dIh" firstAttribute="leading" secondItem="OYx-6e-2O3" secondAttribute="leading" constant="2" id="P9N-ds-GKo"/>
+                    <constraint firstAttribute="trailing" secondItem="eRm-02-dIh" secondAttribute="trailing" constant="2" id="bLB-3O-gdu"/>
+                    <constraint firstItem="eRm-02-dIh" firstAttribute="top" secondItem="OYx-6e-2O3" secondAttribute="top" constant="2" id="exJ-ck-10l"/>
+                </constraints>
+            </collectionViewCellContentView>
+            <size key="customSize" width="75" height="55"/>
+            <connections>
+                <outlet property="bannerIndicatorView" destination="eRm-02-dIh" id="ffw-aP-jMH"/>
+            </connections>
+            <point key="canvasLocation" x="329.00763358778624" y="-154.57746478873241"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

@@ -1,0 +1,6 @@
+framework module Pods_BritAsia_TV {
+  umbrella header "Pods-BritAsia TV-umbrella.h"
+
+  export *
+  module * { export * }
+}

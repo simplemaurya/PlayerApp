@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionReusableView opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="RestorePurchaseCollectionReusableView" id="U6b-Vx-4bR" customClass="RestorePurchaseCollectionReusableView" customModule="AFG" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="427" height="59"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8xi-IA-n8N">
+                    <rect key="frame" x="0.0" y="0.0" width="427" height="59"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="Kwq-Zi-aYZ">
+                            <rect key="frame" x="34" y="12.666666666666664" width="359" height="34"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Have an existing plan?" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="mHU-vN-l2i">
+                                    <rect key="frame" x="0.0" y="6.6666666666666661" width="169.33333333333334" height="20.333333333333336"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Restore your purchases." textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jxD-UC-zK7">
+                                    <rect key="frame" x="174.33333333333337" y="0.0" width="184.66666666666663" height="34"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <nil key="textColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ubL-QK-gRk">
+                            <rect key="frame" x="208.33333333333337" y="12.666666666666664" width="184.66666666666663" height="34"/>
+                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                            <state key="normal">
+                                <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </state>
+                        </button>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <constraints>
+                        <constraint firstItem="ubL-QK-gRk" firstAttribute="top" secondItem="jxD-UC-zK7" secondAttribute="top" id="Ahp-19-tKY"/>
+                        <constraint firstItem="Kwq-Zi-aYZ" firstAttribute="centerY" secondItem="8xi-IA-n8N" secondAttribute="centerY" id="BsN-zO-izy"/>
+                        <constraint firstItem="ubL-QK-gRk" firstAttribute="leading" secondItem="jxD-UC-zK7" secondAttribute="leading" id="lX7-iZ-lxG"/>
+                        <constraint firstItem="Kwq-Zi-aYZ" firstAttribute="centerX" secondItem="8xi-IA-n8N" secondAttribute="centerX" id="qqw-go-gAu"/>
+                        <constraint firstItem="ubL-QK-gRk" firstAttribute="trailing" secondItem="jxD-UC-zK7" secondAttribute="trailing" id="uRK-jI-j7s"/>
+                        <constraint firstItem="ubL-QK-gRk" firstAttribute="bottom" secondItem="jxD-UC-zK7" secondAttribute="bottom" id="xBH-Qz-Q0J"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="VXr-Tz-HHm"/>
+            <constraints>
+                <constraint firstAttribute="bottom" secondItem="8xi-IA-n8N" secondAttribute="bottom" id="5Ri-46-FKR"/>
+                <constraint firstItem="VXr-Tz-HHm" firstAttribute="trailing" secondItem="8xi-IA-n8N" secondAttribute="trailing" id="8bq-Ng-j3d"/>
+                <constraint firstItem="8xi-IA-n8N" firstAttribute="leading" secondItem="VXr-Tz-HHm" secondAttribute="leading" id="Zqw-qz-G4R"/>
+                <constraint firstItem="8xi-IA-n8N" firstAttribute="top" secondItem="U6b-Vx-4bR" secondAttribute="top" id="ad6-MS-2h7"/>
+            </constraints>
+            <connections>
+                <outlet property="restorePurchaseView" destination="8xi-IA-n8N" id="FRh-7k-4Ia"/>
+                <outlet property="restorePurchaseViewButton" destination="ubL-QK-gRk" id="UD2-l3-f6q"/>
+                <outlet property="restorePurchaseViewFirstLabel" destination="mHU-vN-l2i" id="UIh-AA-zYv"/>
+                <outlet property="restorePurchaseViewSecondLabel" destination="jxD-UC-zK7" id="t5F-3M-Spt"/>
+            </connections>
+            <point key="canvasLocation" x="54.198473282442748" y="22.887323943661972"/>
+        </collectionReusableView>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

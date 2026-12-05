@@ -1,0 +1,59 @@
+{
+    "code": 200,
+    "status": "Success",
+    "msg": "Success",
+    "polling_card_info": [
+        {
+            "poll_type": "1",
+            "poll_id": "4",
+            "question": "Who is he?",
+            "start_time": 10,
+            "end_time": 20,
+            "answer_options": [
+                {
+                    "option_id": "7",
+                    "option": "hero"
+                },
+                {
+                    "option_id": "8",
+                    "option": "villan"
+                }
+            ],
+            "selected_answer": {
+                "option_id": "",
+                "option": ""
+            }
+        },
+        {
+            "poll_type": "1",
+            "poll_id": "5",
+            "question": "What is this ?",
+            "start_time": 20,
+            "end_time": 25,
+            "answer_options": [
+                {
+                    "option_id": "9",
+                    "option": "Food"
+                },
+                {
+                    "option_id": "10",
+                    "option": "non Food"
+                }
+            ],
+            "selected_answer": {
+                "option_id": "",
+                "option": ""
+            }
+        },
+        {
+            "poll_type": "2",
+            "poll_id": "6",
+            "title": "HHH",
+            "start_time": 25,
+            "end_time": 30,
+            "description": "kjgszyfdgjdhkfjkhgd",
+            "image_url": "https:\/\/d39mzgbor28bb7.cloudfront.net\/88\/public\/public\/system\/posters\/3969\/standard\/1_1566975399_1572343308.jpg",
+            "link": "http:\/\/www.google.com"
+        }
+    ]
+}

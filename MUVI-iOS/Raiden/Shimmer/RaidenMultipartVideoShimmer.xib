@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21701" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21678"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="RaidenMultipartVideoShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+            <connections>
+                <outlet property="mainDetails" destination="iN0-l3-epB" id="g0j-5N-QMs"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="D5n-oX-anm">
+                    <rect key="frame" x="8" y="59" width="377" height="212"/>
+                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="width" secondItem="D5n-oX-anm" secondAttribute="height" multiplier="16:9" id="5Xf-yr-Xft"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="iS1-Uf-B1o" customClass="CustomShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                    <rect key="frame" x="8" y="291" width="315" height="30"/>
+                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="30" id="csb-mD-cBL"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="ugn-P2-Dnb">
+                    <rect key="frame" x="8" y="326" width="377" height="30"/>
+                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="30" id="PcN-QS-eVh"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MwL-Lc-IBN" customClass="CustomShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                    <rect key="frame" x="8" y="412" width="377" height="15"/>
+                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="15" id="raf-qa-2x7"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KZw-n1-hcD" customClass="CustomShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                    <rect key="frame" x="8" y="389" width="377" height="15"/>
+                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="15" id="2oK-Qj-C0t"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UqI-Ld-KI1" customClass="CustomShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                    <rect key="frame" x="8" y="366" width="377" height="15"/>
+                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="15" id="aPa-qe-rup"/>
+                    </constraints>
+                </view>
+                <stackView opaque="NO" contentMode="scaleToFill" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="1IC-yO-cbE">
+                    <rect key="frame" x="8" y="475" width="275" height="30"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="QuD-gy-QDT" customClass="CustomShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="0.0" width="87" height="30"/>
+                            <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="30" id="5Vq-8i-N0X"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="YP8-TP-xO8" customClass="CustomShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                            <rect key="frame" x="92" y="0.0" width="84" height="30"/>
+                            <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="30" id="jhE-xZ-5be"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7zo-2b-zc0" customClass="CustomShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                            <rect key="frame" x="181" y="0.0" width="94" height="30"/>
+                            <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="30" id="aKs-KV-B3I"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="YP8-TP-xO8" firstAttribute="leading" secondItem="1IC-yO-cbE" secondAttribute="leading" constant="92" id="2AW-mN-RMW"/>
+                        <constraint firstItem="7zo-2b-zc0" firstAttribute="leading" secondItem="1IC-yO-cbE" secondAttribute="leading" constant="181" id="Pby-7Z-qxy"/>
+                    </constraints>
+                </stackView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="KRR-2s-EBG" customClass="CustomShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                    <rect key="frame" x="303" y="475" width="82" height="30"/>
+                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="30" id="BEd-uK-Fun"/>
+                    </constraints>
+                </view>
+                <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="eqw-fE-OqH">
+                    <rect key="frame" x="8" y="525" width="535" height="151"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="8v8-MD-GTD" customClass="CustomShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="0.0" width="171.66666666666666" height="151"/>
+                            <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="width" secondItem="8v8-MD-GTD" secondAttribute="height" multiplier="173:152" id="vTR-nB-HEM"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="pUf-ha-fVz" customClass="CustomShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                            <rect key="frame" x="181.66666666666669" y="0.0" width="171.66666666666669" height="151"/>
+                            <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="width" secondItem="pUf-ha-fVz" secondAttribute="height" multiplier="173:152" id="d3p-Oy-gxt"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="oza-6M-i6G" customClass="CustomShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                            <rect key="frame" x="363.33333333333331" y="0.0" width="171.66666666666669" height="151"/>
+                            <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="width" secondItem="oza-6M-i6G" secondAttribute="height" multiplier="173:152" id="lK6-yt-gT4"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                </stackView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7rN-BO-5AB" customClass="CustomShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                    <rect key="frame" x="8" y="691" width="195" height="20"/>
+                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="20" id="Q8p-rf-Um6"/>
+                    </constraints>
+                </view>
+                <stackView opaque="NO" contentMode="scaleToFill" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="Dxh-wC-mNG">
+                    <rect key="frame" x="8" y="731" width="445" height="100"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tQE-9Y-ySb" customClass="CustomCircleShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="100"/>
+                            <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="width" secondItem="tQE-9Y-ySb" secondAttribute="height" multiplier="100:100" id="QdU-qA-fDp"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="4vb-g2-V3y" customClass="CustomCircleShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                            <rect key="frame" x="115" y="0.0" width="100" height="100"/>
+                            <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="width" secondItem="4vb-g2-V3y" secondAttribute="height" multiplier="1:1" id="i3b-op-a6I"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="dJj-Fa-Ufd" customClass="CustomCircleShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                            <rect key="frame" x="230" y="0.0" width="100" height="100"/>
+                            <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="width" secondItem="dJj-Fa-Ufd" secondAttribute="height" multiplier="1:1" id="Hp0-gz-zPU"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="3K8-hM-T1q" customClass="CustomCircleShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                            <rect key="frame" x="345" y="0.0" width="100" height="100"/>
+                            <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="width" secondItem="3K8-hM-T1q" secondAttribute="height" multiplier="1:1" id="wAE-sp-qrS"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                </stackView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="N2M-rX-Faf" customClass="CustomShimmer" customModule="MecaTVNetwork" customModuleProvider="target">
+                    <rect key="frame" x="8" y="435" width="215" height="15"/>
+                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="15" id="Tth-CS-6zo"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="UqI-Ld-KI1" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="8" id="3nM-ud-Q9D"/>
+                <constraint firstItem="Dxh-wC-mNG" firstAttribute="top" secondItem="7rN-BO-5AB" secondAttribute="bottom" constant="20" id="9Fk-HQ-Fu6"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="iS1-Uf-B1o" secondAttribute="trailing" constant="70" id="ABl-IE-ZbV"/>
+                <constraint firstItem="iS1-Uf-B1o" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="8" id="Bca-5y-lmj"/>
+                <constraint firstItem="KRR-2s-EBG" firstAttribute="leading" secondItem="1IC-yO-cbE" secondAttribute="trailing" constant="20" id="FRr-eA-9dI"/>
+                <constraint firstItem="KZw-n1-hcD" firstAttribute="top" secondItem="UqI-Ld-KI1" secondAttribute="bottom" constant="8" id="G3q-W2-Vyw"/>
+                <constraint firstItem="ugn-P2-Dnb" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="8" id="IaO-aQ-ATC"/>
+                <constraint firstItem="KRR-2s-EBG" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" constant="303" id="J8C-8z-Cgk"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="eqw-fE-OqH" secondAttribute="trailing" constant="-150" id="KPn-7V-NJg"/>
+                <constraint firstItem="7rN-BO-5AB" firstAttribute="top" secondItem="eqw-fE-OqH" secondAttribute="bottom" constant="15" id="LEd-qL-4xR"/>
+                <constraint firstItem="KRR-2s-EBG" firstAttribute="centerY" secondItem="1IC-yO-cbE" secondAttribute="centerY" id="LnG-nG-sVW"/>
+                <constraint firstItem="D5n-oX-anm" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="8" id="M1d-C4-NCI"/>
+                <constraint firstItem="MwL-Lc-IBN" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="8" id="MvB-gQ-EEF"/>
+                <constraint firstItem="1IC-yO-cbE" firstAttribute="top" secondItem="N2M-rX-Faf" secondAttribute="bottom" constant="25" id="NO5-Sc-tCZ"/>
+                <constraint firstItem="7rN-BO-5AB" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="8" id="OeY-lL-DTu"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="UqI-Ld-KI1" secondAttribute="trailing" constant="8" id="PYV-rt-8Ww"/>
+                <constraint firstItem="UqI-Ld-KI1" firstAttribute="top" secondItem="ugn-P2-Dnb" secondAttribute="bottom" constant="10" id="QAY-vq-Grv"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="7rN-BO-5AB" secondAttribute="trailing" constant="190" id="SLr-2x-xAx"/>
+                <constraint firstItem="eqw-fE-OqH" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="8" id="Ziv-Wo-s5N"/>
+                <constraint firstItem="N2M-rX-Faf" firstAttribute="top" secondItem="MwL-Lc-IBN" secondAttribute="bottom" constant="8" id="aX2-7f-e7M"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="N2M-rX-Faf" secondAttribute="trailing" constant="170" id="bBg-gK-Uip"/>
+                <constraint firstItem="iS1-Uf-B1o" firstAttribute="top" secondItem="D5n-oX-anm" secondAttribute="bottom" constant="20" id="biJ-jx-dWS"/>
+                <constraint firstAttribute="trailing" secondItem="Dxh-wC-mNG" secondAttribute="trailing" constant="-60" id="bng-zm-gmc"/>
+                <constraint firstItem="KZw-n1-hcD" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="8" id="dFJ-aI-Rah"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="MwL-Lc-IBN" secondAttribute="trailing" constant="8" id="dtd-vF-N50"/>
+                <constraint firstItem="Dxh-wC-mNG" firstAttribute="top" secondItem="7rN-BO-5AB" secondAttribute="bottom" constant="20" id="ezG-3h-G32"/>
+                <constraint firstItem="MwL-Lc-IBN" firstAttribute="top" secondItem="KZw-n1-hcD" secondAttribute="bottom" constant="8" id="f6r-Hh-ebE"/>
+                <constraint firstItem="N2M-rX-Faf" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="8" id="n7H-Yz-Co0"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="ugn-P2-Dnb" secondAttribute="trailing" constant="8" id="pDf-rV-2MT"/>
+                <constraint firstItem="1IC-yO-cbE" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="8" id="piM-W7-vqV"/>
+                <constraint firstItem="Dxh-wC-mNG" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="8" id="pw3-rg-hR3"/>
+                <constraint firstItem="eqw-fE-OqH" firstAttribute="top" secondItem="1IC-yO-cbE" secondAttribute="bottom" constant="20" id="qRh-9I-tOO"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="KRR-2s-EBG" secondAttribute="trailing" constant="8" id="sWO-a9-Hf8"/>
+                <constraint firstItem="D5n-oX-anm" firstAttribute="centerX" secondItem="iN0-l3-epB" secondAttribute="centerX" id="thx-kU-HQe"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="KZw-n1-hcD" secondAttribute="trailing" constant="8" id="vCy-nV-38k"/>
+                <constraint firstItem="ugn-P2-Dnb" firstAttribute="top" secondItem="iS1-Uf-B1o" secondAttribute="bottom" constant="5" id="vZA-ft-5YG"/>
+                <constraint firstItem="D5n-oX-anm" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="wQP-m6-9BB"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="D5n-oX-anm" secondAttribute="trailing" constant="8" id="wzU-0v-f2R"/>
+            </constraints>
+            <point key="canvasLocation" x="38.931297709923662" y="20.422535211267608"/>
+        </view>
+    </objects>
+</document>

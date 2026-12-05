@@ -1,0 +1,200 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-ios15-simulator -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name MinisPlayer
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import AVFoundation
+import AVKit
+import DeveloperToolsSupport
+import Foundation
+@_exported import MinisPlayer
+import Swift
+import SwiftUI
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public protocol MinisDelegate : AnyObject {
+  func favoriteTapped(contentUuid: Swift::String, fav_status: Swift::Int)
+  func likeDislikeTapped(contentUuid: Swift::String, like_status: Swift::Int)
+  func ratingTapped(mini: MinisPlayer::MiniPlayerStruct)
+  func muteBtnTapped(isMuted: Swift::Bool)
+  func miniDidStartPlaying(_ index: Swift::Int, mini: MinisPlayer::MiniPlayerStruct)
+  func miniDidFinishPlaying(_ mini: MinisPlayer::MiniPlayerStruct)
+  func backButtonTapped()
+  func miniPlaybackFailed(_ mini: MinisPlayer::MiniPlayerStruct)
+  func shareButtonTappped(contentUuid: Swift::String)
+  func episodeButtonTappped(contentUuid: Swift::String)
+  func onChangeOfPlayerTime(contentUuid: Swift::String, currentTime: Swift::Double, totalTime: Swift::Double)
+}
+public struct MiniPlayerStruct {
+  public var contentUuid: Swift::String
+  public var contentName: Swift::String
+  public var contentDesc: Swift::String
+  public var contentVideoURL: Swift::String
+  public var contentPosterImage: Swift::String
+  public var totalLikesCount: Swift::Int?
+  public var totalDislikesCount: Swift::Int?
+  public var likeStatus: Swift::Int?
+  public var favStatus: Swift::Int?
+  public var avgRating: Swift::Double?
+  public var totalEpisode: Swift::Int?
+  public var authorized: Swift::Int?
+  public var endUserDetails: MinisPlayer::EndUserStruct
+  public init(contentUuid: Swift::String, contentName: Swift::String, contentDesc: Swift::String, contentVideoURL: Swift::String, contentPosterImage: Swift::String, totalLikesCount: Swift::Int?, totalDislikesCount: Swift::Int?, likeStatus: Swift::Int?, favStatus: Swift::Int?, avgRating: Swift::Double?, totalEpisode: Swift::Int?, authorized: Swift::Int? = 1, endUserDetails: MinisPlayer::EndUserStruct)
+}
+public struct EndUserStruct {
+  public var profileUserName: Swift::String?
+  public var profileImageurl: Swift::String?
+  public init(profileUserName: Swift::String? = nil, profileImageurl: Swift::String? = nil)
+}
+public class MinisSDKFontConfiguration {
+  public var themeFont: UIKit::UIFont? {
+    get
+    set
+  }
+  public var regularFont: UIKit::UIFont?
+  public var boldFont: UIKit::UIFont?
+  public var lightFont: UIKit::UIFont?
+  public init()
+  public func fontRegular(size: CoreFoundation::CGFloat? = nil) -> UIKit::UIFont
+  public func fontBold(size: CoreFoundation::CGFloat? = nil) -> UIKit::UIFont
+  public func fontLight(size: CoreFoundation::CGFloat? = nil) -> UIKit::UIFont
+  @objc deinit
+}
+extension UIKit::UIView {
+  @discardableResult
+  @_Concurrency::MainActor @preconcurrency public func makeToast(message: Swift::String, backgroundColor: UIKit::UIColor? = UIColor.black.withAlphaComponent(0.6), messageColor: UIKit::UIColor = .white, duration: Foundation::TimeInterval = 2.0) -> UIKit::UIView
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency::MainActor @preconcurrency public class MinisVideoContainerView : UIKit::UIView {
+  @_Concurrency::MainActor @preconcurrency public var playerLayer: QuartzCore::CALayer?
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func layoutSublayers(of layer: QuartzCore::CALayer)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation::CGRect)
+  @_Concurrency::MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation::NSCoder)
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency::MainActor @preconcurrency public class MinisPlayerCollectionViewCell : UIKit::UICollectionViewCell {
+  @_Concurrency::MainActor @preconcurrency public var delegate: (any MinisPlayer::MinisDelegate)?
+  @_Concurrency::MainActor @preconcurrency public var isDescriptionExpanded: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var isMuted: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var viewMoreText: Swift::String
+  @_Concurrency::MainActor @preconcurrency public var viewLessText: Swift::String
+  @_Concurrency::MainActor @preconcurrency public var totalLikesCount: Swift::Int
+  @_Concurrency::MainActor @preconcurrency public var totalDislikesCount: Swift::Int
+  @_Concurrency::MainActor @preconcurrency public var player: AVFoundation::AVPlayer?
+  @_Concurrency::MainActor @preconcurrency public var colorConfig: MinisPlayer::MinisSDKColorConfiguration?
+  @_Concurrency::MainActor @preconcurrency public var fontConfig: MinisPlayer::MinisSDKFontConfiguration?
+  @_Concurrency::MainActor @preconcurrency public var hideLikeButton: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var hideLikeCount: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var hideEpisodeButton: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var hideFavButton: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var hideDislikeButton: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var hideDisLikeCount: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var hideShareButton: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var hideRatingButton: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var isPaused: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var miniDescription: Swift::String!
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func awakeFromNib()
+  @_Concurrency::MainActor @preconcurrency public func configure(with mini: MinisPlayer::MiniPlayerStruct, autoPlay: Swift::Bool = false, miniVC: MinisPlayer::MinisPlayerViewController)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func layoutSubviews()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func prepareForReuse()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func observeValue(forKeyPath keyPath: Swift::String?, of object: Any?, change: [Foundation::NSKeyValueChangeKey : Any]?, context: Swift::UnsafeMutableRawPointer?)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation::CGRect)
+  @_Concurrency::MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation::NSCoder)
+  @objc deinit
+}
+extension UIKit::UITextView {
+  @_Concurrency::MainActor @preconcurrency public func getVisibleText(for numberOfLines: Swift::Int) -> Swift::String
+  @_Concurrency::MainActor @preconcurrency public var visibleRange: Foundation::NSRange? {
+    get
+  }
+  @_Concurrency::MainActor @preconcurrency public func resolveHashAndUserTags(_ isExpanded: Swift::Bool)
+}
+extension MinisPlayer::MinisPlayerCollectionViewCell : UIKit::UITextViewDelegate {
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func textView(_ textView: UIKit::UITextView, shouldInteractWith touchedURL: Foundation::URL, in characterRange: Foundation::NSRange, interaction: UIKit::UITextItemInteraction) -> Swift::Bool
+}
+@objc @_hasMissingDesignatedInitializers @_Concurrency::MainActor @preconcurrency public class MinisPlayerViewController : UIKit::UIViewController {
+  @_Concurrency::MainActor @preconcurrency weak public var delegate: (any MinisPlayer::MinisDelegate)?
+  @_Concurrency::MainActor @preconcurrency public var contentUuid: Swift::String
+  @_Concurrency::MainActor @preconcurrency public var minisList: [MinisPlayer::MiniPlayerStruct]
+  @_Concurrency::MainActor @preconcurrency public var colorConfiguration: MinisPlayer::MinisSDKColorConfiguration?
+  @_Concurrency::MainActor @preconcurrency public var fontConfiguration: MinisPlayer::MinisSDKFontConfiguration?
+  @_Concurrency::MainActor @preconcurrency public var hideLikeButton: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var hideLikeCount: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var hideDislikeButton: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var hideDisLikeCount: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var hideEpisodeButton: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var hideFavButton: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var hideShareButton: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public var hideRatingButton: Swift::Bool
+  @_Concurrency::MainActor @preconcurrency public static var getNextQueue: ((_ currentContentUuid: Swift::String, _ completion: @escaping ([MinisPlayer::MiniPlayerStruct]) -> Swift::Void) -> Swift::Void)?
+  @_Concurrency::MainActor @preconcurrency public static var getPrevQueue: ((_ currentContentUuid: Swift::String, _ completion: @escaping ([MinisPlayer::MiniPlayerStruct]) -> Swift::Void) -> Swift::Void)?
+  @_Concurrency::MainActor @preconcurrency public var currentMiniIndex: Swift::Int
+  @_Concurrency::MainActor @preconcurrency public var onIndexChanged: ((Swift::Int) -> Swift::Void)?
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewDidLoad()
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewWillDisappear(_ animated: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency @objc override dynamic public func viewDidAppear(_ animated: Swift::Bool)
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public init()
+  @objc deinit
+  @_Concurrency::MainActor @preconcurrency public func setupUI()
+  @_Concurrency::MainActor @preconcurrency public func setupCollectionView()
+  @_Concurrency::MainActor @preconcurrency public func scrollToIndex(_ index: Swift::Int, animated: Swift::Bool)
+}
+extension MinisPlayer::MinisPlayerViewController : UIKit::UICollectionViewDataSource, UIKit::UICollectionViewDelegate, UIKit::UICollectionViewDelegateFlowLayout {
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, numberOfItemsInSection section: Swift::Int) -> Swift::Int
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, cellForItemAt indexPath: Foundation::IndexPath) -> UIKit::UICollectionViewCell
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, layout collectionViewLayout: UIKit::UICollectionViewLayout, sizeForItemAt indexPath: Foundation::IndexPath) -> CoreFoundation::CGSize
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func collectionView(_ collectionView: UIKit::UICollectionView, didEndDisplaying cell: UIKit::UICollectionViewCell, forItemAt indexPath: Foundation::IndexPath)
+  @_Concurrency::MainActor @preconcurrency @objc dynamic public func scrollViewDidEndDecelerating(_ scrollView: UIKit::UIScrollView)
+}
+public class MinisSDKColorConfiguration {
+  public var themeColor: UIKit::UIColor? {
+    get
+    set
+  }
+  public var muteBtnTintColor: UIKit::UIColor?
+  public var likeSelectedColor: UIKit::UIColor?
+  public var likeUnselectedColor: UIKit::UIColor?
+  public var dislikeSelectedColor: UIKit::UIColor?
+  public var dislikeUnselectedColor: UIKit::UIColor?
+  public var backBtnTintColor: UIKit::UIColor?
+  public var shareBtnTintColor: UIKit::UIColor?
+  public var appbackgroundColor: UIKit::UIColor?
+  public var txtcolor: UIKit::UIColor?
+  public var toastMessageColor: UIKit::UIColor?
+  public var seekBarTintColor: UIKit::UIColor?
+  public var profileLabelbackgroundColor: UIKit::UIColor?
+  public init()
+  public func tintColorForMute() -> UIKit::UIColor
+  public func likeTint(isSelected: Swift::Bool) -> UIKit::UIColor
+  public func dislikeTint(isSelected: Swift::Bool) -> UIKit::UIColor
+  public func tintColorForBackButton() -> UIKit::UIColor
+  public func appBackgroundColor() -> UIKit::UIColor
+  public func textcolor() -> UIKit::UIColor
+  public func toast_message_Color() -> UIKit::UIColor
+  public func tintColorForShareButton() -> UIKit::UIColor
+  public func tintColorforSeekBar() -> UIKit::UIColor
+  public func profileLabelBackgroundColor() -> UIKit::UIColor
+  @objc deinit
+}
+@_hasMissingDesignatedInitializers public class MinisSDK {
+  public static var colorConfiguration: MinisPlayer::MinisSDKColorConfiguration?
+  public static var fontConfiguration: MinisPlayer::MinisSDKFontConfiguration?
+  public static var minisList: [MinisPlayer::MiniPlayerStruct]
+  weak public static var delegate: (any MinisPlayer::MinisDelegate)?
+  public static var hideLikeButton: Swift::Bool
+  public static var hideDislikeButton: Swift::Bool
+  public static var hideShareButton: Swift::Bool
+  public static var isSeekEnabled: Swift::Bool
+  public static var isRefreah: Swift::Bool
+  public static var isMuted: Swift::Bool
+  public static var isPlayPauseEnabled: Swift::Bool
+  public static var hideEpisodeButton: Swift::Bool
+  public static var hideFavButton: Swift::Bool
+  public static var isAutoplayEnabled: Swift::Bool
+  public static var playerLicenseToken: Swift::String
+  public static var currentMiniIndex: Swift::Int
+  public static var getNextQueue: ((_ currentContentUuid: Swift::String, _ completion: @escaping ([MinisPlayer::MiniPlayerStruct]) -> Swift::Void) -> Swift::Void)?
+  public static var getPrevQueue: ((_ currentContentUuid: Swift::String, _ completion: @escaping ([MinisPlayer::MiniPlayerStruct]) -> Swift::Void) -> Swift::Void)?
+  public static func presentMyViewController()
+  @objc deinit
+}

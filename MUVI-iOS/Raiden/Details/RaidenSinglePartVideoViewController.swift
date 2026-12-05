@@ -1,0 +1,2662 @@
+//
+//  RaidenSinglePartVideoViewController.swift
+//  MUVI-iOS
+//
+//  Created by Soubhagya on 26/06/23.
+//  Copyright © 2023 Muvi. All rights reserved.
+//
+
+import Foundation
+import UIKit
+import Alamofire
+import MZDownloadManager
+import UserNotifications
+import MediaPlayer
+import Muvi6APISDK
+import MuviPlayer
+import QuickLook
+import SafariServices
+
+class RaidenSinglePartVideoViewController: UIViewController, UIGestureRecognizerDelegate,NSURLConnectionDataDelegate {
+    
+    //MARK: - IBOutlets and Variables
+    @IBOutlet weak var playerContainerView: UIView!
+    @IBOutlet weak var tableView: UITableView!
+    private var stickyPlayerTableSpacing: StickyAudioPlayerTableSpacing?
+    @IBOutlet weak var contentPoster: UIImageView!
+    @IBOutlet weak var contentOverlay: UIImageView!
+    @IBOutlet weak var headerPlayButton: UIButton!
+    
+    var statusBarStyle: UIStatusBarStyle = .lightContent
+    var poster:String!
+    var searchComeing:String! = ""
+    var posterForDownload = ""
+    var streamUnique = ""
+    var trailerUrl:String!
+    var streaming_restriction:Int = 0
+    var isDownloadClicked = false
+    var permalink: String = ""
+    var name = ""
+    var story: String?
+    var genre: String?
+    var videoDurations:String?
+    var content_types_id:String = "1"
+    var numOfRelatedContentToShow = 0
+    var content_type:String = "1"
+    var isPPV:Bool = false
+    var movieUrl:String!
+    var muvi_uniq_id:String!
+    var movie_stream_uniq_id:String!
+    var isPotrait = true
+    var movieUrls:String!
+    var afterloginDownloadButtonClicked = false
+    var actualUrl:URL!
+    var playTraier:String!
+    var isComingFromOffline = false
+    var banner = ""
+    var Isparent = ""
+    var structureUuid = ""
+    var showPaymentPageAlert = true
+    var headerHeight = CGFloat(0.0)
+    var isCacheDataShowing = false
+    var isInternetAvailable: Bool = false
+    var isPotrait_vod = true
+    var isPotrait_aod = true
+    var isCellSelected = false
+    
+    var playerViewController = RaidenPlayerViewController.shared
+    let apiQueue = OperationQueue()
+    var contentDetails: ContentDetails!
+    let appD = UIApplication.shared.delegate as! AppDelegate
+    var castdetails: [CastDetails] = [CastDetails]()
+    var dataAarray: [ContentList] = [ContentList]()
+    var videoData: MuviPlayerModel?
+    var trailerData: MuviPlayerModel?
+    var PPVData: PPVCheckModel?
+    var shimmer : RaidenSinglePartVideoShimmer!
+    var relatedcontent_array_Vod =  [RelatedContentList]()
+    var relatedcontent_total_count = 0
+    var noInternetView : PhoenixNoInternetView!
+    var alertUtility = AlertUtility()
+    var cellSizeRelatedContent = CGSize(width: 0.0, height: 0.0)
+    var selectedContentModels:ViewAllViewModel?
+    var window:UIWindow!
+    let detailsViewModel = ContentDetailsSinglePartViewModel()
+    let contentListModel =  ContentListingViewModel()
+    var isFullScreen:Bool = false
+    var isPlaying = false
+    var isContentFavourite : Int = 0
+    var isComingFromSettings : Bool = false
+    var trailerButtonTapped : Bool = false
+    var googleCastButton = GCKUICastButton()
+    var hideStartOver = false
+    var hasResumed: Bool = false
+    
+    
+    // Media-log enhancement
+    var contentCreatedBy: String = ""
+    var userType: String = ""
+    
+    //Polls Data
+    let pollsViewModel = PollsViewModel.shared
+    private var pollInnerView: PollView!
+    let landScapeScreenBounds = UIScreen.main.bounds
+    let potratitScreenBounds = UIScreen.main.bounds
+    var potratitPollScreenHeight: CGFloat = 0.0
+    var landScapePollScreenWidth: CGFloat = 0.0
+    
+    //Live Chat
+    private var chatInnerView: ChatView!
+    var portraitConstraints: [NSLayoutConstraint] = []
+    var landscapeConstraints: [NSLayoutConstraint] = []
+    private let dimView = UIView()
+    private let bottomSheet = UIView()
+    private var isChatEnabled = false
+    private var hasCalledChatAvailabilityAPI = false
+    private var playerContainerOriginalConstraints: [NSLayoutConstraint] = []
+    private var playerContainerFullscreenConstraints: [NSLayoutConstraint] = []
+    
+    var filePath:URL?
+    var addOnTapped = false
+    var addOnList : AddOnList?
+    var fromAddOn = false
+    
+    var backButton = UIBarButtonItem()
+    
+    var recentlyWatchedContent = false
+    var recentWatchAPICalled = false
+    
+    var contentType:Int!
+  
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        //Do any additional setup after loading the view.
+        self.changeStatusBarStyle()
+        self.initialSetup()
+        self.setUpTableView()
+        self.setupCallBack()
+        self.setupPlayerView()
+        self.playerViewController.playerDelagte = self
+        self.playerViewController.onChatTap = { [weak self] in
+            print("Live button tapped")
+            self?.showChatView()
+        }
+        self.setUpPollView()
+        self.setUpChatView()
+        NotificationCenter.default.addObserver(self, selector: #selector(self.updateDownloadButton), name: NSNotification.Name(rawValue: "updateDownloadButton"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(self.updateCastButton), name:Notification.Name(rawValue: "update_cast"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(self.castMediaLoaded), name:Notification.Name(rawValue: "CastMediaLoded"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(self.failedCastingMedia), name:Notification.Name(rawValue: "failed_cast"), object: nil)
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        playerViewController.playerDelagte = self
+        
+        disableIQKeyboardManager()
+        NotificationCenter.default.addObserver(self, selector: #selector(getNotificationInfo(notification:)), name:Notification.Name(rawValue: "FCM_Content_Info"), object: nil)
+        
+        self.setChromeCast()
+        self.setUpForNotificationObserver()
+        showPaymentPageAlert = true
+        isCellSelected = false
+        self.appD.allowRotate = false
+        isChatEnabled = false
+        if self.appD.comingFromLoginPage && !isPlaying { isChatEnabled = false }
+        self.backButton.isEnabled = true
+        MuviDownloadManager.shared.delegate = self
+        self.detailsViewModel.isDownloadClicked = self.isDownloadClicked
+        
+        self.detailsViewModel.loadAllContentDetails(permalink: self.permalink,comingFromPIP:playerViewController.isComingFromPIP)
+        
+        
+        if self.appD.comingFromSingleVODAddon && playerViewController.isComingFromPIP{
+            self.addOnTapped = true
+            playerViewController.isFullScreen = true
+            playerViewController.updateFastForwardButtonConstraints(isFullView: true)
+            self.isFullScreen = true
+            self.shimmer.stopShimmeringEffect()
+            fullScreenStartSetup()
+        }
+        
+        if self.playerViewController.isComingFromPIP{
+            self.appD.currentVideoPlayingId = self.addOnTapped ? "" : self.permalink
+            self.updateChatAvailability(for: self.permalink)
+        }
+        if UIDevice.current.userInterfaceIdiom == .pad{
+            UIDevice.current.setValue(UIApplication.shared.statusBarOrientation.isPortrait, forKey: "orientation")
+        }
+        else{
+            UIDevice.current.setValue(UIInterfaceOrientationMask.portrait.rawValue, forKey: "orientation")
+            UIDevice.current.setValue(UIApplication.shared.statusBarOrientation.isPortrait, forKey: "orientation")
+        }
+        
+        UIDevice.current.setValue(UIInterfaceOrientation.portrait.isPortrait, forKey: "orientation")
+        self.navigationController?.navigationBar.isTranslucent = false
+        self.navigationController?.navigationBar.barTintColor = UIColor.navBarColor()
+        if #available(iOS 13.0, *) {
+            self.navigationController?.navigationBar.standardAppearance.backgroundColor = UIColor.navBarColor()
+        } else {
+            self.navigationController?.navigationBar.barTintColor = UIColor.navBarColor()
+        }
+        if let tabBarController = self.tabBarController as? RaidenTabbarViewController{
+            DispatchQueue.main.async {
+                tabBarController.updateAudioStricyPlayerPortion(viewController: self)
+            }
+        }
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        self.view.addSubview(ProgressIndicator.shared.activityIndicator)
+        if !self.appD.comingFromLoginPage{
+            self.embedMuviPlayer(self.playerContainerView)
+        }
+        self.appD.comingFromLoginPage = false
+    }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        NotificationCenter.default.removeObserver(self)
+        self.navigationController?.navigationBar.isTranslucent = false
+        self.navigationController?.navigationBar.barTintColor = UIColor.navBarColor()
+        if #available(iOS 13.0, *) {
+            self.navigationController?.navigationBar.standardAppearance.backgroundColor = UIColor.navBarColor()
+        } else {
+            self.navigationController?.navigationBar.barTintColor = UIColor.navBarColor()
+        }
+        SocketManager.shared.disconnect()
+        self.chatInnerView.chatModel.messages.removeAll()
+    }
+    
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        self.appD.currentVideoPlayingId = ""
+        if !trailerButtonTapped {
+            self.contentPoster.isHidden = false
+          if hasResumed || self.contentType == 4 || self.contentType == 8{
+                self.headerPlayButton.isHidden  = true
+            }  else {
+                if dataAarray.count > 0 {
+                    if self.dataAarray[0].videoDetails?.hlsPath != nil && self.dataAarray[0].videoDetails?.hlsPath != "" {
+                        self.headerPlayButton.isHidden = false
+                    } else {
+                        self.headerPlayButton.isHidden  = true
+                    }
+                }
+            }
+            self.appD.isPlayerPlaying = self.playerViewController.playerView.isPlaying
+            if self.isPlaying {
+                if self.appD.targetName == "Sigma" {
+                    self.stopCurrentPlayer()
+                    self.appD.playerBrightness = UIScreen.main.brightness
+                } else {
+                    if self.appD.isExpPictureInPicture {
+                        self.updatePIPData()
+                    } else {
+                        self.stopVideoPlayer()
+                    }
+                }
+                
+            }
+            self.isPlaying = false
+            if self.appD.comingFromSingleVODAddon && playerViewController.isComingFromPIP{
+                self.addOnTapped = true
+                playerViewController.isFullScreen = true
+                playerViewController.updateFastForwardButtonConstraints(isFullView: true)
+                self.isFullScreen = true
+                fullScreenStartSetup()
+            }
+            if self.playerViewController.isComingFromPIP{
+                self.appD.currentVideoPlayingId = self.addOnTapped ? "" : self.permalink
+            }
+            self.playerViewController.playerView.isHidden = true
+        }
+        self.navigationController?.navigationBar.isTranslucent = false
+        self.navigationController?.navigationBar.barTintColor = UIColor.navBarColor()
+        if #available(iOS 13.0, *) {
+            self.navigationController?.navigationBar.standardAppearance.backgroundColor = UIColor.navBarColor()
+        } else {
+            self.navigationController?.navigationBar.barTintColor = UIColor.navBarColor()
+        }
+    }
+    
+    //MARK: - PIP Here
+    func updatePIPData(){
+        if #available(iOS 14.0, *){
+            playerViewController.shouldPIPStop = false
+            self.appD.pictureInPictureController.startPictureInPicture()
+            self.appD.playerBrightness = UIScreen.main.brightness
+        }
+        self.appD.comingFromSingleDetails = self.addOnTapped ? false : true
+        self.appD.comingFromSingleVODAddon = self.addOnTapped ? true : false
+        self.appD.comingFromSingleDOCAddon = false
+        self.appD.comingFromMultiDOCAddon = false
+        self.appD.comingFromSingleAODAddon = false
+        self.appD.comingFromMultiAODAddon = false
+        self.appD.comingFromMultiVODAddon = false
+        self.appD.comingFromMultiDetails = false
+        self.appD.comingFromVideoPlaylistDetails = false
+        self.appD.comingEndUserFromVideoPlaylist = false
+        self.appD.permalink = self.permalink
+        self.appD.contentType = self.contentType
+        if self.addOnTapped{
+            self.appD.name = self.addOnList?.mediaType != 3 ? self.addOnList?.labelName ?? self.appD.name : self.appD.name
+        }else{
+            self.appD.name = self.name
+        }
+        self.appD.poster = self.poster ?? ""
+    }
+    
+    func stopVideoPlayer(){
+        self.isPlaying = false
+        self.playerViewController.playerView.isHidden = true
+        self.playerViewController.isComingFromPIP = false
+        self.appD.currentVideoPlayingId = ""
+        self.playerViewController.playerView.player.replaceCurrentItem(with: nil)
+        self.appD.playerBrightness = UIScreen.main.brightness
+        self.playerViewController.playerView.removeSubtitles()
+    }
+    
+    //MARK: - Initial Setup
+    private func initialSetup(){
+        self.detailsViewModel.recentlyWatchedContent = self.recentlyWatchedContent
+        self.setUpNavigationBarMenu()
+        if #available(iOS 15.0, *) {
+            tableView.sectionHeaderTopPadding = 0
+        }
+        self.window = UIWindow(frame: UIScreen.main.bounds)
+        //Add The No Internet Views Over the Window
+        if UIApplication.shared.keyWindow != nil {
+            let appWindow =  UIApplication.shared.keyWindow!
+            self.noInternetView = PhoenixNoInternetView(frame: CGRect(x: 0, y: 0, width: appWindow.frame.width, height: appWindow.frame.height))
+            appWindow.addSubview(noInternetView)
+        }
+        self.noInternetView.isHidden = true
+        self.noInternetView.isHidden = true
+        self.noInternetView.delegate = self
+        MuviDownloadManager.shared.delegate = self
+        self.detailsViewModel.isInternetAvailable = Reachability.isConnectedToNetwork()
+        self.isInternetAvailable = Reachability.isConnectedToNetwork()
+        self.view.backgroundColor = UIColor.appbackgroundColor()
+        //Shimmer View
+        shimmer = RaidenSinglePartVideoShimmer(frame: self.view.bounds)
+        self.view.addSubview(shimmer)
+        
+        if UserDefaults.standard.string(forKey: "isStream") == "1" {
+            self.streaming_restriction = 1
+        }
+        if isComingFromOffline == false {
+            detailsViewModel.actionIfPageNotComingFromOffline(permalink: self.permalink)
+        }
+        else{
+            self.playTraier = "playTraier"
+        }
+        detailsViewModel.contentType = 1
+        self.appD.selectedRelatedChildAod = false
+        
+        //  self.detailsViewModel.loadAllContentDetails(permalink: self.permalink)
+    }
+    
+    // MARK: - Call all notification observer
+    fileprivate func setUpForNotificationObserver() {
+        NotificationCenter.default.addObserver(self,
+                                               selector: #selector(self.PlayButtonAction(_:)),
+                                               name: NSNotification.Name("PlayButtonAction"),
+                                               object: nil)
+        
+        //triggering notifiation for data reload
+        NotificationCenter.default.addObserver(self, selector: #selector(reloadContentDetails), name: NSNotification.Name(rawValue: "dismiss"), object: nil)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(self.remoteRefreshDetails(_:)), name: NSNotification.Name(rawValue: "remoteRefreshID"), object: nil)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(self.playVideo(_:)), name: NSNotification.Name(rawValue: "Purchase"), object: nil)
+        
+        NotificationCenter.default.addObserver(self, selector: #selector(self.Dismiss(_:)), name: NSNotification.Name(rawValue: "NoPurchase"), object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(self.getContentData), name: NSNotification.Name(rawValue: "reloadReview"), object: nil)
+        
+    }
+    
+    //MARK: - Setup Navigation Bar Menu
+    func setUpNavigationBarMenu() {
+        self.navigationController?.setNavigationBarHidden(false, animated: true)
+        self.navigationController?.navigationBar.isTranslucent = false
+        self.navigationController?.navigationBar.barTintColor = UIColor.navBarColor()
+        if #available(iOS 13.0, *) {
+            self.navigationController?.navigationBar.standardAppearance.backgroundColor = UIColor.navBarColor()
+        } else {
+            self.navigationController?.navigationBar.barTintColor = UIColor.navBarColor()
+        }
+        self.navigationController?.navigationBar.backgroundColor = .clear
+        self.setBackgroundColor()
+        backButton = UIBarButtonItem(image: UIImage(named: "Icon_back")?.withRenderingMode(.alwaysTemplate), style: .plain,target: self , action: #selector(self.backAction))
+        backButton.tintColor = UIColor.textColor()
+        self.navigationItem.leftBarButtonItem = backButton
+        self.navigationItem.removeBarButtonGlass()
+    }
+    
+    //MARK: - Back Action
+    @objc func backAction(){
+        
+        //Close the Poll If Open First
+        if self.playerViewController.isPollShowing == true {
+            self.hidePollView()
+            return
+        }
+        
+        if self.appD.airplayConnected == true {
+            self.showAirPlayAlert()
+            return
+        }
+        
+        self.appD.currentVideoPlayingId = ""
+        playerViewController.pausePlayerInBackgrd = true
+        self.navigationController?.popViewController(animated: true)
+    }
+    
+    @objc func updateDownloadButton() {
+        self.detailsViewModel.downloadButton.status = .downloaded
+        self.detailsViewModel.downloadButton.statusLabel?.text = "Downloaded"
+        self.tableView.reloadData()
+    }
+    
+    //MARK: - Override the Status Bar
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        return statusBarStyle
+    }
+    
+    func changeStatusBarStyle(){
+        switch appD.themeType {
+        case 0: statusBarStyle = .lightContent
+        case 1: statusBarStyle = .default
+        default: break
+        }
+        setNeedsStatusBarAppearanceUpdate()
+    }
+    
+    override func canAutoRotate() -> Bool {
+        return false
+    }
+    
+    // MARK: - Initially set Table View
+    fileprivate func setUpTableView() {
+        self.tableView.backgroundColor = UIColor.clear
+        self.tableView.delegate = self
+        self.tableView.dataSource = self
+        self.tableView.tableFooterView = UIView(frame: CGRect(x: 0, y: 0, width: self.tableView.frame.width, height: 0))
+        self.tableView.estimatedRowHeight = 44.0
+        self.tableView.rowHeight = UITableView.automaticDimension
+        
+        self.tableView.register(UINib(nibName: StoryboardRaiden.RAIDEN_DETAILSPAGE_INFO_TV_CELL, bundle: nil), forCellReuseIdentifier: StoryboardRaiden.RAIDEN_DETAILSPAGE_INFO_TV_CELL)
+        self.tableView.register(UINib(nibName: StoryboardRaiden.RAIDEN_THECAST_INFO_TV_CELL, bundle: nil), forCellReuseIdentifier:  StoryboardRaiden.RAIDEN_THECAST_INFO_TV_CELL)
+        self.tableView.register(UINib(nibName: StoryboardRaiden.RAIDEN_RELATED_CONTENT_TV_CELL, bundle: nil), forCellReuseIdentifier: StoryboardRaiden.RAIDEN_RELATED_CONTENT_TV_CELL)
+        self.tableView.register(UINib(nibName: StoryboardRaiden.RAIDEN_ADD_ON_TABLE_VIEW_CELL, bundle: nil), forCellReuseIdentifier: StoryboardRaiden.RAIDEN_ADD_ON_TABLE_VIEW_CELL)
+        self.tableView.register(ChatOverlayCell.self, forCellReuseIdentifier: ChatOverlayCell.identifier)
+    }
+    
+    //MARK: - Setup View
+    private func setupPlayerView(){
+        self.playerContainerView.backgroundColor = UIColor.clear
+        if self.poster != "" && self.poster != nil {
+            self.contentPoster.kf.setImage(with: URL(string: self.poster), placeholder: UIImage(), options: nil, progressBlock: nil, completionHandler: { image, error, cacheType, imageURL in
+                self.contentPoster.contentMode = .scaleAspectFill
+                self.contentPoster.autoresizingMask = [UIView.AutoresizingMask.flexibleBottomMargin, UIView.AutoresizingMask.flexibleHeight, UIView.AutoresizingMask.flexibleRightMargin, UIView.AutoresizingMask.flexibleLeftMargin, UIView.AutoresizingMask.flexibleTopMargin, UIView.AutoresizingMask.flexibleWidth]
+            })
+        } else {
+            self.contentPoster.image =  UIImage(named: "no_image")
+        }
+        self.contentPoster.contentMode = .scaleAspectFill
+        self.contentOverlay.tintColor = UIColor.appbackgroundColor()
+        self.contentOverlay.isHidden = false
+        self.headerPlayButton.backgroundColor = UIColor.buttonColor().withAlphaComponent(0.6)
+        self.headerPlayButton.layer.cornerRadius = self.headerPlayButton.frame.height / 2
+        self.headerPlayButton.layer.masksToBounds = true
+        self.headerPlayButton.setImage(UIImage(named: "raidenPlayVector"), for: .normal)
+        self.headerPlayButton.tintColor = UIColor.appbackgroundColor()
+        
+      if hasResumed && !self.recentlyWatchedContent && (self.contentType == 4 || self.contentType == 8){
+            self.headerPlayButton.isHidden = true
+        } else {
+            if dataAarray.count > 0 {
+                if self.dataAarray[0].videoDetails?.hlsPath != nil && self.dataAarray[0].videoDetails?.hlsPath != "" {
+                    self.headerPlayButton.isHidden = false
+                } else {
+                    self.headerPlayButton.isHidden = true
+                }
+            }
+        }
+        
+        self.headerPlayButton.addTarget(self, action: #selector(self.goView(_:)), for: .touchUpInside)
+        //  self.embedMuviPlayer(self.playerContainerView)
+    }
+    
+    // MARK:  - Muvi Player
+    func embedMuviPlayer(_ mainPlayerView: UIView ) {
+        playerViewController.beginAppearanceTransition(true, animated: true)
+        playerViewController.fromvc = "singlepartvc"
+        playerViewController.didMove(toParent: self)
+        self.addChild(self.playerViewController)
+        playerViewController.playerView.frame = mainPlayerView.bounds
+        mainPlayerView.addSubview(playerViewController.playerView)
+        playerViewController.playerView.bringSubviewToFront(mainPlayerView)
+        
+        if self.muvi_uniq_id == nil || self.appD.currentVideoPlayingId == nil {
+            playerViewController.playerView.isHidden = playerViewController.isComingFromPIP || isFullScreen ? false : true
+        }
+        else {
+            playerViewController.playerView.isHidden = playerViewController.isComingFromPIP || isFullScreen || self.muvi_uniq_id == self.appD.currentVideoPlayingId ? false : true
+        }
+        
+        playerViewController.playerView.frame = mainPlayerView.bounds
+        playerViewController.playerView.bringSubviewToFront(mainPlayerView)
+        playerViewController.playerView.controls?.backButton?.isHidden = !isFullScreen
+        playerViewController.playerView.controls?.setTitle(value: self.addOnTapped ? self.addOnList?.labelName ?? self.appD.name : self.name, isHidde: !isFullScreen)
+    }
+    
+    //MARK: - Set Poster
+    func setContentPoster(){
+        if self.poster != "" && self.poster != nil {
+            self.contentPoster.kf.setImage(with: URL(string: self.poster), placeholder: UIImage(), options: nil, progressBlock: nil, completionHandler: { image, error, cacheType, imageURL in
+                self.contentPoster.contentMode = .scaleAspectFill
+                self.contentPoster.autoresizingMask = [UIView.AutoresizingMask.flexibleBottomMargin, UIView.AutoresizingMask.flexibleHeight, UIView.AutoresizingMask.flexibleRightMargin, UIView.AutoresizingMask.flexibleLeftMargin, UIView.AutoresizingMask.flexibleTopMargin, UIView.AutoresizingMask.flexibleWidth]
+            })
+        }
+        else {
+            self.contentPoster.image =  UIImage(named: "no_image")
+        }
+        self.contentPoster.contentMode = .scaleAspectFill
+    }
+    
+    //MARK: - Setup Call Backs From View Model
+    private func setupCallBack(){
+        //MARK: - Show Alert
+        detailsViewModel.showAlert = { alert in
+            self.present(alert, animated: true, completion: nil)
+        }
+        
+        //MARK: - Toast
+        detailsViewModel.showToastMessage = { message in
+          DispatchQueue.main.async {
+            self.view.makeToast(message: message, backgroundColor: nil, messageColor: UIColor.toast_message_Color())
+          }
+        }
+        
+        //MARK: - Reload Table View
+        detailsViewModel.reloadTableView = { success in
+            self.tableView.reloadData()
+        }
+        
+        //MARK: -  Set Content List Response
+        detailsViewModel.setContentListResponse = { result in
+            self.dataAarray = result.contentList?.contentList ?? [ContentList]()
+            self.muvi_uniq_id = self.dataAarray[0].contentUuid ?? ""
+            self.movie_stream_uniq_id = self.dataAarray[0].contentUuid
+            self.isContentFavourite = self.dataAarray[0].isFavourite ?? 0
+            
+            if let castdetails = self.dataAarray[0].castDetails{
+                self.castdetails = castdetails
+            }
+            if self.recentlyWatchedContent && !self.recentWatchAPICalled{
+                self.recentWatchAPICalled = true
+                self.goView(UIButton())
+            }
+            if (self.appD.fromPaymentPage){
+                self.appD.fromPaymentPage = false
+                return
+            }
+            else if (self.appD.loginPlay){
+                self.detailsViewModel.actionAfterPayment()
+            }
+            else if self.isDownloadClicked{
+                self.detailsViewModel.isPPVSuncsFunc(true)
+            }
+          
+            let customFieldData = self.detailsViewModel.dataAarray.first?.customFieldData
+          
+            if let customFieldData = customFieldData{
+              if self.contentType == 4{
+                self.detailsViewModel.handleWatchLiveForLiveStream(customFieldData: customFieldData)
+                self.detailsViewModel.handleRemindMeButton(customFieldData: customFieldData)
+              }else if self.contentType == 8{
+                self.detailsViewModel.handleWatchLiveForMeeting(customFieldData: customFieldData)
+                self.detailsViewModel.handleRemindMeButton(customFieldData: customFieldData)
+                self.detailsViewModel.handleJoinMeeting(customFieldData: customFieldData)
+              }
+            }
+            
+            if self.dataAarray[0].banners?.mobileApps?[0].fileUrl! != nil && self.dataAarray[0].banners?.mobileApps?[0].fileUrl! != ""{
+                self.poster = self.dataAarray[0].banners?.mobileApps?[0].fileUrl! ?? ""
+            }else if self.dataAarray[0].posters?.mobileApps?[0].fileUrl != nil && self.dataAarray[0].posters?.mobileApps?[0].fileUrl != ""{
+                self.poster = self.dataAarray[0].posters?.mobileApps?[0].fileUrl! ?? ""
+            }
+            if self.contentType == 4 || self.contentType == 8 || (self.hasResumed && !self.recentlyWatchedContent){
+                self.headerPlayButton.isHidden = true
+            } else {
+                if self.dataAarray.count > 0 {
+                    if self.dataAarray[0].videoDetails?.hlsPath != nil && self.dataAarray[0].videoDetails?.hlsPath != "" {
+                        self.headerPlayButton.isHidden = false
+                    } else {
+                        self.headerPlayButton.isHidden = true
+                    }
+                }
+            }
+            self.setContentPoster()
+            self.tableView.reloadData()
+        }
+        
+        //Resume Watch - Status
+        self.detailsViewModel.setResumeStatus = { success in
+            if success {
+                self.hasResumed = (self.detailsViewModel.resumeData?.isResume ?? 0 == 1)
+                if self.contentType == 4 || self.contentType == 8 || (self.hasResumed && !self.recentlyWatchedContent){
+                    self.headerPlayButton.isHidden = true
+                } else {
+                    if self.dataAarray.count > 0 {
+                        if self.dataAarray[0].videoDetails?.hlsPath != nil && self.dataAarray[0].videoDetails?.hlsPath != "" {
+                            self.headerPlayButton.isHidden = false
+                        } else {
+                            self.headerPlayButton.isHidden = true
+                        }
+                    }
+                }
+                DispatchQueue.main.async {
+                    self.tableView.reloadData()
+                }
+            }
+        }
+        
+        //MARK: -  Show Invalid ContentError
+        detailsViewModel.setInvalidContentError = { success in
+            if success {
+                self.tableView.isHidden = true
+                self.alertUtility.showAlertDefaultWithDismiss(vc: self, message: LanguageTranslation.shared.getLangString(key: LanguageKey.THIS_CONTENT_IS_NOT_AVAILABLE_TO_STREAM_IN_YOUR_COUNTRY), isPushed: true)
+            }
+        }
+        
+        //MARK: -  Show No Content Found Error
+        detailsViewModel.setNoDataError = { success in
+            if success {
+                self.tableView.isHidden = true
+                self.alertUtility.showAlertDefaultWithDismiss(vc: self, message: LanguageTranslation.shared.getLangString(key: LanguageKey.NO_DATA), isPushed: true)
+            }
+        }
+        
+        //MARK: -  Show Table View
+        detailsViewModel.tableViewIsHidden = { success in
+            self.tableView.isHidden = success
+        }
+        
+        //MARK: - is CacheDataShowing
+        detailsViewModel.isCacheDataShowing = { success in
+            if success {
+                self.isCacheDataShowing = true
+            } else {
+                self.isCacheDataShowing = false
+            }
+        }
+        
+        //MARK: - Set Addon Data
+        detailsViewModel.setAddOnContentData = {success in
+            self.tableView.reloadSections(IndexSet(integer: 3), with: .none)
+        }
+        
+        //MARK: - Play Addon Content
+        detailsViewModel.playAddOnContent = { result in
+            if self.addOnList?.mediaType == 1{
+                self.openVideoPlayer(addOnDetails:self.addOnList)
+            }else if self.addOnList?.mediaType == 2{
+                self.openAudioPlayer(addOnDetails: self.addOnList)
+            }else if self.addOnList?.mediaType == 3{
+                self.openDocument(addOnDetails: self.addOnList)
+            }
+        }
+        
+        //MARK: - Set Related Content Data
+        detailsViewModel.setRelatedContentData = { result in
+            self.relatedcontent_array_Vod = (result.relatedContentList?.relatedContentList ?? [RelatedContentList]()).filter{
+                $0.contentList.count != 0
+            }
+            self.relatedcontent_total_count = result.relatedContentList?.pageInfo?.totalCount ?? 0
+        }
+        
+        //MARK: - Set RelatedContent Cell Size
+        detailsViewModel.setRelatedContentCellSize = { data in
+            self.cellSizeRelatedContent = self.getCollectionViewCellSize(imageUrl: data)
+        }
+        
+        //MARK: - UserInteraction Table
+        detailsViewModel.userInteractionTable = { success in
+            if success {
+                self.tableView.isUserInteractionEnabled = true
+            } else {
+                self.tableView.isUserInteractionEnabled = false
+            }
+        }
+        
+        //MARK: - Show Progress Indicator
+        detailsViewModel.showProgressIndicator = { success in
+            if success {
+                ProgressIndicator.shared.show()
+            } else {
+                ProgressIndicator.shared.hide()
+            }
+        }
+        
+        //MARK: - No Internet -
+        detailsViewModel.noInternet = { success in
+            if success {
+                if self.noInternetView != nil {
+                    self.noInternetView.isHidden = false
+                }
+                ProgressIndicator.shared.hide()
+                self.tableView.isScrollEnabled = false
+                self.tableView.isUserInteractionEnabled = false
+            }
+        }
+        
+        //MARK: - goToLoginPage
+        detailsViewModel.goToLoginPage = { success in
+            if success {
+                self.gotoLoginPage()
+            }
+        }
+        
+        //MARK: - show DeafultAlert
+        detailsViewModel.showDeafultAlert = { message in
+            self.alertUtility.showAlertDefault(vc: self, message: message)
+        }
+        
+        //MARK: - send To PaymentViewController
+        detailsViewModel.sendToPaymentViewController = { output in
+            //MARK: - Send to Phoenix Payment VC
+            let storyboard = UIStoryboard(name: Storyboard.PHOENIX_PAYMENT, bundle: Bundle.main)
+            let paymentVc = storyboard.instantiateViewController(withIdentifier: Storyboard.PHOENIX_CHOOSE_PLAN_VIEWCONTROLLER) as! PhoenixChoosePlanViewController
+            paymentVc.page = output
+            paymentVc.isMultipartContent = false
+            
+            if self.detailsViewModel.contentLevel == 2 {
+                self.appD.selectedContentUUID = self.detailsViewModel.rootParentUuid
+                paymentVc.multiPartContentUUIDs.append(self.detailsViewModel.rootParentUuid)
+                paymentVc.multiPartContentUUIDs.append(self.detailsViewModel.contentParentUuid)
+                paymentVc.multiPartContentUUIDs.append(self.detailsViewModel.selectedContentUuid)
+                paymentVc.isMultipartContent = true
+            }
+            else if self.detailsViewModel.contentLevel == 1 {
+                self.appD.selectedContentUUID = self.detailsViewModel.rootParentUuid
+                paymentVc.multiPartContentUUIDs.append(self.detailsViewModel.rootParentUuid)
+                paymentVc.multiPartContentUUIDs.append(self.detailsViewModel.selectedContentUuid)
+                paymentVc.isMultipartContent = true
+            }
+            paymentVc.hidesBottomBarWhenPushed = true
+            self.navigationController?.pushViewController(paymentVc, animated: true)
+            /*
+             let navBar = UINavigationController(rootViewController: paymentVc)
+             navBar.modalPresentationStyle = .fullScreen
+             self.present(navBar, animated: false)
+             */
+        }
+        
+        //MARK: - Show PaymentAlert Action
+        detailsViewModel.showPaymentAlertAction = { alert in
+            self.backButton.isEnabled = true
+            self.present(alert, animated: true, completion: nil)
+        }
+        
+      detailsViewModel.joinMeeting = {success in
+        self.detailsViewModel.joinMeetingTapped = false
+        self.backButton.isEnabled = true
+        if success{
+          let urlString = "\(Utility.shared.meetDomain)\(self.detailsViewModel.meetingUuid)"
+//          if let url = URL(string: urlString), UIApplication.shared.canOpenURL(url) {
+//              DispatchQueue.main.async {
+//                  UIApplication.shared.open(url, options: [:]) { success in }
+//              }
+//          }
+          if let url = URL(string: urlString) {
+              let safariVC = SFSafariViewController(url: url)
+              self.present(safariVC, animated: true)
+          }
+        }
+        else{
+          self.view.makeToast(message: LanguageTranslation.shared.getLangString(key: LanguageKey.CONTENT_NOT_LIVE), backgroundColor: nil, messageColor: UIColor.toast_message_Color())
+        }
+      }
+      
+        detailsViewModel.setReminder = {success in
+          if success{
+            self.dataAarray[0].remindMeEnabled = true
+            DispatchQueue.main.async{
+              let indexPath = IndexPath(row: 0, section: 0)
+              self.tableView.reloadRows(at: [indexPath], with: .none)
+            }
+          }
+        }
+      
+        //MARK: - Go To Player
+        detailsViewModel.gotoPlayerViewController = { success, data, code in
+            if success {
+                self.isPlaying = true
+                self.updateChatAvailability(for: self.dataAarray[0].contentUuid ?? "")
+                self.playerViewController.playerView.isHidden = false
+                self.playerViewController.muviPlayerData = data
+                self.playerViewController.contentName = self.name
+                self.playerViewController.isTrailer = true
+                self.playerViewController.isFullScreen = true
+                self.isFullScreen = true
+                self.playerViewController.pollButton.isHidden = true
+                self.playerViewController.isPlaylist = 0
+                self.playerViewController.customData.userName = UDConstant.getStringFromDefaults(key: UDKey.DISPLAY_NAME)
+                self.playerViewController.customData.userEmail = UDConstant.getStringFromDefaults(key: UDKey.REGISTEREDEMAIL)
+                self.playerViewController.customData.contentName = data.childContentName ?? ""
+                self.playerViewController.customData.contentCreatedBy = data.contentCreatedBy ?? ""
+                self.playerViewController.customData.userType = data.userType ?? ""
+                self.fullScreenStartSetup()
+                self.playerViewController.initialPlayerSetup()
+            }
+        }
+        
+        //MARK: - Go To Video Player Controller
+        detailsViewModel.playerViewControllerForVideo = { data in
+          self.backButton.isEnabled = true
+          if self.detailsViewModel.contentType == 1 || (self.detailsViewModel.contentType == 4 && self.detailsViewModel.isContentLive) || (self.detailsViewModel.contentType == 8 && self.detailsViewModel.isMeetingLive){
+            self.isPlaying = true
+            self.updateChatAvailability(for: self.dataAarray[0].contentUuid ?? "")
+            self.addOnTapped = false
+            self.appD.currentVideoPlayingId = self.muvi_uniq_id
+            self.playerViewController.playerView.isHidden = false
+            self.playerViewController.isTrailer = false
+            self.playerViewController.isVideoAddon = false
+            self.playerViewController.muviPlayerData = data
+            self.playerViewController.contentName = self.name
+            self.playerViewController.isPlaylist = 0
+            self.playerViewController.customData.userName = UDConstant.getStringFromDefaults(key: UDKey.DISPLAY_NAME)
+            self.playerViewController.customData.userEmail = UDConstant.getStringFromDefaults(key: UDKey.REGISTEREDEMAIL)
+            self.playerViewController.customData.contentName = data.childContentName ?? ""
+            self.playerViewController.customData.contentCreatedBy = data.contentCreatedBy ?? ""
+            self.playerViewController.customData.userType = data.userType ?? ""
+            
+            
+            //Polls Check
+            self.pollsViewModel.newPollData.removeAll()
+            self.playerViewController.isPollShowing = false
+            var combinedCategories: [String] = []
+            if self.dataAarray.count > 0 {
+              
+              if let categories = self.dataAarray[0].categories {
+                combinedCategories = categories.compactMap { $0.categoryUuid }
+                print("Categories Array::: \(combinedCategories)")
+              }
+              
+              // Assign to pollsViewModel.category
+              self.pollsViewModel.category = combinedCategories
+              self.pollsViewModel.contentUuid = self.muvi_uniq_id
+            }
+            
+            self.playerViewController.initialPlayerSetup()
+            self.playerViewController.playerState = .play
+            if !self.playerViewController.isComingFromPIP{
+              self.playerViewController.playerView.player.play()
+            }
+            let indexPath = IndexPath(row: 1, section: 0)
+            self.tableView.reloadRows(at: [indexPath], with: .automatic)
+          }else if !self.recentlyWatchedContent{
+            self.view.makeToast(message: LanguageTranslation.shared.getLangString(key: LanguageKey.CONTENT_NOT_LIVE), backgroundColor: nil, messageColor: UIColor.toast_message_Color())
+          }else{
+            let indexPath = IndexPath(row: 1, section: 0)
+            self.tableView.reloadRows(at: [indexPath], with: .automatic)
+          }
+        }
+        //MARK: - Shimmer Effect
+        detailsViewModel.showShimmerEffict = { success in
+            if success {
+                self.shimmer.startShimmeringEffect()
+            }else{
+                self.shimmer.stopShimmeringEffect()
+            }
+        }
+        
+        //MARK: - Show Audio Mini View Call Back
+        detailsViewModel.showAudioMiniView = { success, audiodata, audiodatamodel, audioadinfo in
+            if success {
+                //Push Notification
+                self.appD.homeAodData = audiodata ?? nil
+                
+                if self.isPlaying{
+                    self.playbackDidEnd()
+                    self.playerViewController.playerView.player.replaceCurrentItem(with: nil)
+                }
+                let viewcontroller = PhoenixAudioMiniViewController(nibName: "PhoenixAudioMiniViewController", bundle: nil)
+                self.appD.isComingFromOffline = false
+                self.appD.isAudioAddonPlaying = false
+                self.appD.isAudioChannelPlaying = false
+                viewcontroller.posterUrl = self.detailsViewModel.endChildPoster
+                viewcontroller.name = self.detailsViewModel.endChildName
+                viewcontroller.rootParentUuid = audiodata.rootParentUuid
+                viewcontroller.maturityRatingMinAge = audiodatamodel?.maturityRating ?? 0
+                
+                //Custom data for media log
+                viewcontroller.customData.userName = UDConstant.getStringFromDefaults(key: UDKey.DISPLAY_NAME)
+                viewcontroller.customData.userEmail = UDConstant.getStringFromDefaults(key: UDKey.REGISTEREDEMAIL)
+                viewcontroller.customData.contentName = self.detailsViewModel.endChildName
+                viewcontroller.customData.contentCreatedBy = audiodata.contentCreatedBy ?? ""
+                viewcontroller.customData.userType = audiodata.userType ?? ""
+                
+                //MARK: Audio ad
+                viewcontroller.setAudioAdInfo(preroll: audioadinfo?.preRoll, midroll: audioadinfo?.midRoll, postroll: audioadinfo?.postRoll)
+                viewcontroller.currentAdPlayer = "PhoenixAudioMiniViewController"
+                AudioAd.shared.isAudioAdPlaying = false
+                AudioAd.shared.currentTrackInfo = nil
+                AudioAd.shared.isSliderSeeking = false
+                AudioAd.shared.currentAudioURL = audiodatamodel?.audioUrl
+                AudioAd.shared.currentAudioResumeTime = audiodatamodel?.resumeTime ?? 0.0
+                NotificationCenter.default.post(name: NSNotification.Name(rawValue :"hide_audio_ad_player"), object: self, userInfo: nil)
+                self.appD.isAudioPostRollPlaying = false
+                
+                //MARK: Repeat & shuffle
+                Audio.shared.nextShuffleSet.removeAll()
+                Audio.shared.shuffleLoop.removeAll()
+                
+                self.appD.mediaCustomData = viewcontroller.customData
+                
+                let def = UserDefaults.standard
+                def.setValue("Yes", forKey: "showMini")
+                def.synchronize()
+                guard let tabBarController = self.tabBarController as? RaidenTabbarViewController else{
+                    return
+                }
+                
+                //MARK: Audio ad
+                tabBarController.audioStickyPlayer.isHidden = true
+                
+                viewcontroller.tabBarControllerRef = tabBarController
+                //viewcontroller.phoenixAudioPlayerDelegate = self
+                if tabBarController.audioStickyPlayer.isHidden == false {
+                    if !tabBarController.audioStickyPlayer.subviews.contains(viewcontroller.view) {
+                        tabBarController.audioStickyPlayer.addSubview(viewcontroller.view)
+                        viewcontroller.view.translatesAutoresizingMaskIntoConstraints = false
+                        NSLayoutConstraint.activate([
+                            viewcontroller.view.leadingAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.leadingAnchor),
+                            viewcontroller.view.trailingAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.trailingAnchor),
+                            viewcontroller.view.topAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.topAnchor),
+                            viewcontroller.view.bottomAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.bottomAnchor)
+                        ])
+                        viewcontroller.didMove(toParent: self)
+                    }
+                } else {
+                    tabBarController.audioStickyPlayer.isHidden = false
+                    tabBarController.audioStickyPlayer.addSubview(viewcontroller.view)
+                    viewcontroller.view.translatesAutoresizingMaskIntoConstraints = false
+                    NSLayoutConstraint.activate([
+                        viewcontroller.view.leadingAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.leadingAnchor),
+                        viewcontroller.view.trailingAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.trailingAnchor),
+                        viewcontroller.view.topAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.topAnchor),
+                        viewcontroller.view.bottomAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.bottomAnchor)
+                    ])
+                    viewcontroller.didMove(toParent: self)
+                }
+            }
+        }
+        
+        //MARK: - Go To Video Resolution Controller
+        detailsViewModel.goToVideoResolutionController = { data,success in
+            if success {
+                let storyboard = UIStoryboard(name: Storyboard.PHOENIX_PROFILE, bundle: Bundle.main)
+                let destination = storyboard.instantiateViewController(withIdentifier: "PhoenixVideoResolutionViewController") as! PhoenixVideoResolutionViewController
+                destination.modalPresentationStyle = .overFullScreen
+                destination.delegate = self
+                destination.currentVideoData = data
+                self.tabBarController?.present(destination, animated: false, completion: nil)
+            }
+        }
+        
+        detailsViewModel.chromecastResponse = { success in
+            self.googleCastButton.isHidden = true
+        }
+        
+        Chromecast.shared.response = { sessionend in
+            self.setChromeCast()
+        }
+        
+        detailsViewModel.streamRestriction = {
+            DispatchQueue.main.async {
+                if GCKCastContext.sharedInstance().sessionManager.currentSession?.connectionState != GCKConnectionState.connected {
+                    self.googleCastButton.isHidden = false
+                }
+                
+                self.backButton.isEnabled = true
+            }
+        }
+    }
+    
+    //MARK: - All Player Functions
+    //Play Button Action
+    @objc func goView(_ sender: UIButton){
+        if GCKCastContext.sharedInstance().sessionManager.currentSession?.connectionState != GCKConnectionState.connected {
+            self.googleCastButton.isHidden = true
+        }
+        self.backButton.isEnabled = false
+        if self.appD.pictureInPictureController != nil {
+            if !(self.appD.pictureInPictureController.delegate is RaidenPlayerViewController){
+                if self.appD.isExpPictureInPicture {
+                    if !self.appD.pictureInPictureController.isPictureInPictureActive {
+                        playerViewController.setupPictureInPicture()
+                    }
+                } else {
+                    if self.appD.pictureInPictureController != nil {
+                        self.appD.pictureInPictureController = nil
+                    }
+                }
+            }
+        }
+        
+        //Do not cloase audio player when doc add-on is tapped
+        if !self.fromAddOn {
+            self.stopCurrentPlayer()
+            AudioPlayerManager.shared.pause()
+            ContentSupport.shared.closeAudioPlayer()
+            guard let tabBarController = self.tabBarController as? RaidenTabbarViewController else{
+                return
+            }
+            tabBarController.audioStickyPlayer.isHidden = true
+        }
+        
+        self.fromAddOn = false
+        
+        playerViewController.pausePlayerInBackgrd = false
+        ProgressIndicator.shared.show()
+        self.detailsViewModel.goView(sender)
+    }
+    
+    func reinitializePIPValues(){
+        self.appD.comingFromMultiDetails = false
+        self.appD.comingFromMultiVODAddon = false
+        self.appD.comingFromVideoPlaylistDetails = false
+        self.appD.comingEndUserFromVideoPlaylist = false
+        self.appD.comingFromSingleDetails = false
+        self.appD.comingFromSingleVODAddon = false
+        self.appD.comingFromMultiAODAddon = false
+    }
+    
+    func stopCurrentPlayer(){
+        RaidenPlayerViewController.shared.pausePlayer()
+        AudioPlayerManager.shared.pause()
+        NonDRMOfflineViewController.shared.pausePlayer()
+        RaidenOfflineExpressPlayViewController.shared.avPlayer?.pause()
+        NotificationCenter.default.post(name: NSNotification.Name(rawValue :"hide_audio_ad_player"), object: self, userInfo: nil)
+        guard let tabBarController = self.tabBarController as? RaidenTabbarViewController else{
+            return
+        }
+        tabBarController.audioStickyPlayer.isHidden = true
+        self.appD.isAudioPlaying = false
+        self.appD.currentAudioPlayingId = ""
+        self.appD.currentVideoPlayingId = ""
+        self.isPlaying = false
+        
+        self.reinitializePIPValues()
+        playerViewController.isComingFromPIP = false
+        if self.appD.pictureInPictureController != nil {
+            if self.appD.pictureInPictureController.isPictureInPictureActive {
+                self.appD.stopPIP = true
+                self.appD.pipFromBackground = false
+                playerViewController.maximize_Player = false
+                self.appD.pictureInPictureController.stopPictureInPicture()
+            }
+        }
+    }
+    func fullScreenClosedSetup(){
+        self.navigationController?.setNavigationBarHidden(false, animated: false)
+        self.view.backgroundColor = UIColor.appbackgroundColor()
+        self.appD.restrictRotation = .portrait
+        UIDevice.current.setValue(UIDeviceOrientation.portrait.rawValue, forKey: "orientation")
+        UIViewController.attemptRotationToDeviceOrientation()
+        self.updatePlayerContainerView()
+        self.updatePollViewConstratints(isLandscape: false)
+        self.updateChatViewConstraints(isLandscape: false)
+        self.playerViewController.updateFastForwardButtonConstraints(isFullView: false)
+        self.backButton.isEnabled = true
+    }
+    
+    func fullScreenStartSetup(){
+        self.navigationController?.setNavigationBarHidden(true, animated: false)
+        self.appD.restrictRotation = .landscape
+        self.view.backgroundColor = UIColor.appbackgroundColor()
+        UIDevice.current.setValue(UIDeviceOrientation.landscapeLeft.rawValue, forKey: "orientation")
+        UIViewController.attemptRotationToDeviceOrientation()
+        self.updatePlayerContainerView()
+        self.updatePollViewConstratints(isLandscape: true)
+        self.updateChatViewConstraints(isLandscape: true)
+        self.playerViewController.updateFastForwardButtonConstraints(isFullView: true)
+    }
+    
+    func updatePlayerContainerView(){
+        updatePlayerContainerConstraints()
+        resizePlayer()
+    }
+    
+    private func updatePlayerContainerConstraints() {
+        if playerContainerOriginalConstraints.isEmpty {
+            playerContainerOriginalConstraints = view.constraints.filter {
+                ($0.firstItem as? UIView) === playerContainerView ||
+                ($0.secondItem as? UIView) === playerContainerView
+            } + playerContainerView.constraints.filter {
+                let firstView = $0.firstItem as? UIView
+                let secondView = $0.secondItem as? UIView
+                return firstView === playerContainerView && (secondView == nil || secondView === playerContainerView)
+            }
+        }
+        
+        if isFullScreen {
+            NSLayoutConstraint.deactivate(playerContainerOriginalConstraints)
+            
+            if playerContainerFullscreenConstraints.isEmpty {
+                playerContainerView.translatesAutoresizingMaskIntoConstraints = false
+                playerContainerFullscreenConstraints = [
+                    playerContainerView.topAnchor.constraint(equalTo: view.topAnchor),
+                    playerContainerView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+                    playerContainerView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+                    playerContainerView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+                ]
+            }
+            
+            NSLayoutConstraint.activate(playerContainerFullscreenConstraints)
+            view.bringSubviewToFront(playerContainerView)
+            view.bringSubviewToFront(chatInnerView)
+        } else {
+            NSLayoutConstraint.deactivate(playerContainerFullscreenConstraints)
+            NSLayoutConstraint.activate(playerContainerOriginalConstraints)
+        }
+        
+        view.setNeedsLayout()
+        view.layoutIfNeeded()
+    }
+    
+    func resizePlayer() {
+        let isLandscape = view.bounds.width > view.bounds.height
+        let fullWidth = playerContainerView.bounds.width
+        let fullHeight = playerContainerView.bounds.height
+        let isChatVisible = chatInnerView != nil && chatInnerView.isHidden == false
+        let playerWidth = isLandscape && isChatVisible ? fullWidth * 0.6 : fullWidth
+        
+        playerViewController.playerView.frame = CGRect(
+            x: 0,
+            y: 0,
+            width: playerWidth,
+            height: fullHeight
+        )
+    }
+    
+    
+    //MARK: Content Details
+    @objc func getContentData(){
+        self.detailsViewModel.loadAllContentDetails(permalink: self.permalink)
+    }
+    
+    //add for ppv auto play
+    /// This function is used to auto play Video.
+    ///
+    /// - Parameter notification: It is used for information broadcast through a notification center to all registered observers.
+    
+    /// playVideo : for playing video
+    ///
+    /// - Parameter notification: NSNotification
+    @objc func playVideo(_ notification: NSNotification){
+        self.tableView?.isHidden = false
+        // self.tableView.backgroundColor = UIColor.appbackgroundColor()
+        self.tableView.reloadData()
+        ProgressIndicator.shared.show()
+        self.detailsViewModel.getVideoDetails(self.muvi_uniq_id, self.movie_stream_uniq_id)
+    }
+    
+    /// This function is used todismiss the current ViewController.
+    ///
+    /// - Parameter notification: It is used for information broadcast through a notification center to all registered observers.
+    @objc func Dismiss(_ notification: NSNotification){
+        self.navigationController?.popViewController(animated: true)
+        //self.dismiss(animated: true, completion: nil)
+    }
+    
+    /// This function is used to dismiss the current ViewController.
+    ///
+    /// - Parameter sender: It holds the sender Object.
+    @objc func dissmiss(_ sender: Any) {
+        self.navigationController?.popViewController(animated: true)
+    }
+    
+    /// This function will reload the content details in corresponding language after language is changed.
+    ///
+    /// - Parameter no: It is used for information broadcast through a notification center to all registered observers.
+    @objc func remoteRefreshDetails(_ no:NSNotification){
+        ProgressIndicator.shared.show()
+        let contentDetailsOperation = BlockOperation{
+            self.detailsViewModel.loadAllContentDetails(permalink: self.permalink)
+        }
+        apiQueue.addOperation(contentDetailsOperation)
+    }
+    
+    /// This function is used to check the subscription.
+    func getContentDetailsFunc() {
+        self.searchComeing = "detailsPagePlay"
+        self.checkForSunbs()
+    }
+    
+    @objc func PlayButtonAction(_ sender: Any) {
+        self.navigationController?.isNavigationBarHidden = false
+        self.tableView.isScrollEnabled = true
+    }
+    
+    //MARK: - Data reload
+    @objc func reloadContentDetails() {
+        self.detailsViewModel.loadAllContentDetails(permalink: self.permalink)
+    }
+    
+    //MARK: - Check For PPV
+    func checkForSunbs() {
+        ProgressIndicator.shared.show()
+        self.detailsViewModel.isPPVSuncsFunc()
+        return
+    }
+    
+    //MARK: - Login Page Func
+    func gotoLoginPage(){
+        
+        if self.appD.airplayConnected == true {
+            self.showAirPlayAlert()
+            return
+        }
+        
+        let storyboard : UIStoryboard = UIStoryboard(name: StoryboardRaiden.RAIDEN_LOGIN, bundle: nil)
+        let viewController : RaidenLoginTabBarViewController = storyboard.instantiateViewController(withIdentifier: StoryboardRaiden.RAIDEN_LOGIN_TABBAR) as! RaidenLoginTabBarViewController
+        viewController.mainTabbar = self.tabBarController
+        viewController.modalPresentationStyle = .fullScreen
+        self.present(viewController, animated: false, completion: nil)
+    }
+    
+    //MARK: - Go To Download Page
+    func goToDownload(){
+        DispatchQueue.main.async {
+            let storyboard = UIStoryboard(name: StoryboardRaiden.RAIDEN_PROFILE, bundle: nil)
+            let downloadVc = storyboard.instantiateViewController(withIdentifier: StoryboardRaiden.RAIDEN_MYDOWNLOAD_VC) as! RaidenMyDownloadViewController
+            downloadVc.modalPresentationStyle = .fullScreen
+            downloadVc.hidesBottomBarWhenPushed = true
+            self.navigationController?.pushViewController(downloadVc, animated: true)
+        }
+    }
+    
+    //Poll Features All
+    //MARK: - Set the Poll View
+    func setUpPollView(){
+        pollInnerView = PollView(frame: self.view.bounds)
+        pollInnerView.delegate = self
+        pollInnerView.isFullScreen = self.isFullScreen
+        self.view.addSubview(pollInnerView)
+        self.pollInnerView.isHidden = true
+        
+        //
+        let statusBarHeight = UIApplication.shared.statusBarFrame.height
+        
+        // Get the height of the navigation bar
+        let navigationBarHeight: CGFloat
+        if let navigationController = self.navigationController {
+            navigationBarHeight = navigationController.navigationBar.frame.height
+        } else {
+            navigationBarHeight = 44.0
+        }
+        
+        // Calculate the combined height of the status bar and the navigation bar
+        let totalTopHeight = statusBarHeight + navigationBarHeight
+        
+        // Calculate the desired height
+        let screenHeight = UIScreen.main.bounds.height
+        let desiredHeight: CGFloat = (UIScreen.main.bounds.size.width * 9 / 16) + totalTopHeight
+        self.potratitPollScreenHeight = screenHeight - desiredHeight
+        
+        self.landScapePollScreenWidth = UIScreen.main.bounds.width
+        
+        //Set initial constraints
+        updatePollViewConstratints(isLandscape: UIDevice.current.orientation.isLandscape)
+    }
+    
+    //MARK: - Update the Constratint
+    func updatePollViewConstratints(isLandscape: Bool){
+        self.pollInnerView.layoutMargins = .zero
+        self.pollInnerView.deactivateAllConstraints()
+        self.view.setNeedsLayout()
+        self.view.layoutIfNeeded()
+        self.pollInnerView.updateConstraints()
+        
+        // Disable autoresizing mask constraints
+        self.pollInnerView.translatesAutoresizingMaskIntoConstraints = false
+        
+        if isLandscape {
+            // Set constraints for landscape mode
+            NSLayoutConstraint.activate([
+                self.pollInnerView.trailingAnchor.constraint(equalTo: self.view.trailingAnchor),
+                self.pollInnerView.topAnchor.constraint(equalTo: self.view.topAnchor),
+                self.pollInnerView.bottomAnchor.constraint(equalTo: self.view.bottomAnchor),
+                self.pollInnerView.widthAnchor.constraint(equalToConstant: self.landScapePollScreenWidth)
+            ])
+            self.pollInnerView.updateConstraintsBottomSheet(isFullScreen: true)
+        } else {
+            // Set constraints for portrait mode
+            NSLayoutConstraint.activate([
+                self.pollInnerView.leadingAnchor.constraint(equalTo: self.view.leadingAnchor),
+                self.pollInnerView.trailingAnchor.constraint(equalTo: self.view.trailingAnchor),
+                self.pollInnerView.bottomAnchor.constraint(equalTo: self.view.bottomAnchor),
+                self.pollInnerView.heightAnchor.constraint(equalToConstant: self.potratitPollScreenHeight)
+            ])
+            self.pollInnerView.updateConstraintsBottomSheet(isFullScreen: false)
+        }
+        self.view.setNeedsLayout()
+        self.view.layoutIfNeeded()
+    }
+    
+    
+    func showPollView() {
+        guard let pollInnerView = self.pollInnerView else { return }
+        
+        // Prepare for display
+        pollInnerView.isHidden = false
+        pollInnerView.isUserInteractionEnabled = true
+        pollInnerView.mainView.isUserInteractionEnabled = true
+        self.view.bringSubviewToFront(pollInnerView)
+        
+        // Animate fade-in
+        UIView.animate(withDuration: 0.3) {
+            pollInnerView.alpha = 1
+        }
+        
+        // Update content
+        playerViewController.isPollShowing = true
+        pollInnerView.selectedPollsQuestionIndex = 0
+        pollInnerView.attemptedQuestions = 1
+        pollInnerView.loadPollData()
+        pollInnerView.updatePollViewText()
+        pollInnerView.pollTableView.reloadData()
+        
+    }
+    
+    
+    func hidePollView(){
+        if self.pollInnerView != nil {
+            UIView.animate(withDuration: 0.3, animations: {
+                self.pollInnerView.alpha = 0
+            }) { _ in
+                self.pollInnerView.isHidden = true
+                self.playerViewController.isPollShowing = false
+                // Remove items where isResultUpdated is true
+                self.pollsViewModel.newPollData.removeAll { $0.isResultUpdated == true }
+                
+                //Hide Poll CTA
+                if self.pollsViewModel.newPollData.count > 0 {
+                    self.playerViewController.pollButton.isHidden = false
+                } else {
+                    self.playerViewController.pollButton.isHidden = true
+                }
+                DispatchQueue.main.async {
+                    self.pollInnerView.pollTableView.reloadData()
+                }
+            }
+        }
+    }
+    
+}
+
+
+extension RaidenSinglePartVideoViewController : PollViewDelegate {
+    func closePollView(isAllPollSubmitted: Bool) {
+        self.hidePollView()
+        if isAllPollSubmitted {
+            self.playerViewController.pollButton.isHidden = true
+        } else {
+            self.playerViewController.pollButton.isHidden = false
+        }
+    }
+}
+
+
+extension RaidenSinglePartVideoViewController : UITableViewDelegate, UITableViewDataSource {
+    func numberOfSections(in tableView: UITableView) -> Int {
+        return 4
+    }
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        if section == 0 {
+            let isFeed = dataAarray[safe: 0]?.videoDetails?.isLiveFeed == true
+            return isFeed && isChatEnabled ? 2 : 1
+        }
+        return 1
+    }
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        let headerView = UIView()
+        let headerButton = UIButton()
+        let headerLabel = UILabel(frame: CGRect(x: 0, y: 0, width: view.frame.width, height: 44))
+        headerView.addSubview(headerButton)
+        headerView.addSubview(headerLabel)
+        headerButton.anchor(headerView.topAnchor, left: nil, bottom: headerView.bottomAnchor, right: headerView.rightAnchor, topConstant: 6, leftConstant: 0, bottomConstant: 0, rightConstant: 0, widthConstant: 48, heightConstant: 0)
+        headerLabel.anchor(headerView.topAnchor, left: headerView.leftAnchor, bottom: headerView.bottomAnchor, right:  headerButton.leftAnchor, topConstant: 6, leftConstant: 8, bottomConstant: 6, rightConstant: 0, widthConstant: 0, heightConstant: 0)
+        headerLabel.textColor = UIColor.textColor()
+        if UIDevice.current.userInterfaceIdiom == .pad{
+            headerLabel.font = UIFont.lblHeader().withSize(20)
+        }else{
+            headerLabel.font = UIFont.lblHeader().withSize(14)
+        }
+        headerButton.accessibilityLabel = self.permalink
+        headerButton.titleLabel!.font =  UIFont.btnTitleLabel()
+        headerButton.clipsToBounds = true
+        headerButton.backgroundColor = UIColor.clear
+        headerButton.contentEdgeInsets = UIEdgeInsets(top: 5, left: 16, bottom: 5, right: 4)
+        //View All Button Icon Image
+        let viewAllOriginalImg = UIImage(named: "Icon_viewall")
+        let viewAllTintedImage = viewAllOriginalImg?.withRenderingMode(.alwaysTemplate)
+        headerButton.setImage(viewAllTintedImage , for: .normal)
+        headerButton.tintColor = UIColor.textColor()
+        headerButton.imageEdgeInsets = UIEdgeInsets(top: 0.0, left: 0.0, bottom: 0.0, right: 0.0)
+        headerButton.imageView?.contentMode = .scaleAspectFill
+        if section == 1 && self.castdetails.count > 0 {
+            headerButton.isHidden = true
+            headerLabel.text = LanguageTranslation.shared.getLangString(key: LanguageKey.THE_CAST)
+        } else if section == 2 && relatedcontent_array_Vod.count > 0 {
+            headerLabel.text = LanguageTranslation.shared.getLangString(key: LanguageKey.MORE_LIKE_THIS)
+            if relatedcontent_total_count > relatedcontent_array_Vod.count {
+                headerButton.isHidden = false
+            } else {
+                headerButton.isHidden = true
+            }
+        }
+        else if section == 3 && self.detailsViewModel.addOnArray.count > 0{
+            headerButton.isHidden = true
+            headerLabel.text = LanguageTranslation.shared.getLangString(key: LanguageKey.ADDONS)
+        }
+        headerButton.addTarget(self, action: #selector(secHeaderButtonTapped(sender:)), for: .touchUpInside)
+        return headerView
+    }
+    
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        if (section == 1 && self.castdetails.count > 0) || (section == 2 && relatedcontent_array_Vod.count > 0) || (section == 3 && self.detailsViewModel.addOnArray.count > 0) {
+            return 44.0
+        }
+        return CGFloat.leastNormalMagnitude
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        if indexPath.section == 0 {
+            if indexPath.row == 1 {
+                return configureChatCell(tableView, cellForRowAt: indexPath)
+            }
+            return self.configdetailsPageInfoCell(tableView, cellForRowAt: indexPath)
+        } else if indexPath.section == 1 {
+            return self.configCeditCell(tableView, cellForRowAt: indexPath)
+        } else if indexPath.section == 2 {
+            return self.configRelatedContentCell(tableView, cellForRowAt: indexPath)
+        }else if indexPath.section == 3 {
+            return self.configAddOnContentCell(tableView, cellForRowAt: indexPath)
+        }
+        return UITableViewCell()
+    }
+    
+    func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
+        if indexPath.section == 0 {
+            return UITableView.automaticDimension
+        } else if indexPath.section == 1 {
+            if self.castdetails.count == 0 {
+                return 0
+            } else {
+                let numberOfItemInRow : CGFloat = (UIDevice.current.userInterfaceIdiom == .pad) ? 5.5 : 3.5
+                let cellWidth : CGFloat = (UIScreen.main.bounds.size.width - CGFloat((16 + (numberOfItemInRow - 1)*16))) / numberOfItemInRow
+                return (cellWidth * 1.25) + 25
+            }
+        } else if indexPath.section == 2 {
+            if self.relatedcontent_array_Vod.count == 0{
+                return 0
+            } else {
+                if self.relatedcontent_array_Vod[0].contentList[0].posters?.mobileApps?[0].fileUrl == "" {
+                    let cellSize = CellSize.shared.getLandscapeCellSize()
+                    let height : CGFloat = cellSize.height
+                    return height + 15
+                } else {
+                    if let cellSize = CellSize.shared.cellSizeRelatedContent{
+                        let height = cellSize.height
+                        return height + 15
+                    } else{
+                        let cellSize = MuviTemplate.shared.activeTemplate == .Raiden
+                        ? CellSize.shared.getLandscapeCellSize()
+                        : CellSize.shared.getCollectionViewDynamicCellSize(imageUrl:  self.relatedcontent_array_Vod[0].contentList[0].posters?.mobileApps?[0].fileUrl ?? "")
+                        let height = cellSize.height
+                        return height + 15
+                    }
+                }
+            }
+        }
+        else if indexPath.section == 3{
+            if self.detailsViewModel.addOnArray.count == 0{
+                return 0
+            } else {
+                let numberOfItemInRow : CGFloat = (UIDevice.current.userInterfaceIdiom == .pad) ? 4.5 : 2.5
+                let addonCellWidth : CGFloat = (UIScreen.main.bounds.size.width - CGFloat((40 + (numberOfItemInRow - 1)*16))) / numberOfItemInRow
+                return addonCellWidth
+            }
+        }
+        return .zero
+    }
+    
+    func configdetailsPageInfoCell(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> RaidenDetailsPageInfoTableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: StoryboardRaiden.RAIDEN_DETAILSPAGE_INFO_TV_CELL, for: indexPath) as! RaidenDetailsPageInfoTableViewCell
+        
+        if self.dataAarray.count > 0 {
+            self.videoDurations = self.dataAarray[0].videoDetails?.duration ?? ""
+            cell.contentDuration.text = ContentSupport.shared.convertTimeDuration(self.videoDurations)
+            cell.contentName.text = self.dataAarray[0].contentName ?? ""
+            let contentDesc = self.dataAarray[0].contentDesc ?? ""
+            self.story = (contentDesc as NSString).replacingOccurrences(of: "<br>", with: "")
+          
+            cell.contentDesc.text = self.story ?? ""
+            if cell.contentDesc.text == "" {
+                cell.contentDescView.isHidden = true
+                cell.contentDescBottomConstraint.constant = 0.0
+            } else {
+                cell.contentDescView.isHidden = false
+                cell.contentDescBottomConstraint.constant = 25.0
+            }
+            
+            // ADD to list Button
+            //Playlist Enable or Not
+            if UserDefaults.standard.value(forKey: UDKey.IS_END_USER_PLAYLIST_ENABLED) != nil {
+                if UserDefaults.standard.value(forKey: UDKey.IS_END_USER_PLAYLIST_ENABLED) as? String == "1" && self.contentType != 8,self.contentType != 4{
+                    cell.plusBtn.isHidden = false
+                } else {
+                    cell.plusBtn.isHidden = true
+                }
+            } else {
+                cell.plusBtn.isHidden = true
+            }
+            cell.plusBtn.addTarget(self, action: #selector(self.addToListAction), for: .touchUpInside)
+            cell.plusBtn.setImage(UIImage(named: "raidenAddToPlaylist"), for: .normal)
+            cell.plusBtn.tintColor = .textColor()
+            
+            // Share
+            cell.shareBtn.isHidden = false
+            cell.shareBtn.addTarget(self, action: #selector(self.shareBtnTapped), for: .touchUpInside)
+            
+            
+            cell.watchTrailerBtn.isHidden = true
+            //Favourite Check
+            if self.appD.favouriteContentEnabled == true {
+                cell.favBtn.isHidden = false
+            } else {
+                cell.favBtn.isHidden = true
+            }
+            if UserDefaults.standard.string(forKey: UDKey.KEYLOGIN) != nil {
+                if self.isContentFavourite == 1 {
+                    if appD.targetName == Target.ThanthiOne {
+                        cell.favBtn.setImage(UIImage(named: "minus"), for: .normal)
+                    } else {
+                        cell.favBtn.setImage(UIImage(named: "favouriteFillIcon"), for: .normal)
+                    }
+                    cell.favBtn.tintColor = UIColor.buttonColor()
+                } else {
+                    if appD.targetName == Target.ThanthiOne {
+                        cell.favBtn.setImage(UIImage(named: "plus"), for: .normal)
+                    } else {
+                        cell.favBtn.setImage(UIImage(named: "IconHeart"), for: .normal)
+                    }
+                    cell.favBtn.tintColor = UIColor.textColor()
+                }
+            } else {
+                if appD.targetName == Target.ThanthiOne {
+                    cell.favBtn.setImage(UIImage(named: "plus"), for: .normal)
+                } else {
+                    cell.favBtn.setImage(UIImage(named: "IconHeart"), for: .normal)
+                }
+                cell.favBtn.tintColor = UIColor.textColor()
+            }
+            cell.favBtn.addTarget(self, action: #selector(self.favouriteAction), for: .touchUpInside)
+            
+            //Watch Trailer Check
+            if self.dataAarray[0].trailerDetails?.fileUrl != nil && self.dataAarray[0].trailerDetails?.fileUrl != "" {
+                cell.watchTrailerView.isHidden = false
+                cell.watchTrailerBtn.isHidden = false
+            } else {
+                cell.watchTrailerView.isHidden = true
+                cell.watchTrailerBtn.isHidden = true
+            }
+            cell.watchTrailerBtn.addTarget(self, action: #selector(self.viewTrailer), for: .touchUpInside)
+            if self.dataAarray.first?.maturityRating  ?? 0 != 0 && appD.isMaturityRatingEnabled {
+                //   cell.maturityRatingView.isHidden =  false
+                cell.maturityRatingBTN.isHidden = false
+                cell.maturityRatingBTN.setTitle("\(String(self.dataAarray.first?.maturityRating  ?? 0))+", for: .normal)
+            }
+            else{
+                cell.maturityRatingBTN.isHidden = true
+                //    cell.maturityRatingView.isHidden =  true
+            }
+            
+            
+            
+            //Offline Check
+            let isLiveContent = self.contentType == 4 || self.contentType == 8 ||
+                self.detailsViewModel.contentType == 4 || self.detailsViewModel.contentType == 8 ||
+                self.dataAarray[0].contentAssetType == 4 || self.dataAarray[0].contentAssetType == 8 ||
+                self.dataAarray[0].videoDetails?.isLiveFeed == true || self.dataAarray[0].videoDetails?.isFeed == true ||
+                self.dataAarray[0].videoDetails?.isFeed == true ||
+                self.detailsViewModel.isContentLive || self.detailsViewModel.isMeetingLive
+
+            cell.downloadBtn.tag = indexPath.row
+            if (self.dataAarray.first?.offlineDownloadEnabled ?? false  == true) && self.appD.isOfflineDownloadEnabled && !isLiveContent {
+                cell.downloadBtn.setup(for: self.dataAarray[0].contentUuid, parentUuid: self.dataAarray[0].contentParentUuid, delegate: self)
+                cell.downloadBtn.delegate = self
+                if self.detailsViewModel.downloadButton != nil {
+                    self.detailsViewModel.downloadButton.delegate = self
+                }
+                self.detailsViewModel.downloadButton = cell.downloadBtn
+                cell.downloadBtn.isHidden = false
+            } else {
+                cell.downloadBtn.isHidden = true
+            }
+            self.detailsViewModel.downloadButton = cell.downloadBtn
+            
+            //MARK: isFeed is true for live content
+            if isLiveContent || dataAarray[0].videoDetails?.isFeed == true {
+                cell.downloadBtn.isHidden = true
+            }
+        }
+        
+        self.detailsViewModel.downloadButton = cell.downloadBtn
+        if cell.favBtn.isHidden, cell.plusBtn.isHidden, cell.shareBtn.isHidden, cell.downloadBtn.isHidden , cell.watchTrailerBtn.isHidden , cell.watchTrailerView.isHidden, cell.maturityRatingBTN.isHidden {
+            cell.mainButtonStackView.isHidden = true
+        }
+        
+        //Start Over and Resume Button
+      if self.contentType == 4 || self.contentType == 8{
+        cell.stackStartOver.isHidden = true
+      }
+      else if self.hasResumed && !self.recentlyWatchedContent {
+            cell.stackStartOver.isHidden = false
+        } else {
+            cell.stackStartOver.isHidden = true
+        }
+        
+        cell.btnResume.addTarget(self, action: #selector (self.resumeCallBack), for: .touchUpInside)
+        cell.btnStartOver.addTarget(self, action: #selector(self.startOverCallBack), for: .touchUpInside)
+      
+      cell.startDateTime.text = self.detailsViewModel.eventStartDateTime != "" ? "\(self.detailsViewModel.eventStartDateTime.utcToLocal(outputFormat:"dd MMM yyyy, hh:mm a") ?? "")" : ""
+      cell.endDateTime.text = self.detailsViewModel.eventEndDateTime != "" ? "- \(self.detailsViewModel.eventEndDateTime.utcToLocal(outputFormat:"dd MMM yyyy, hh:mm a") ?? "")" : ""
+      //  cell.liveIcon.isEnabled = detailsViewModel.isContentLive
+      cell.liveIcon.backgroundColor = detailsViewModel.isContentLive ? .red : .gray
+      cell.customButtonView.isHidden = self.contentType == 4 || self.contentType == 8 ? false : true
+      cell.stackLiveView.isHidden = self.contentType == 4 || self.contentType == 8 ? false : true
+      cell.watchLiveButton.isHidden = self.contentType == 4 ? (self.isPlaying ? true : false) : (self.isPlaying ? true : !detailsViewModel.isMeetingLive)
+        isChatEnabled = self.contentType == 4 || self.contentType == 8  ? cell.watchLiveButton.isHidden == true ? isChatEnabled : cell.watchLiveButton.isHidden : isChatEnabled
+      cell.joinMeetingButton.isHidden = self.contentType == 8 ? false : true
+      cell.remindMeButton.isHidden  = !detailsViewModel.showRemindmeButton
+      cell.remindMeButton.isEnabled = dataAarray.count > 0 ? !(self.dataAarray[0].remindMeEnabled ?? false) : true
+      
+      cell.watchLiveButton.addTarget(self, action: #selector(self.watchLiveTapped), for: .touchUpInside)
+      cell.joinMeetingButton.addTarget(self, action: #selector(self.joinMeetingTapped), for: .touchUpInside)
+      cell.remindMeButton.addTarget(self, action: #selector(self.remindMeTapped), for: .touchUpInside)
+        
+        return cell
+    }
+    
+    
+    @objc func addToListAction(){
+        if UserDefaults.standard.string(forKey: UDKey.KEYLOGIN) == nil {
+            self.gotoLoginPage()
+            return
+        }
+        
+        if self.dataAarray.count > 0 {
+            let vc = PlayListStoryboardManager.instantiateViewController(.ChoosePlaylistListsViewController, from: .Playlist) as! ChoosePlaylistListsViewController
+            vc.contentUuid = self.dataAarray[0].contentUuid ?? ""
+            vc.selectedPlaylistType = 1
+            vc.isComingFromPlayerVc = false
+            vc.hidesBottomBarWhenPushed = true
+            self.navigationController?.pushViewController(vc, animated: true)
+        } else {
+            return
+        }
+    }
+    
+    func configRelatedContentCell(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> RaidenRelatedContentTableViewCell{
+        let cell = tableView.dequeueReusableCell(withIdentifier: StoryboardRaiden.RAIDEN_RELATED_CONTENT_TV_CELL, for: indexPath) as! RaidenRelatedContentTableViewCell
+        cell.relatedContentDelegate = self
+        cell.relatedContentList = self.relatedcontent_array_Vod
+        return cell
+    }
+    
+    func configCeditCell(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> RaidenTheCastViewTableViewCell {
+        let cell = tableView.dequeueReusableCell(withIdentifier: StoryboardRaiden.RAIDEN_THECAST_INFO_TV_CELL, for: indexPath) as! RaidenTheCastViewTableViewCell
+        if self.dataAarray.count > 0, let castDetails = dataAarray[0].castDetails {
+            cell.castDetails = castDetails
+        }
+        cell.castDelegate = self
+        return cell
+        
+    }
+    
+    func configAddOnContentCell(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> RaidenAddOnTableViewCell{
+        let cell = tableView.dequeueReusableCell(withIdentifier: StoryboardRaiden.RAIDEN_ADD_ON_TABLE_VIEW_CELL, for: indexPath) as! RaidenAddOnTableViewCell
+        cell.addOnContentDelegate = self
+        cell.addOnList = self.detailsViewModel.addOnArray
+        return cell
+    }
+    
+    //MARK: - Favourite Action
+    @objc func favouriteAction() {
+        if self.dataAarray.count > 0 {
+            if self.isContentFavourite == 1 {
+                self.detailsViewModel.favouriteAction(favKey: "0")
+                self.isContentFavourite = 0
+            } else {
+                self.detailsViewModel.favouriteAction(favKey: "1")
+                self.isContentFavourite = 1
+            }
+        }
+    }
+    
+    //MARK: - View Trailer
+    @objc func viewTrailer(){
+        if self.appD.airplayConnected == true {
+            self.showAirPlayAlert()
+            return
+        }
+        self.appD.isTrailerPlaying = true
+        trailerButtonTapped = true
+        stopCurrentPlayer()
+        
+        self.isPlaying = false
+        self.playerViewController.playerView.isHidden = true
+        
+        self.detailsViewModel.trailerAPiCalled(self.muvi_uniq_id, contentname: self.dataAarray[0].contentName ?? "", desc: self.dataAarray[0].contentDesc ?? "")
+    }
+    
+    func showAirPlayAlert() {
+        self.alertUtility.showAlertDefault(vc: self, message: LanguageTranslation.shared.getLangString(key: LanguageKey.PLEASE_DISCONNECT_THE_AIRPLAY_TO_CONTINUE))
+    }
+    
+    //MARK: Button Action
+    @objc func secHeaderButtonTapped(sender: UIButton) {
+        if self.appD.airplayConnected == true {
+            self.showAirPlayAlert()
+            return
+        }
+        DispatchQueue.main.async {
+            let storyboard = UIStoryboard(name: StoryboardRaiden.RAIDEN_HOME, bundle: nil)
+            let contentListingVC = storyboard.instantiateViewController(withIdentifier: StoryboardRaiden.RAIDEN_VIEWALL_VC) as! RaidenViewAllViewController
+            contentListingVC.permalink = sender.accessibilityLabel
+            contentListingVC.call = "2"
+            contentListingVC.titleName = LanguageTranslation.shared.getLangString(key: LanguageKey.MORE_LIKE_THIS)
+            contentListingVC.modalPresentationStyle = .fullScreen
+            self.navigationController?.pushViewController(contentListingVC, animated: true)
+        }
+    }
+}
+
+extension RaidenSinglePartVideoViewController : NoInternetConnectionViewDelegate {
+    func refreshCurrentViewController(sender: UIButton) {
+        if Reachability.isConnectedToNetwork() == true {
+            if self.noInternetView != nil{
+                self.noInternetView.isHidden = true
+            }
+            self.tableView.isScrollEnabled = true
+            self.tableView.isUserInteractionEnabled = true
+            //Shimmer View
+            shimmer = RaidenSinglePartVideoShimmer(frame: self.view.bounds)
+            self.view.addSubview(shimmer)
+            self.detailsViewModel.loadAllContentDetails(permalink: self.permalink)
+        }
+    }
+    
+    func getInternetStatus(status: ConnectivityType, isInternetAvailable: Bool) {
+        self.isInternetAvailable = isInternetAvailable
+    }
+}
+
+extension RaidenSinglePartVideoViewController : CastDetailsDelegate {
+    func goToCastVC(castDetail: Muvi6APISDK.CastDetails) {
+        if self.appD.airplayConnected == true {
+            self.showAirPlayAlert()
+            return
+        }
+        let storyboard : UIStoryboard = UIStoryboard(name: StoryboardRaiden.RAIDEN_DETAILS, bundle: nil)
+        let viewController : RaidenCastDetailsViewController = storyboard.instantiateViewController(withIdentifier: StoryboardRaiden.RAIDEN_CASTDETAILS_VC) as! RaidenCastDetailsViewController
+        viewController.castDetails = castDetail
+        viewController.castUuid = castDetail.castUuid
+        viewController.modalPresentationStyle = .fullScreen
+        viewController.hidesBottomBarWhenPushed = true
+        self.navigationController?.pushViewController(viewController, animated: true)
+    }
+}
+
+extension RaidenSinglePartVideoViewController : PlayerDelegate {
+    func fullscreenButtonTapped(isFullScreen: Bool, isVideoVertical: Bool, item: MuviPlayer.MuviPlayerItem?) {
+        self.isFullScreen = isFullScreen
+        if isFullScreen {
+            UIView.animate(withDuration:0.2, animations: {
+                self.fullScreenStartSetup()
+            })
+        }
+        else {
+            UIView.animate(withDuration:0.2, animations: {
+                self.fullScreenClosedSetup()
+            })
+        }
+    }
+    
+    func playbackDidEnd() {
+        
+        if (self.appD.pictureInPictureController?.isPictureInPictureActive ?? false){
+            self.appD.stopPIP = true
+            self.appD.pictureInPictureController?.stopPictureInPicture()
+        }
+        self.isPlaying = false
+        self.playerViewController.playerView.isHidden = true
+        self.hidePollView()
+        self.appD.currentVideoPlayingId = ""
+        if self.dataAarray.count > 0 && self.contentType != 4 && self.contentType != 8{
+            if self.dataAarray[0].videoDetails?.hlsPath != nil && self.dataAarray[0].videoDetails?.hlsPath != "" {
+                self.headerPlayButton.isHidden = false
+            } else {
+                self.headerPlayButton.isHidden = true
+            }
+        }
+        if self.appD.airplayConnected == true {
+            self.view.makeToast(message: LanguageTranslation.shared.getLangString(key: LanguageKey.THE_VIDEO_HAS_COMPLETED_PLAYING), backgroundColor: nil, messageColor: UIColor.toast_message_Color())
+            return
+        }
+        if self.appD.comingFromSingleVODAddon{
+            self.appD.comingFromSingleVODAddon = false
+        }
+        if isFullScreen || trailerButtonTapped || addOnTapped{
+            isFullScreen = false
+            trailerButtonTapped = false
+            addOnTapped = false
+            self.playerViewController.updatePollButtonConstraints(isFullView: false)
+            self.playerViewController.updateFastForwardButtonConstraints(isFullView: false)
+            fullScreenClosedSetup()
+        }
+    }
+    
+    func backButtonTabbed() {
+        if self.appD.airplayConnected == true {
+            self.view.makeToast(message: LanguageTranslation.shared.getLangString(key: LanguageKey.PLEASE_DISCONNECT_THE_AIRPLAY_TO_CONTINUE), backgroundColor: nil, messageColor: UIColor.toast_message_Color())
+            return
+        }
+        self.setChromeCast()
+        self.isFullScreen = false
+        self.navigationController?.navigationBar.isHidden = false
+        if trailerButtonTapped || addOnTapped{
+            trailerButtonTapped = false
+            self.isPlaying = false
+            self.playerViewController.playerView.isHidden = true
+            self.tableView.reloadData()
+        }
+        
+        if self.addOnTapped{
+            if self.appD.isExpPictureInPicture{
+                updatePIPData()
+            }
+            else{
+                self.stopVideoPlayer()
+            }
+        }
+        self.fullScreenClosedSetup()
+    }
+    
+    func previoutButtonTapped(media: MediaQueueModel) {
+        
+    }
+    
+    func nextButtonTapped(media: MediaQueueModel, isAutoplay: Bool) {
+        
+    }
+    
+    func pollsButtonTapped(status: Bool) {
+        if status == true {
+            self.showPollView()
+        }
+    }
+    
+    func airPlayConnectionChanged(status: Bool) {
+        if status == true {
+            self.view.makeToast(message: LanguageTranslation.shared.getLangString(key: LanguageKey.PLEASE_DISCONNECT_THE_AIRPLAY_TO_CONTINUE), backgroundColor: nil, messageColor: UIColor.toast_message_Color())
+        }
+    }
+    
+    func airPlayConnected(status: Bool) {
+        if status == true || self.isPlaying == true {
+            self.googleCastButton.isHidden = true
+            return
+        } else {
+            self.setCastBtn()
+        }
+    }
+}
+
+
+extension RaidenSinglePartVideoViewController :RelatedContentDelegate{
+    
+    func handleChildContentClickAudio(content: Muvi6APISDK.ContentList) {
+        if self.appD.airplayConnected == true {
+            self.showAirPlayAlert()
+            return
+        }
+        self.detailsViewModel.playEndLevelChild(content: content, isChildClicked: true)
+    }
+    
+    func gotoDetailsPage(destination: UIViewController) {
+        if self.appD.airplayConnected == true {
+            self.showAirPlayAlert()
+            return
+        }
+        if self.appD.topViewController() != destination{
+            // Stop before disappearing so this navigation cannot hand playback to PiP.
+            self.playerViewController.stopPlaybackForContentNavigation()
+            self.stopVideoPlayer()
+            destination.hidesBottomBarWhenPushed = true
+            self.navigationController?.pushViewController(destination, animated: true)
+        }
+    }
+}
+
+
+//MARK: - Offline Features
+extension RaidenSinglePartVideoViewController {
+    @objc func downloadContentVideo()  {
+        //Get selected content details
+        self.detailsViewModel.getContentParentsDetails(dataAarray)
+        if self.isInternetAvailable{
+            if (defaults.string(forKey: "Keylogin") != nil){
+                self.afterloginDownloadButtonClicked = true
+                self.isDownloadClicked = true
+                self.afterCheckWifiDownload(index: 0)
+            }
+            else{
+                
+                if self.appD.airplayConnected == true {
+                    self.showAirPlayAlert()
+                    return
+                }
+                
+                let storyboard : UIStoryboard = UIStoryboard(name: StoryboardRaiden.RAIDEN_LOGIN, bundle: nil)
+                let viewController : RaidenLoginTabBarViewController = storyboard.instantiateViewController(withIdentifier: StoryboardRaiden.RAIDEN_LOGIN_TABBAR) as! RaidenLoginTabBarViewController
+                viewController.mainTabbar = self.tabBarController
+                viewController.modalPresentationStyle = .fullScreen
+                //  self.isDownloadClicked = true
+                self.present(viewController, animated: false, completion: nil)
+            }
+        }
+        else{
+            if self.noInternetView != nil{
+                self.noInternetView.isHidden = false
+            }
+        }
+    }
+    
+    //After Check Wifi Proceed Download Feature
+    func afterCheckWifiDownload(index: Int){
+        self.muvi_uniq_id = self.dataAarray[0].contentUuid
+        self.streamUnique = self.dataAarray[0].contentUuid ?? ""
+        self.movie_stream_uniq_id = self.dataAarray[0].contentUuid
+        self.movieUrls = self.dataAarray[0].videoDetails?.hlsPath
+        self.permalink = self.dataAarray[0].contentUuid ?? ""
+        self.posterForDownload = self.dataAarray[0].posters?.mobileApps?[0].fileUrl ?? ""
+        self.story = self.dataAarray[0].contentDesc
+        self.videoDurations = self.dataAarray[0].videoDetails?.duration
+        self.name = self.dataAarray[0].contentName ?? ""
+        
+        CoreDataHelper.fetchDownloadData { downloaddata in
+            let currentDownloadIndex = downloaddata.firstIndex(where: {$0.contentDetails?.movieStreamUniqueId == self.movie_stream_uniq_id && $0.contentDetails?.contentParentUuid == self.dataAarray[0].contentParentUuid})
+            if let downloadInex = currentDownloadIndex{
+                let currentDownloadData = downloaddata[downloadInex]
+                self.detailsViewModel.cancelDownloadAction(data: currentDownloadData)
+            }
+            else{
+                self.detailsViewModel.isDownloadClicked = true
+                self.detailsViewModel.isPPVSuncsFunc(true)
+                ProgressIndicator.shared.show()
+                return
+            }
+        }
+        
+        
+        //    let currentDownloadIndex = CurrentDownloadEntity.fetchData().firstIndex(where: {$0.contentDetails?.movieStreamUniqueId == self.movie_stream_uniq_id})
+        //
+        //    if let downloadInex = currentDownloadIndex{
+        //      let currentDownloadData = CurrentDownloadEntity.fetchData()[downloadInex]
+        //      self.detailsViewModel.cancelDownloadAction(data: currentDownloadData)
+        //    }
+        //    else{
+        //      self.detailsViewModel.isDownloadClicked = true
+        //      self.detailsViewModel.isPPVSuncsFunc(true)
+        //      ProgressIndicator.shared.show()
+        //      return
+        //    }
+    }
+}
+
+extension RaidenSinglePartVideoViewController : PhoenixVideoResolutionDelegate{
+    func getResolutionValue(resolution: videoDetails?, videoData: MuviPlayerModel?) {
+        self.isDownloadClicked = false
+        self.detailsViewModel.isDownloadClicked = false
+        if (resolution != nil && videoData != nil){
+            self.detailsViewModel.downloadVideo(resolution: resolution!, videoData: videoData!)
+        }else{
+            print("data not found to download")
+            self.detailsViewModel.isDownloadClicked = false
+        }
+        
+    }
+}
+
+extension RaidenSinglePartVideoViewController : MuviDownloadManagerDelegate {
+    func muviDownloadManager(progress: Float, content: CurrentDownloadEntityModel) {
+        DispatchQueue.main.async {
+            if self.dataAarray.count > 0{
+                if self.dataAarray[0].contentUuid == content.contentDetails?.movieStreamUniqueId && self.dataAarray[0].contentParentUuid == content.contentDetails?.contentParentUuid {
+                    self.detailsViewModel.downloadButton.progressColor = .clear
+                    if progress == 1.0{
+                        self.detailsViewModel.downloadButton.status = .downloaded
+                        self.detailsViewModel.downloadButton.statusLabel?.text = "Downloaded"
+                        self.tableView.reloadData()
+                    }else{
+                        self.detailsViewModel.downloadButton.status = .downloading
+                        self.detailsViewModel.downloadButton.statusLabel?.text = "Downloading"
+                    }
+                }
+            }
+        }
+    }
+}
+
+//MARK: - MuviDownloadButton Delegates
+extension RaidenSinglePartVideoViewController : MuviDownloadButtonDelegate{
+    func tapAction(state: DownloadButtonStatus, sender: MuviDownloadButton) {
+        switch state {
+        case .download:
+            print(state)
+            downloadContentVideo()
+            break
+        case .downloading, .intermediate:
+            print(state)
+            break
+        case .downloaded:
+            print(state)
+            break
+        }
+    }
+    func downloadAction(state: DownloadButtonStatus, sender: MuviDownloadButton) {
+        let indexPath = IndexPath(row: sender.tag, section: 0)
+        DispatchQueue.main.async {
+            guard let cell = self.tableView.cellForRow(at: indexPath) as? RaidenDetailsPageInfoTableViewCell else{return}
+            switch state {
+            case .download:
+                break
+            case .downloading, .intermediate:
+                break
+            case .downloaded:
+                break
+            }
+        }
+        
+    }
+}
+
+extension RaidenSinglePartVideoViewController : NonDRMOfflinePlayerDelegate{
+    func playbackDidEnd(player: MuviPlayer.MuviVideoPlayer) {
+        //
+    }
+    
+    func backButtonTapped() {
+        if self.appD.airplayConnected == true {
+            self.view.makeToast(message: LanguageTranslation.shared.getLangString(key: LanguageKey.PLEASE_DISCONNECT_THE_AIRPLAY_TO_CONTINUE), backgroundColor: nil, messageColor: UIColor.toast_message_Color())
+            return
+        }
+        self.trailerButtonTapped = false
+    }
+}
+
+//MARK: - Chromecast
+extension RaidenSinglePartVideoViewController {
+    func setChromeCast() {
+        if self.appD.pictureInPictureController != nil {
+            // Hide cast button if video is playing and cast not connected
+            if self.appD.isPipActive && GCKCastContext.sharedInstance().sessionManager.currentSession?.connectionState != GCKConnectionState.connected {
+                return
+            }
+        }
+        
+        self.setCastBtn()
+    }
+    
+    func setCastBtn() {
+        //Hide Cast Button if the Airplay is Connected
+        if self.appD.airplayConnected == true {
+            self.googleCastButton.isHidden = true
+            return
+        } else {
+            self.googleCastButton.isHidden = false
+        }
+        
+        // Set chromecast session
+        self.googleCastButton = GCKUICastButton(frame: CGRect(x: 0, y: 0, width: 24, height: 24))
+        self.googleCastButton.tintColor = UIColor.textColor()
+        self.navigationItem.rightBarButtonItem = UIBarButtonItem(customView: self.googleCastButton)
+        self.navigationItem.removeBarButtonGlass()
+        Chromecast.shared.setCastSession(vc: self)
+    }
+    
+    @objc func updateCastButton(_ notification : Notification) {
+        self.setCastBtn()
+    }
+    
+    @objc func castMediaLoaded(_ notification : Notification) {
+        ProgressIndicator.shared.hide()
+    }
+    
+    @objc func failedCastingMedia(_ notification : Notification) {
+        ProgressIndicator.shared.hide()
+        self.view.makeToast(message: LanguageTranslation.shared.getLangString(key: LanguageKey.FAILED_TO_LOAD_MEDIA), backgroundColor: nil, messageColor: UIColor.toast_message_Color())
+    }
+}
+
+extension RaidenSinglePartVideoViewController {
+    @objc func resumeCallBack(){
+        self.hideStartOverStack()
+        self.goView(UIButton())
+    }
+    @objc func startOverCallBack(){
+        self.hideStartOverStack()
+        self.appD.startOverVOD = true
+        self.goView(UIButton())
+    }
+    
+    func hideStartOverStack(){
+        self.hasResumed = false
+        var index = IndexPath(row: 1, section: 0)
+        self.tableView.reloadData()
+    }
+}
+
+//MARK: - Share
+extension RaidenSinglePartVideoViewController {
+    @objc func shareBtnTapped() {
+        guard self.dataAarray.count > 0 else {
+            self.window.makeToast(message: LanguageTranslation.shared.getLangString(key: LanguageKey.CANNOT_SHARE_THIS_CONTENT), backgroundColor: nil, messageColor: UIColor.toast_message_Color())
+            return
+        }
+        
+        DispatchQueue.main.async {
+            //            if UserDefaults.standard.string(forKey: UDKey.KEYLOGIN) == nil {
+            //                self.gotoLoginPage()
+            //                return
+            //            }
+            
+            ProgressIndicator.shared.show()
+            
+            let contentData = self.dataAarray[0]
+            let deeplinkData = Deeplink(contentUuid: contentData.contentUuid,
+                                        rootParentUuid: contentData.contentUuid,
+                                        seasonUuid: "",
+                                        structureUuid: self.structureUuid,
+                                        isParent: "\(contentData.isParent ?? 1)",
+                                        contentLevel: "0",
+                                        contentAssetType: "\(self.contentType ?? 1)",
+                                        isPlaylist: "0",
+                                        contentCreatedBy: contentData.contentCreatedBy,
+                                        maturityRating: "\(contentData.maturityRating ?? 0)",
+                                        userType: contentData.userType,
+                                        contentName: contentData.contentName,
+                                        contentPoster: contentData.posters?.mobileApps?[0].fileUrl ?? "")
+            deeplinkData.shareContent(from: self)
+            return
+        }
+    }
+}
+extension RaidenSinglePartVideoViewController:RaidenAddOnContentDelegate{
+    func contentClicked(addOnDetails: AddOnList?){
+        //    ProgressIndicator.shared.show()
+        self.addOnTapped = true
+        self.detailsViewModel.addOnTapped = true
+        self.addOnList = addOnDetails
+        
+        //Do not hide audio mini player when doc content is tapped
+        if addOnDetails?.mediaType == 3 {
+            self.fromAddOn = true
+        }
+        
+        self.goView(UIButton())
+    }
+    
+    func openVideoPlayer(addOnDetails:AddOnList?)
+    {
+        stopCurrentPlayer()
+        
+        self.isPlaying = false
+        self.playerViewController.playerView.isHidden = false
+        
+        let muviPlayerData = MuviPlayerModel(videoURL: addOnDetails?.mediaDetails?.fileUrl ?? "")
+        
+        self.playerViewController.muviPlayerData = muviPlayerData
+        self.playerViewController.contentName = addOnDetails?.labelName ?? ""
+        
+        self.playerViewController.isPlaylist = 0
+        self.playerViewController.isVideoAddon = true
+        self.playerViewController.isTrailer = false
+        self.playerViewController.pollButton.isHidden = true
+        
+        self.playerViewController.isFullScreen = true
+        self.isFullScreen = true
+        
+        self.playerViewController.initialPlayerSetup()
+        self.fullScreenStartSetup()
+    }
+    
+    func openAudioPlayer(addOnDetails:AddOnList?){
+        self.appD.isAudioAddonPlaying = true
+        self.appD.currentQueue.removeAll()
+        let currentSong = QueueModel(name: addOnDetails?.labelName ?? "", permalink:"", movieStreamID:"", movieStreamUniqID:"", uniq_id:"" , posterUrl:"", bannerUrl:"" , content_types_id: "2", cast:"",0, isLive: (addOnDetails?.mediaDetails?.isFeed == true) ? 1 : 0)
+        self.appD.currentQueue.append(currentSong)
+        
+        let audioModel = AudioPlayerModel()
+        audioModel.hlsPath = addOnDetails?.mediaDetails?.hlsPath ?? ""
+        audioModel.audioUrl = addOnDetails?.mediaDetails?.fileUrl ?? ""
+        
+        //Audio live
+        let audioURL: String = audioModel.getAudioURL()
+        AudioPlayerManager.shared.play(urlString: audioURL)
+        
+        DispatchQueue.main.async {
+            self.addMiniView()
+            ProgressIndicator.shared.hide()
+        }
+    }
+    
+    func addMiniView(){
+        let viewcontroller = PhoenixAudioMiniViewController(nibName: "PhoenixAudioMiniViewController", bundle: nil)
+        self.appD.isComingFromOffline = false
+        
+        viewcontroller.isPlaylist = 0
+        viewcontroller.rootParentUuid = ""
+        
+        guard let tabBarController = self.tabBarController as? RaidenTabbarViewController else{
+            return
+        }
+        
+        //MARK: Audio ad
+        tabBarController.audioStickyPlayer.isHidden = true
+        
+        viewcontroller.tabBarControllerRef = tabBarController
+        
+        if tabBarController.audioStickyPlayer.isHidden == false {
+            if !tabBarController.audioStickyPlayer.subviews.contains(viewcontroller.view) {
+                tabBarController.audioStickyPlayer.addSubview(viewcontroller.view)
+                viewcontroller.view.translatesAutoresizingMaskIntoConstraints = false
+                NSLayoutConstraint.activate([
+                    viewcontroller.view.leadingAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.leadingAnchor),
+                    viewcontroller.view.trailingAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.trailingAnchor),
+                    viewcontroller.view.topAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.topAnchor),
+                    viewcontroller.view.bottomAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.bottomAnchor)
+                ])
+                viewcontroller.didMove(toParent: self)
+            }
+        } else {
+            tabBarController.audioStickyPlayer.isHidden = false
+            tabBarController.audioStickyPlayer.addSubview(viewcontroller.view)
+            viewcontroller.view.translatesAutoresizingMaskIntoConstraints = false
+            NSLayoutConstraint.activate([
+                viewcontroller.view.leadingAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.leadingAnchor),
+                viewcontroller.view.trailingAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.trailingAnchor),
+                viewcontroller.view.topAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.topAnchor),
+                viewcontroller.view.bottomAnchor.constraint(equalTo: tabBarController.audioStickyPlayer.bottomAnchor)
+            ])
+            viewcontroller.didMove(toParent: self)
+            
+            print("$$ audio play 000")
+        }
+        let playerVC = PhoenixAudioMiniViewController.shared
+        
+        if let selectedViewController = tabBarController.selectedViewController as? UINavigationController{
+            playerVC.hidesBottomBarWhenPushed = true
+            playerVC.isComingFromOffline = false
+            self.appD.expandViewShowing = true
+            selectedViewController.pushViewController(playerVC, animated: true)
+        }
+    }
+    
+    func openDocument(addOnDetails:AddOnList?) {
+        if let tabBarController = self.tabBarController as? RaidenTabbarViewController {
+            if tabBarController.audioStickyPlayer.isHidden == false && !AudioPlayerManager.shared.isPlaying() {
+                self.appD.fromAddon = true
+            }
+            else {
+                self.appD.fromAddon = false
+            }
+        }
+        
+        let previewController = QLPreviewController()
+        previewController.dataSource = self
+        self.getPreviewItem(addOnDetails: addOnDetails) { url in
+            if url != nil{
+                if QLPreviewController.canPreview(self.filePath! as QLPreviewItem){
+                    previewController.currentPreviewItemIndex = 0
+                    DispatchQueue.main.async {
+                        ProgressIndicator.shared.hide()
+                        self.present(previewController, animated: true,completion: nil)
+                    }
+                }
+            }
+        }
+    }
+    
+    func getPreviewItem(addOnDetails:AddOnList?,completed: @escaping(URL?) -> Void){
+        
+        if let url = addOnDetails?.mediaDetails?.fileUrl{
+            URLSession.shared.dataTask(with: URL(string: url)!) { data, response, error in
+                guard let data = data else{
+                    return
+                }
+                
+                let fileName = (addOnDetails?.labelName ?? "") + "." + (addOnDetails?.mediaDetails?.fileName?.pathExtension ?? "")
+                self.filePath = FileManager().temporaryDirectory.appendingPathComponent(fileName)
+                if let fileUrl = self.filePath{
+                    do{
+                        try data.write(to:fileUrl,options: .atomic)
+                        completed(fileUrl)
+                    }catch{
+                        print("unsupported file url")
+                    }
+                    
+                }
+                
+            }.resume()
+        }
+    }
+}
+
+extension RaidenSinglePartVideoViewController:QLPreviewControllerDataSource{
+    func numberOfPreviewItems(in controller: QLPreviewController) -> Int {
+        return 1
+    }
+    
+    func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> any QLPreviewItem {
+        return filePath! as QLPreviewItem
+    }
+}
+
+//MARK: - Live Chat
+extension RaidenSinglePartVideoViewController : ChatViewDelegate {
+    
+    private func updateChatAvailability(for contentUuid: String) {
+        self.playerViewController.setupLive(isLiveChat: false)
+        guard UDConstant.getBoolFromDefaults(key: UDKey.ENABLE_LIVE_CHAT) else { isChatEnabled = false; return }
+        guard !contentUuid.isEmpty,
+              let chatInnerView = chatInnerView else { return }
+        
+        // Call only once
+        guard !hasCalledChatAvailabilityAPI else {
+            return
+        }
+        
+        hasCalledChatAvailabilityAPI = true
+        chatInnerView.currentContentUuid = contentUuid
+        
+        chatInnerView.chatModel.getChatRoomInfo(contentUuid: contentUuid) { [weak self] output in
+            
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                self.isChatEnabled = output?.data?.isChatEnable == true
+                self.hasCalledChatAvailabilityAPI = false
+                self.playerViewController.setupLive(isLiveChat: self.isChatEnabled)
+                self.tableView.reloadData()
+            }
+        }
+    }
+    
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        if stickyPlayerTableSpacing == nil {
+            stickyPlayerTableSpacing = StickyAudioPlayerTableSpacing(tableView: tableView, tabBarController: tabBarController, additionalSpacing: 16)
+        }
+        stickyPlayerTableSpacing?.updateInsets()
+        resizePlayer()
+    }
+    
+    private func configureChatCell(_ tableView: UITableView, cellForRowAt: IndexPath) -> UITableViewCell {
+        guard let cell = tableView.dequeueReusableCell(
+            withIdentifier: ChatOverlayCell.identifier,
+            for: cellForRowAt
+        ) as? ChatOverlayCell else {
+            return UITableViewCell()
+        }
+        cell.onInputTap = { [weak self] in
+            self?.chatInnerView.chatModel.getAllChat()
+            self?.showChatView()
+        }
+        
+        return cell
+    }
+    
+    func setUpChatView() {
+        chatInnerView = ChatView(frame: self.view.bounds)
+        chatInnerView.delegate = self
+        chatInnerView.isFullScreen = self.isFullScreen
+        self.view.addSubview(chatInnerView)
+        self.chatInnerView.isHidden = true
+        
+        self.chatInnerView.onActionTap = { [weak self] message in
+            self?.showActionBottomSheet(for: message)
+        }
+        let statusBarHeight = UIApplication.shared.statusBarFrame.height
+        
+        // Get the height of the navigation bar
+        let navigationBarHeight: CGFloat
+        if let navigationController = self.navigationController {
+            navigationBarHeight = navigationController.navigationBar.frame.height
+        } else {
+            navigationBarHeight = 44.0
+        }
+        
+        // Calculate the combined height of the status bar and the navigation bar
+        let totalTopHeight = statusBarHeight + navigationBarHeight
+        
+        // Calculate the desired height
+        let screenHeight = UIScreen.main.bounds.height
+        let desiredHeight: CGFloat = (UIScreen.main.bounds.size.width * 9 / 16) + totalTopHeight
+        self.potratitPollScreenHeight = screenHeight - desiredHeight
+        
+        self.landScapePollScreenWidth = UIScreen.main.bounds.width
+        
+        chatInnerView.translatesAutoresizingMaskIntoConstraints = false
+        playerViewController.view.translatesAutoresizingMaskIntoConstraints = false
+        
+        // Portrait → bottom
+        portraitConstraints = [
+            chatInnerView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            chatInnerView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            chatInnerView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            chatInnerView.heightAnchor.constraint(equalToConstant: self.potratitPollScreenHeight)
+        ]
+        
+        // Landscape → right side
+        landscapeConstraints = [
+            chatInnerView.trailingAnchor.constraint(equalTo: self.view.trailingAnchor),
+            chatInnerView.topAnchor.constraint(equalTo: self.view.topAnchor),
+            chatInnerView.bottomAnchor.constraint(equalTo: self.view.bottomAnchor),
+            chatInnerView.widthAnchor.constraint(equalTo: self.view.widthAnchor, multiplier: 0.41)
+        ]
+        
+        //Set initial constraints
+        updateChatViewConstraints(isLandscape: UIDevice.current.orientation.isLandscape)
+    }
+    
+    func updateChatViewConstraints(isLandscape: Bool) {
+        
+        NSLayoutConstraint.deactivate(
+            portraitConstraints +
+            landscapeConstraints
+        )
+        
+        if isLandscape {
+            NSLayoutConstraint.activate(landscapeConstraints)
+            
+            chatInnerView.updateConstraintsBottomSheet(isFullScreen: true)
+        } else {
+            NSLayoutConstraint.activate(portraitConstraints)
+            
+            chatInnerView.updateConstraintsBottomSheet(isFullScreen: false)
+        }
+        
+        playerViewController.setupLive(isLiveChat: self.isChatEnabled, isLandscape: isLandscape)
+        
+        UIView.animate(withDuration: 0.25) {
+            self.view.layoutIfNeeded()
+        }
+    }
+    
+    func showChatView() {
+        guard let chatInnerView = self.chatInnerView else { return }
+        
+        if chatInnerView.chatModel.pinMessageData != nil {
+            chatInnerView.chatModel.pinnedMessage = LiveChatMessage(
+                id: chatInnerView.chatModel.pinMessageData?.data?.id ?? "",
+                userId: "",
+                messageId: "\(chatInnerView.chatModel.pinMessageData?.data?.msgId ?? 0)",
+                name: chatInnerView.chatModel.pinMessageData?.data?.customerName ?? "",
+                time: "",
+                message: chatInnerView.chatModel.pinMessageData?.data?.msg ?? "",
+                imageURL: ""
+            )
+        }
+
+        // Prepare for display
+        chatInnerView.isHidden = false
+        chatInnerView.isUserInteractionEnabled = true
+        chatInnerView.mainView.isUserInteractionEnabled = true
+        self.view.bringSubviewToFront(chatInnerView)
+        chatInnerView.layoutIfNeeded()
+        resizePlayer()
+        ProgressIndicator.shared.attach(to: chatInnerView.mainView)
+        
+        // Animate fade-in
+        UIView.animate(withDuration: 0.3) {
+            chatInnerView.alpha = 1
+        }
+        
+        // Update content
+        chatInnerView.prepareForDisplay()
+    }
+    
+    
+    func hideChatView(){
+        if self.chatInnerView != nil {
+            UIView.animate(withDuration: 0.3, animations: {
+                self.chatInnerView.alpha = 0
+            }) { _ in
+                self.chatInnerView.isHidden = true
+                self.chatInnerView.actionBottomView.chatTextField.resignFirstResponder()
+                ProgressIndicator.shared.attach(to: self.view)
+                
+                DispatchQueue.main.async {
+                    self.chatInnerView.chatTableView.reloadData()
+                }
+            }
+        }
+    }
+    
+    // MARK: - Live chat Bottom Sheet
+    private func setupChatBottomSheet() {
+        
+        dimView.backgroundColor = UIColor.black.withAlphaComponent(0.4)
+        dimView.alpha = 0
+        dimView.translatesAutoresizingMaskIntoConstraints = false
+        
+        bottomSheet.backgroundColor = UIColor.appbackgroundColor()
+        bottomSheet.layer.cornerRadius = 16
+        bottomSheet.clipsToBounds = true
+        bottomSheet.translatesAutoresizingMaskIntoConstraints = false
+        
+        chatInnerView.innerView.addSubview(dimView)
+        chatInnerView.innerView.addSubview(bottomSheet)
+        
+        NSLayoutConstraint.activate([
+            
+            dimView.topAnchor.constraint(equalTo: chatInnerView.innerView.topAnchor),
+            dimView.leadingAnchor.constraint(equalTo: chatInnerView.innerView.leadingAnchor),
+            dimView.trailingAnchor.constraint(equalTo: chatInnerView.innerView.trailingAnchor),
+            dimView.bottomAnchor.constraint(equalTo: chatInnerView.innerView.bottomAnchor),
+            
+            // ✅ Bottom Sheet
+            bottomSheet.centerXAnchor.constraint(equalTo: self.view.centerXAnchor),
+            bottomSheet.bottomAnchor.constraint(equalTo: self.view.safeAreaLayoutGuide.bottomAnchor, constant: -10),
+            
+            // Width control (THIS is the key)
+            bottomSheet.widthAnchor.constraint(
+                lessThanOrEqualTo: self.view.widthAnchor,
+                multiplier: 0.6 // 👈 landscape looks perfect
+            ),
+            
+            bottomSheet.widthAnchor.constraint(
+                greaterThanOrEqualToConstant: 300 // 👈 minimum width for portrait
+            ),
+            
+            bottomSheet.heightAnchor.constraint(equalToConstant: 132)
+        ])
+        
+        setupChatBottomSheetContent()
+        
+        // Tap to dismiss
+        dimView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(hideBottomSheet)))
+    }
+    
+    private func setupChatBottomSheetContent() {
+        
+        let title = UILabel()
+        title.text = ""
+        title.textColor = .white
+        title.font = .boldSystemFont(ofSize: 18)
+        
+        let close = UIButton(type: .system)
+        close.setTitle("✕", for: .normal)
+        close.tintColor = UIColor.textColor()
+        close.addTarget(self, action: #selector(hideBottomSheet), for: .touchUpInside)
+        
+        //        let blockBtn = UIButton(type: .system)
+        //        blockBtn.setImage(UIImage(systemName:"nosign"), for: .normal)
+        //        blockBtn.tintColor = UIColor.textColor()
+        //        blockBtn.setTitle("Block User", for: .normal)
+        //        blockBtn.setTitleColor(.textColor(), for: .normal)
+        
+        let deleteBtn = UIButton(type: .system)
+        deleteBtn.setImage(UIImage(systemName:"trash"), for: .normal)
+        deleteBtn.tintColor = .red
+        deleteBtn.setTitle("Delete", for: .normal)
+        deleteBtn.setTitleColor(.red, for: .normal)
+        deleteBtn.addTarget(self, action: #selector(deleteChat), for: .touchUpInside)
+        
+        //        let stack = UIStackView(arrangedSubviews: [blockBtn, deleteBtn])
+        let stack = UIStackView(arrangedSubviews: [deleteBtn])
+        stack.axis = .vertical
+        stack.spacing = 20
+        
+        [title, close, stack].forEach {
+            $0.translatesAutoresizingMaskIntoConstraints = false
+            bottomSheet.addSubview($0)
+        }
+        
+        NSLayoutConstraint.activate([
+            title.topAnchor.constraint(equalTo: bottomSheet.topAnchor, constant: 16),
+            title.leadingAnchor.constraint(equalTo: bottomSheet.leadingAnchor, constant: 20),
+            
+            close.centerYAnchor.constraint(equalTo: title.centerYAnchor),
+            close.trailingAnchor.constraint(equalTo: bottomSheet.trailingAnchor, constant: -20),
+            
+            stack.topAnchor.constraint(equalTo: title.bottomAnchor, constant: 30),
+            stack.leadingAnchor.constraint(equalTo: bottomSheet.leadingAnchor, constant: 20)
+        ])
+    }
+    
+    private func showActionBottomSheet(for message: LiveChatMessage) {
+        
+        if bottomSheet.superview == nil {
+            setupChatBottomSheet()
+        }
+        
+        chatInnerView.layoutIfNeeded()
+        
+        bottomSheet.transform = CGAffineTransform(translationX: 0, y: 250)
+        
+        UIView.animate(withDuration: 0.3) {
+            self.dimView.alpha = 1
+            self.bottomSheet.transform = .identity
+        }
+    }
+    
+    @objc private func hideBottomSheet() {
+        UIView.animate(withDuration: 0.3, animations: {
+            self.dimView.alpha = 0
+            self.bottomSheet.transform = CGAffineTransform(translationX: 0, y: 250)
+        })
+    }
+    
+    @objc private func deleteChat() {
+        chatInnerView.deleteChat()
+        hideBottomSheet()
+    }
+    
+    func closeChatView() {
+        self.hideChatView()
+    }
+}
+
+extension RaidenSinglePartVideoViewController{
+  @objc func watchLiveTapped(){
+    self.goView(UIButton())
+  }
+  
+  @objc func joinMeetingTapped(){
+    self.detailsViewModel.joinMeetingTapped = true
+    self.goView(UIButton())
+  }
+  
+  @objc func remindMeTapped(){
+    self.detailsViewModel.remindMeApiCalling(contentUuid: self.dataAarray[0].contentUuid ?? "")
+  }
+}

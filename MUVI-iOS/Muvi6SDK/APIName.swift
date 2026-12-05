@@ -1,0 +1,133 @@
+//
+//  APIName.swift
+//  MUVI-iOS
+//
+//  Created by Sujit MacBook on 19/03/20.
+//  Copyright © 2020 Muvi. All rights reserved.
+//
+
+import Foundation
+public enum APIName{
+    
+    static let baseUrl: String = "https://apigateway.muvi.com/" //"https://apigateway-staging.allthingsott.com/"//"https://apigateway-dev.allthingsott.com/v2/"
+    static let baseUrl1: String = "https://apigateway.muvi.com/"//"https://apigateway-staging.allthingsott.com/"
+    
+    static let storeVD = baseUrl1 + "frontend/get-store-app-theme-details"
+    static let refreshToken = baseUrl1 + "refreshEnduserAuthtoken"
+    static let addDevice = baseUrl + "device/add"
+    static let getAllConfig = baseUrl1 + "getconfig"
+    static let devices = baseUrl + "device"
+    static let banner = baseUrl + "banner"
+    static let language = baseUrl + "get-language-list"
+    static let category = baseUrl + "category"
+    static let searchData = baseUrl1 + "content"
+    static let myPlans = baseUrl1 + "billing"
+    static let playListDetails = baseUrl + "playlist"
+    static let UserDetails = baseUrl1 + "user"
+    static let appMenu = baseUrl + "frontend/app-menu"
+    static let featureContentsList = baseUrl1 + "content"
+    static let featureContents = baseUrl1 + "content"
+    static let merlinBBoffline = baseUrl + "player"
+    static let subscriptionPlans = baseUrl1 + "billing"
+    static let monetizationDetails = baseUrl1 + "monetization/details"
+    static let MediaDetails = baseUrl1 + "player"
+    static let mediaQueue = baseUrl + "player"
+    static let staticPagedetails = baseUrl + "static-page"
+    static let notificationLists = baseUrl + "notification"
+    // getContentList and getContentDetails
+    static let contentList = baseUrl1 + "content"
+    static let myLibrary = baseUrl + "mylibrary"
+    static let paymentHistory = baseUrl1 + "billing"
+    static let footerMenu = baseUrl + "frontend"
+    static let restrictSimultaneousStreaming = baseUrl + "player"
+   // static let monetizationDetails = baseUrl1 + "player"
+    static let addFavorite = baseUrl + "favorite/add"
+    static let generateSST = baseUrl + "transactions/generate-sst"
+    static let getPlaylistByUserType = baseUrl + "content"
+    static let getPlaylistTypeWise = baseUrl + "content"
+    static let checkGeoBlock = baseUrl1 + "geo-block/check-geo-block"
+    static let currency = baseUrl + "billing"
+    static let cancelSST = baseUrl + "transactions/cancel"
+    static let expirySST = baseUrl + "transactions/expired"
+    static let trasctionSuccess = baseUrl + "transactions/success"
+    
+    //--------------- Narayan Mallick -------------------------------------------
+    
+    static let getFavorites = baseUrl + "content"
+    static let updateProfile = baseUrl1 + "update-profile"
+    static let deleteFavorite = baseUrl + "favorite/delete"
+    static let getUnreadNotification = baseUrl + "notification"
+    static let subcategoryWiseContentList = baseUrl + "content"
+    static let getRelatedContent = baseUrl1 + "content"
+    static let getCastDetails = baseUrl1 + "content"
+    static let getMediaPlayedHistory = baseUrl1 + "player"
+    static let loginUser = baseUrl1 + "login"
+    static let mediaLog = baseUrl1 + "player/media-log"
+    static let clearWatchHistory = baseUrl1 + "player/media-history/clear"
+    static let contactUs = baseUrl1 + "saveconfig"
+    static let deleteDevice = baseUrl + "device/delete"
+    static let forgotPassword = baseUrl1 + "forgot-password"
+    static let registerUser = baseUrl1 + "registration"
+    static let getFilteredContent = baseUrl + "content"
+    static let changePassword = baseUrl1 + "change-password"
+//    static let getAllConfig = baseUrl + "getallconfig"
+    static let getCategoryWiseContentList = baseUrl + "content"
+    static let getAppForms = baseUrl + "app-forms"
+    static let isContentAuthorized = baseUrl1 + "billing"
+    static let isSubscriptionEnabled = baseUrl1 + "billing"
+    static let currencyListOfAnAccount = baseUrl + "billing"
+    static let validateToken = baseUrl + "validateToken"
+
+}
+
+
+
+public enum MethodName{
+    static let getDevices = "getDevices"
+    static let getallconfig = "sections"
+    static let getBannerList = "getBannerList"
+    static let getLanguageList = "getLanguageList"
+    static let getCategoryList = "getCategoryList"
+    static let getSearchData = "contentList"
+    static let myPlans = "myPlans"
+    static let playListDetails = "playListDetails"
+    static let getPlaylistByUserType = "getPlaylistByUserType"
+    static let getPlaylistTypeWise = "getPlaylistTypeWise"
+    static let getUserDetails = "getUserDetails"
+    static let getAppMenu = "getAppMenu"
+    static let getFeatureContentsList = "featureContentList"
+    static let getFeatureContents = "featureContentList"
+    static let getMarlinBBOffline = "getMarlinBBOffline"
+    static let subscriptionPlans = "subscriptionPlans"
+    static let getMonetizationDetails = "getMonetizationDetails"
+    static let getMediaDetails = "mediaDetails"
+    static let getMediaQueue = "getMediaQueue"
+    static let getStaticPagedetails = "getStaticPagedetails"
+    static let getNotificationLists = "getNotificationLists"
+    // getContentList and getContentDetails
+    static let contentList = "contentList"
+    static let getMyLibrary = "getMyLibrary"
+    static let paymentHistory = "paymentHistory"
+    static let getFooterMenu = "getFooterMenu"
+    static let restrictSimultaneousStreaming = "restrictSimultaneousStreaming"
+    //static let addDevice = "https://apigateway-dev.allthingsott.com/v2/device/add"
+    //static let addFavorite = "https://apigateway-dev.allthingsott.com/v2/favorite/add"
+    static let getFavorites = "getFavorites"
+    static let updateProfile = "updateProfile"
+    static let deleteFavorite = "deleteFavorite"
+    static let getUnreadNotification = "getUnreadNotification"
+    static let subcategoryWiseContentList = "contentList"
+    static let getRelatedContent = "relatedContent"
+    static let getCastDetails = "castList"
+    static let mediaPlayedHistory = "mediaPlayedHistory"
+    static let getFilteredContent = "contentList"
+    static let getCategoryWiseContentList = "contentList"
+    static let getAppForms = "getAppForms"
+    static let isContentAuthorized = "isContentAuthorized"
+    static let checkGeoBlock = "checkGeoBlock"
+    static let isSubscriptionEnabled = "isSubscriptionEnabled"
+    static let currency = "currency"
+    static let currencyListOfAnAccount = "currencyListOfAnAccount"
+    static let validateToken = "validateToken"
+}
+

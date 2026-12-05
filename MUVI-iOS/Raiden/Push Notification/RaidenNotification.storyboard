@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22505" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Raiden Notification View Controller-->
+        <scene sceneID="B7r-Bn-QiK">
+            <objects>
+                <viewController storyboardIdentifier="RaidenNotificationViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="T4K-g6-TJL" customClass="RaidenNotificationViewController" customModule="MuviOnyx" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="s2T-6g-EcN">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No data found" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="CHc-5b-1eX">
+                                <rect key="frame" x="15" y="428" width="363" height="21"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="HPz-5w-Jxp">
+                                <rect key="frame" x="4" y="69" width="385" height="749"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="CkE-Hj-61x"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="HPz-5w-Jxp" firstAttribute="leading" secondItem="CkE-Hj-61x" secondAttribute="leading" constant="4" id="1hE-Hx-46s"/>
+                            <constraint firstItem="CkE-Hj-61x" firstAttribute="trailing" secondItem="CHc-5b-1eX" secondAttribute="trailing" constant="15" id="3tj-QV-D21"/>
+                            <constraint firstAttribute="trailing" secondItem="HPz-5w-Jxp" secondAttribute="trailing" constant="4" id="AJl-hP-0dw"/>
+                            <constraint firstItem="CHc-5b-1eX" firstAttribute="leading" secondItem="CkE-Hj-61x" secondAttribute="leading" constant="15" id="FIS-Jm-6RX"/>
+                            <constraint firstItem="CHc-5b-1eX" firstAttribute="centerX" secondItem="CkE-Hj-61x" secondAttribute="centerX" id="MFx-Sa-yTW"/>
+                            <constraint firstItem="CHc-5b-1eX" firstAttribute="centerY" secondItem="CkE-Hj-61x" secondAttribute="centerY" id="SxK-HB-hw9"/>
+                            <constraint firstItem="HPz-5w-Jxp" firstAttribute="bottom" secondItem="CkE-Hj-61x" secondAttribute="bottom" id="k1l-uf-5uF"/>
+                            <constraint firstItem="HPz-5w-Jxp" firstAttribute="top" secondItem="CkE-Hj-61x" secondAttribute="top" constant="10" id="kuc-e0-F35"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="noDatalbl" destination="CHc-5b-1eX" id="MLv-W6-wdv"/>
+                        <outlet property="tableView" destination="HPz-5w-Jxp" id="mK4-kW-HIV"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="fbg-yX-Qsr" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="104.58015267175573" y="-2.1126760563380285"/>
+        </scene>
+    </scenes>
+</document>

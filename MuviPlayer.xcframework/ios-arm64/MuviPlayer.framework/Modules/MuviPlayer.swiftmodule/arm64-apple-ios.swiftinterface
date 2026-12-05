@@ -1,0 +1,826 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.2 effective-5.10 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)
+// swift-module-flags: -target arm64-apple-ios11.2 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name MuviPlayer
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2
+import AVFoundation
+import AVKit
+import CoreMedia
+import Foundation
+import MediaPlayer
+@_exported import MuviPlayer
+import ObjectiveC
+import Swift
+import UIKit
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public enum MuviPlayerPlaybackError {
+  case unknown
+  case notFound
+  case unauthorized
+  case authenticationError
+  case forbidden
+  case unavailable
+  case mediaFileError
+  case bandwidthExceeded
+  case playlistUnchanged
+  case decoderMalfunction
+  case decoderTemporarilyUnavailable
+  case wrongHostIP
+  case wrongHostDNS
+  case badURL
+  case invalidRequest
+  public static func == (a: MuviPlayer.MuviPlayerPlaybackError, b: MuviPlayer.MuviPlayerPlaybackError) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers public class MSPopOverMenuConfiguration : ObjectiveC.NSObject {
+  public var menuRowHeight: CoreFoundation.CGFloat
+  public var menuWidth: CoreFoundation.CGFloat
+  public var borderColor: UIKit.UIColor
+  public var borderWidth: CoreFoundation.CGFloat
+  public var backgoundTintColor: UIKit.UIColor
+  public var cornerRadius: CoreFoundation.CGFloat
+  public var menuSeparatorColor: UIKit.UIColor
+  public var menuSeparatorInset: UIKit.UIEdgeInsets
+  public var cellSelectionStyle: UIKit.UITableViewCell.SelectionStyle
+  public var globalShadow: Swift.Bool
+  public var shadowAlpha: CoreFoundation.CGFloat
+  public var localShadow: Swift.Bool
+  public var textColor: UIKit.UIColor
+  public var textFont: UIKit.UIFont
+  public var textAlignment: UIKit.NSTextAlignment
+  public var ignoreImageOriginalColor: Swift.Bool
+  public var menuIconSize: CoreFoundation.CGFloat
+  public var selectedTextColor: UIKit.UIColor
+  public var selectedCellBackgroundColor: UIKit.UIColor
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency open class MuviPlayerSettingsPopView : UIKit.UIView {
+  @_Concurrency.MainActor @preconcurrency weak public var handler: MuviPlayer.MuviPlayerView!
+  @_Concurrency.MainActor @preconcurrency public var behaviour: MuviPlayer.MuviPlayerControlsBehaviour!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var mainView: UIKit.UIView!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var innerView: UIKit.UIView!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var settingView: UIKit.UIView!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var settingLabel: UIKit.UILabel!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var settingCloseButton: UIKit.UIButton!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var settingBorderView: UIKit.UIView!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var resolutionButton: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var resoulutionLabel: UIKit.UILabel!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var resolutionImageView: UIKit.UIImageView!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var resolutionView: UIKit.UIView!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var subtitleButton: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var subtitleLabel: UIKit.UILabel!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var subtitleImageView: UIKit.UIImageView!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var subtitleView: UIKit.UIView!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var playbackspeedButton: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var playbackspeedLabel: UIKit.UILabel!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var playbackspeedImageView: UIKit.UIImageView!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var playbackspeedView: UIKit.UIView!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var audioButton: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var audioLabel: UIKit.UILabel!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var audioImageView: UIKit.UIImageView!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var audioView: UIKit.UIView!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var settingPopViewHeightConstraint: UIKit.NSLayoutConstraint!
+  @_Concurrency.MainActor @preconcurrency public var setMainViewBackgroundColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var setInnerViewBackgroundColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var setInnerViewHeightConstraint: CoreFoundation.CGFloat {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var setSettingViewBackgroundColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var setSettingViewBorderColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var settingLabelFont: UIKit.UIFont {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var settingLabelColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var settingCloseButtonTintColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var resolutionLabelFont: UIKit.UIFont {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var resolutionLabelColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var resolutionImageTintColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var currentResolutionLabelText: Swift.String {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var subtitleLabelFont: UIKit.UIFont {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var subtitleLabelColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var subtitleImageTintColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var setSelectedSubTitleText: Swift.String {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var playbackspeedLabelFont: UIKit.UIFont {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var playbackspeedLabelColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var playbackspeedImageTintColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var setPlaybackSpeedTitleLabel: Swift.String {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var audioLabelFont: UIKit.UIFont {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var audioLabelColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var setSelectedAudioText: Swift.String {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var audioImageTintColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic open func awakeFromNib()
+  @objc deinit
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic open func layoutSubviews()
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic open func didMoveToSuperview()
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation.CGRect)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation.NSCoder)
+  #endif
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency open class MuviVideoPlayer : AVFoundation.AVPlayer, AVFoundation.AVAssetResourceLoaderDelegate {
+  @_Concurrency.MainActor @preconcurrency weak public var handler: MuviPlayer.MuviPlayerView!
+  @_Concurrency.MainActor @preconcurrency public var isBuffering: Swift.Bool
+  @objc deinit
+  @objc override nonisolated dynamic open func play()
+  @_Concurrency.MainActor @preconcurrency open func replay(seekTime: CoreMedia.CMTime, playerState: MuviPlayer.MuviPlayerState)
+  @objc override nonisolated dynamic open func pause()
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc override nonisolated dynamic open func replaceCurrentItem(with item: AVFoundation.AVPlayerItem?)
+  #endif
+  @objc override nonisolated dynamic public init()
+  @objc override nonisolated dynamic public init(url URL: Foundation.URL)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc override nonisolated dynamic public init(playerItem item: AVFoundation.AVPlayerItem?)
+  #endif
+}
+extension MuviPlayer.MuviVideoPlayer {
+  @_Concurrency.MainActor @preconcurrency open func startTime() -> CoreMedia.CMTime
+  @_Concurrency.MainActor @preconcurrency open func endTime() -> CoreMedia.CMTime
+  @_Concurrency.MainActor @preconcurrency open func preparePlayerPlaybackDelegate()
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic open func observeValue(forKeyPath keyPath: Swift.String?, of object: Any?, change: [Foundation.NSKeyValueChangeKey : Any]?, context: Swift.UnsafeMutableRawPointer?)
+  #endif
+  @_Concurrency.MainActor @preconcurrency @objc dynamic public func resourceLoader(_ resourceLoader: AVFoundation.AVAssetResourceLoader, shouldWaitForRenewalOfRequestedResource renewalRequest: AVFoundation.AVAssetResourceRenewalRequest) -> Swift.Bool
+  @_Concurrency.MainActor @preconcurrency @objc dynamic public func resourceLoader(_ resourceLoader: AVFoundation.AVAssetResourceLoader, shouldWaitForLoadingOfRequestedResource loadingRequest: AVFoundation.AVAssetResourceLoadingRequest) -> Swift.Bool
+}
+extension MuviPlayer.MSPopOverMenu {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func showForSender(sender: UIKit.UIView, with menuArray: [any MuviPlayer.MSMenuObject], menuImageArray: [any MuviPlayer.Imageable]? = nil, popOverPosition: MuviPlayer.MSPopOverPosition = .automatic, config: MuviPlayer.MSPopOverMenuConfiguration? = nil, done: @escaping (ObjectiveC.NSInteger) -> Swift.Void, cancel: (() -> Swift.Void)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func showForEvent(event: UIKit.UIEvent, with menuArray: [any MuviPlayer.MSMenuObject], menuImageArray: [any MuviPlayer.Imageable]? = nil, popOverPosition: MuviPlayer.MSPopOverPosition = .automatic, config: MuviPlayer.MSPopOverMenuConfiguration? = nil, done: @escaping (ObjectiveC.NSInteger) -> Swift.Void, cancel: (() -> Swift.Void)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public static func showFromSenderFrame(senderFrame: CoreFoundation.CGRect, with menuArray: [any MuviPlayer.MSMenuObject], menuImageArray: [any MuviPlayer.Imageable]? = nil, popOverPosition: MuviPlayer.MSPopOverPosition = .automatic, config: MuviPlayer.MSPopOverMenuConfiguration? = nil, done: @escaping (ObjectiveC.NSInteger) -> Swift.Void, cancel: (() -> Swift.Void)? = nil)
+  #endif
+}
+public enum MSPopOverPosition {
+  case automatic
+  case alwaysAboveSender
+  case alwaysUnderSender
+  public static func == (a: MuviPlayer.MSPopOverPosition, b: MuviPlayer.MSPopOverPosition) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers public class MSPopOverMenu : ObjectiveC.NSObject {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func showForSender(sender: UIKit.UIView?, or senderFrame: CoreFoundation.CGRect?, with menuNameArray: [any MuviPlayer.MSMenuObject]!, menuImageArray: [any MuviPlayer.Imageable]? = nil, popOverPosition: MuviPlayer.MSPopOverPosition = .automatic, config: MuviPlayer.MSPopOverMenuConfiguration? = nil, done: @escaping (ObjectiveC.NSInteger) -> Swift.Void, cancel: (() -> Swift.Void)? = nil)
+  #endif
+  public func dismiss()
+  @objc override dynamic public init()
+  @objc deinit
+}
+extension MuviPlayer.MSPopOverMenu : UIKit.UIGestureRecognizerDelegate {
+  @_Concurrency.MainActor @preconcurrency @objc dynamic public func gestureRecognizer(_ gestureRecognizer: UIKit.UIGestureRecognizer, shouldReceive touch: UIKit.UITouch) -> Swift.Bool
+}
+public protocol Imageable {
+  #if compiler(>=5.3) && $NonescapableTypes
+  func getImage() -> UIKit.UIImage?
+  #endif
+}
+extension Swift.String : MuviPlayer.Imageable {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func getImage() -> UIKit.UIImage?
+  #endif
+}
+extension UIKit.UIImage : MuviPlayer.Imageable {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func getImage() -> UIKit.UIImage?
+  #endif
+}
+public protocol MSMenuObject {
+}
+extension Swift.String : MuviPlayer.MSMenuObject {
+}
+extension MuviPlayer.MSPopOverMenuModel : MuviPlayer.MSMenuObject {
+}
+extension UIKit.UIScreen {
+  @_Concurrency.MainActor @preconcurrency public static func pop_width() -> CoreFoundation.CGFloat
+  @_Concurrency.MainActor @preconcurrency public static func pop_height() -> CoreFoundation.CGFloat
+}
+extension MuviPlayer.MuviPlayerView {
+  @_Concurrency.MainActor @preconcurrency open func set(logo: UIKit.UIImage, postion: MuviPlayer.MuviPlayerLogoPosition = .topLeft, alpha: CoreFoundation.CGFloat = 0.5, isfullscreen: Swift.Bool = false, logoWidth: Swift.Int = 35)
+}
+public enum MuviPlayerLogoPosition {
+  case topLeft, topRight
+  case bottomLeft, bottomRight
+  public static func == (a: MuviPlayer.MuviPlayerLogoPosition, b: MuviPlayer.MuviPlayerLogoPosition) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency public class MuviTimeLabel : UIKit.UILabel {
+  @_Concurrency.MainActor @preconcurrency open func update(toTime: Foundation.TimeInterval)
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation.CGRect)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation.NSCoder)
+  #endif
+  @objc deinit
+}
+public struct MuviPlayerMediaTrack {
+  public var option: AVFoundation.AVMediaSelectionOption
+  public var group: AVFoundation.AVMediaSelectionGroup
+  public var name: Swift.String
+  public var language: Swift.String
+  public var isSelected: Swift.Bool
+  public func select(for player: MuviPlayer.MuviVideoPlayer)
+}
+public protocol MuviPlayerPlaybackDelegate : AnyObject {
+  func togglePlayback(shouldPlay: Swift.Bool)
+  func timeDidChange(player: MuviPlayer.MuviVideoPlayer, to time: CoreMedia.CMTime)
+  func playbackShouldBegin(player: MuviPlayer.MuviVideoPlayer) -> Swift.Bool
+  func playbackDidJump(player: MuviPlayer.MuviVideoPlayer)
+  func playbackWillBegin(player: MuviPlayer.MuviVideoPlayer)
+  func playbackReady(player: MuviPlayer.MuviVideoPlayer)
+  func playbackDidBegin(player: MuviPlayer.MuviVideoPlayer, seekTime: CoreMedia.CMTime)
+  func playbackDidBegin(player: MuviPlayer.MuviVideoPlayer)
+  func playbackDidEnd(player: MuviPlayer.MuviVideoPlayer, notification: Foundation.Notification)
+  func startBuffering(player: MuviPlayer.MuviVideoPlayer)
+  func endBuffering(player: MuviPlayer.MuviVideoPlayer)
+  func playbackDidFailed(with error: MuviPlayer.MuviPlayerPlaybackError)
+  func playbackWillPause(player: MuviPlayer.MuviVideoPlayer)
+  func playbackDidPause(player: MuviPlayer.MuviVideoPlayer)
+  #if compiler(>=5.3) && $NonescapableTypes
+  func playbackItemReady(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func backButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func audioButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func subtitleButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func resolutionButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func nextButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func previousButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func fastForwardAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func fastRewindAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func fullscreenButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func fullscreenPIPAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func seekingDidStart(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func seekingDidEnd(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func multiAudioButton(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  func muviplayerAuthentication(code: Swift.Int, message: Swift.String)
+  #if compiler(>=5.3) && $NonescapableTypes
+  func pollingCardButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func gearButtonAction(item: MuviPlayer.MuviPlayerItem?, player: MuviPlayer.MuviVideoPlayer)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func playbackSpeedButton(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  func pollsButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+}
+extension MuviPlayer.MuviPlayerPlaybackDelegate {
+  public func togglePlayback(shouldPlay: Swift.Bool)
+  public func timeDidChange(player: MuviPlayer.MuviVideoPlayer, to time: CoreMedia.CMTime)
+  public func playbackShouldBegin(player: MuviPlayer.MuviVideoPlayer) -> Swift.Bool
+  public func playbackDidJump(player: MuviPlayer.MuviVideoPlayer)
+  public func playbackWillBegin(player: MuviPlayer.MuviVideoPlayer)
+  public func playbackReady(player: MuviPlayer.MuviVideoPlayer)
+  public func playbackDidBegin(player: MuviPlayer.MuviVideoPlayer)
+  public func playbackDidEnd(player: MuviPlayer.MuviVideoPlayer, notification: Foundation.Notification)
+  public func startBuffering(player: MuviPlayer.MuviVideoPlayer)
+  public func endBuffering(player: MuviPlayer.MuviVideoPlayer)
+  public func playbackDidFailed(with error: MuviPlayer.MuviPlayerPlaybackError)
+  public func playbackWillPause(player: MuviPlayer.MuviVideoPlayer)
+  public func playbackDidPause(player: MuviPlayer.MuviVideoPlayer)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func playbackItemReady(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func subtitleButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func audioButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func resolutionButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func nextButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func previousButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  public func playbackDidBegin(player: MuviPlayer.MuviVideoPlayer, seekTime: CoreMedia.CMTime)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func gearButtonAction(item: MuviPlayer.MuviPlayerItem?, player: MuviPlayer.MuviVideoPlayer)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func fullscreenButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func fullscreenPIPAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func seekingDidStart(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func seekingDidEnd(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func multiAudioButton(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  public func muviplayerAuthentication(code: Swift.Int, message: Swift.String)
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func pollingCardButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func playbackSpeedButton(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func pollsButtonAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func fastForwardAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func fastRewindAction(player: MuviPlayer.MuviVideoPlayer, item: MuviPlayer.MuviPlayerItem?)
+  #endif
+}
+@objc @_inheritsConvenienceInitializers @IBDesignable @_Concurrency.MainActor @preconcurrency open class MuviPlayerControls : UIKit.UIView {
+  @_Concurrency.MainActor @preconcurrency weak public var handler: MuviPlayer.MuviPlayerView!
+  @_Concurrency.MainActor @preconcurrency public var behaviour: MuviPlayer.MuviPlayerControlsBehaviour!
+  @_Concurrency.MainActor @preconcurrency public var airplayButton: AVKit.AVRoutePickerView?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var resolutionButton: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var subtitleButton: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var multipleAudioButton: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var pollingCardButton: UIKit.UIButton!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var backButton: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var gearButton: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var playPauseButton: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var fullscreenButton: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var fullscreenButtonPIP: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var pipButton: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var airplayContainer: UIKit.UIView?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var rewindButton: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var forwardButton: MuviPlayer.MuviStatefulButton?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var seekbarSlider: UIKit.UISlider?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var liveStreamingLabel: UIKit.UILabel?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var currentTimeLabel: MuviPlayer.MuviTimeLabel?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var totalTimeLabel: MuviPlayer.MuviTimeLabel?
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var playBackSpeedButton: UIKit.UIButton!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var liveImageView: UIKit.UIImageView!
+  @_Concurrency.MainActor @preconcurrency public var hasVideoFrame: Swift.Bool
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var playerControlBottomConstraint: UIKit.NSLayoutConstraint!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var playerControllerStackView: UIKit.UIStackView!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var playerControlSubtitleLable: UIKit.UILabel!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var fastRewindButton: UIKit.UIButton!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var fastRewindButtonConstratint: UIKit.NSLayoutConstraint!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var fastForwardGapConstratint: UIKit.NSLayoutConstraint!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var fastForwardButton: UIKit.UIButton!
+  @objc @IBOutlet @_Concurrency.MainActor @preconcurrency weak public var gearStackViewTailing: UIKit.NSLayoutConstraint!
+  @_Concurrency.MainActor @preconcurrency public var isFastForwardEnable: Swift.Bool
+  @_Concurrency.MainActor @preconcurrency public var sliderThumbTintColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var playbackSpeedTextColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var playbackSpeedBGColor: UIKit.UIColor {
+    get
+    set
+  }
+  @objc deinit
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic open func touchesBegan(_ touches: Swift.Set<UIKit.UITouch>, with event: UIKit.UIEvent?)
+  #endif
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic open func didMoveToSuperview()
+  @_Concurrency.MainActor @preconcurrency public func layoutInSuperview()
+  @_Concurrency.MainActor @preconcurrency open func timeDidChange(toTime time: CoreMedia.CMTime)
+  @_Concurrency.MainActor @preconcurrency public func setSeekbarSlider(start startValue: Swift.Double, end endValue: Swift.Double, at time: Swift.Double)
+  @_Concurrency.MainActor @preconcurrency open func sliderSetVisible(status: Swift.Int)
+  @_Concurrency.MainActor @preconcurrency open func removeFromPlayer()
+  @_Concurrency.MainActor @preconcurrency open func prepare(isPIP: Swift.Bool)
+  @_Concurrency.MainActor @preconcurrency public static func startMonitoring()
+  @_Concurrency.MainActor @preconcurrency public static func stopMonitoring()
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic open func layoutSubviews()
+  @_Concurrency.MainActor @preconcurrency open func prepareNotificationListener()
+  @_Concurrency.MainActor @preconcurrency open func prepareSeekbar()
+  @_Concurrency.MainActor @preconcurrency open func showBuffering()
+  @_Concurrency.MainActor @preconcurrency open func hideBuffering()
+  @_Concurrency.MainActor @preconcurrency open func setTitle(value: Swift.String, isHidde: Swift.Bool)
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation.CGRect)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation.NSCoder)
+  #endif
+}
+@objc @_inheritsConvenienceInitializers public class MSPopOverMenuModel : ObjectiveC.NSObject {
+  public var title: Swift.String
+  public var image: (any MuviPlayer.Imageable)?
+  public var selected: Swift.Bool
+  #if compiler(>=5.3) && $NonescapableTypes
+  convenience public init(title: Swift.String, image: (any MuviPlayer.Imageable)?, selected: Swift.Bool)
+  #endif
+  @objc override dynamic public init()
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers @IBDesignable @_Concurrency.MainActor @preconcurrency open class MuviStatefulButton : UIKit.UIButton {
+  @objc @IBInspectable @_Concurrency.MainActor @preconcurrency public var activeImage: UIKit.UIImage?
+  @objc @IBInspectable @_Concurrency.MainActor @preconcurrency public var inactiveImage: UIKit.UIImage? {
+    @objc get
+    @objc set
+  }
+  @_Concurrency.MainActor @preconcurrency open func set(active: Swift.Bool)
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation.CGRect)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder: Foundation.NSCoder)
+  #endif
+  @objc deinit
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency open class MuviPlayerItem : AVFoundation.AVPlayerItem {
+  @_Concurrency.MainActor @preconcurrency public var isEncrypted: Swift.Bool
+  @_Concurrency.MainActor @preconcurrency public var licenseURL: Swift.String
+  @_Concurrency.MainActor @preconcurrency public var audioTracks: [MuviPlayer.MuviPlayerMediaTrack] {
+    get
+  }
+  @objc deinit
+  @_Concurrency.MainActor @preconcurrency open func setMediaTrack(track: MuviPlayer.MuviPlayerMediaTrack)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @available(iOS 7.0, *)
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(asset: AVFoundation.AVAsset, automaticallyLoadedAssetKeys: [Swift.String]?)
+  #endif
+}
+extension MuviPlayer.MuviPlayerView {
+  @_Concurrency.MainActor @preconcurrency open func setWatermark(watermarkData: MuviPlayer.MuviWaterMark)
+}
+open class MuviWaterMark {
+  open var watermarkText: Swift.String
+  open var watermarkPostion: MuviPlayer.MuviWaterMarkPosition
+  open var watermarkTextColor: UIKit.UIColor
+  open var watermarkBackgroundColor: UIKit.UIColor
+  open var watermarkFont: UIKit.UIFont
+  open var watermarkPositionChangeDuration: Swift.Double
+  open var watermarkVisibilityDuration: Swift.Double
+  public init(text: Swift.String, postion: MuviPlayer.MuviWaterMarkPosition)
+  @objc deinit
+}
+public enum MuviWaterMarkPosition {
+  case dynamic
+  case topLeft, topMiddle, topRight
+  case middleLeft, middleMiddle, middleRight
+  case bottomLeft, bottomMiddle, bottomRight
+  public static func == (a: MuviPlayer.MuviWaterMarkPosition, b: MuviPlayer.MuviWaterMarkPosition) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+@_hasMissingDesignatedInitializers open class MuviPlayerSDK {
+  public static var authorizationToken: Swift.String
+  public static func setAuthorisation(appID: Swift.String, appSecret: Swift.String)
+  public static func setAuthorisation(playerLicense: Swift.String)
+  @objc deinit
+}
+public enum MuviPlayerError : Swift.Error {
+  case authenticationFailure(code: Swift.Int, message: Swift.String)
+}
+public enum MuviPlayerState {
+  case play, pause
+  public static func == (a: MuviPlayer.MuviPlayerState, b: MuviPlayer.MuviPlayerState) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers @_Concurrency.MainActor @preconcurrency open class MuviPlayerView : UIKit.UIView, AVKit.AVPictureInPictureControllerDelegate {
+  @_Concurrency.MainActor @preconcurrency public var playerLogo: UIKit.UIImageView
+  @_Concurrency.MainActor @preconcurrency public var waterMarkLabel: UIKit.UILabel
+  @_Concurrency.MainActor @preconcurrency public var waterMarkVisibleTimer: Foundation.Timer!
+  @_Concurrency.MainActor @preconcurrency public var waterMarkHideTimer: Foundation.Timer!
+  @_Concurrency.MainActor @preconcurrency public var bufferingLoader: UIKit.UIActivityIndicatorView
+  @_Concurrency.MainActor @preconcurrency public var usepanGestureDirection: MuviPlayer.MuviPlayerViewPanGestureDirection {
+    get
+    set
+  }
+  @objc deinit
+  @_Concurrency.MainActor @preconcurrency public var extensions: [Swift.String : MuviPlayer.MuviPlayerExtension]
+  @_Concurrency.MainActor @preconcurrency public var player: MuviPlayer.MuviVideoPlayer!
+  @_Concurrency.MainActor @preconcurrency public var muviSubtitleData: [MuviPlayer.MuviSubtitleData]
+  @_Concurrency.MainActor @preconcurrency public var controls: MuviPlayer.MuviPlayerControls?
+  @_Concurrency.MainActor @preconcurrency public var settingsPopup: MuviPlayer.MuviPlayerSettingsPopView? {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var useMuviPlayerControls: Swift.Bool {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var hideMuviPlayerControls: Swift.Bool {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var useMuviPIPPlayerControls: Swift.Bool {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var renderingView: MuviPlayer.MuviPlayerRenderingView!
+  @_Concurrency.MainActor @preconcurrency weak public var playbackDelegate: (any MuviPlayer.MuviPlayerPlaybackDelegate)?
+  @_Concurrency.MainActor @preconcurrency public var parentView: UIKit.UIView?
+  @_Concurrency.MainActor @preconcurrency public var pipController: AVKit.AVPictureInPictureController?
+  @_Concurrency.MainActor @preconcurrency public var ready: Swift.Bool
+  @_Concurrency.MainActor @preconcurrency public var autoplay: Swift.Bool
+  @_Concurrency.MainActor @preconcurrency public var isPlaying: Swift.Bool
+  @_Concurrency.MainActor @preconcurrency public var isSeeking: Swift.Bool
+  @_Concurrency.MainActor @preconcurrency public var isFullscreenModeEnabled: Swift.Bool
+  @_Concurrency.MainActor @preconcurrency public var airPlayImageView: UIKit.UIView!
+  @_Concurrency.MainActor @preconcurrency public var isPipModeEnabled: Swift.Bool
+  @_Concurrency.MainActor @preconcurrency public var playbackSpeedMenuSelectedIndex: Swift.Int
+  @_Concurrency.MainActor @preconcurrency public var playBackSpeedValueArray: [Swift.Float]
+  @_Concurrency.MainActor @preconcurrency public var playbackSpeedDuration: Swift.Double
+  @_Concurrency.MainActor @preconcurrency public var defaultPlayBackSpeed: Swift.Float {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public static var currentPlayBackSpeed: Swift.Float
+  @_Concurrency.MainActor @preconcurrency public static var isCurrentPlayBackSpeedUpdated: Swift.Bool
+  @_Concurrency.MainActor @preconcurrency open func resetPlayBackSpeed()
+  @_Concurrency.MainActor @preconcurrency public func setPlaybackSpeed(speed: Swift.Float, atIndex index: Swift.Int)
+  @_Concurrency.MainActor @preconcurrency public var enablePlaybackSpeed: Swift.Bool {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var updateLastPlaybackSpeed: Swift.Float {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var isForwarding: Swift.Bool {
+    get
+  }
+  @_Concurrency.MainActor @preconcurrency public var isRewinding: Swift.Bool {
+    get
+  }
+  @_Concurrency.MainActor @preconcurrency public var subtitleShadowColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var subtitleFontColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var subtitleFont: UIKit.UIFont {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var subtitleBackgroundColor: UIKit.UIColor {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var subtitleBackgroundOpacity: CoreFoundation.CGFloat {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var skipIntroStartTime: Swift.Double
+  @_Concurrency.MainActor @preconcurrency public var skipIntroEndTime: Swift.Double
+  @_Concurrency.MainActor @preconcurrency public var isSkipIntroEnabled: Swift.Bool {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public var skipIntroTitle: Swift.String {
+    get
+    set
+  }
+  @_Concurrency.MainActor @preconcurrency public func presentSettingsView()
+  @_Concurrency.MainActor @preconcurrency public func hideSettingsView()
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic public init(frame: CoreFoundation.CGRect)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder aDecoder: Foundation.NSCoder)
+  #endif
+  @_Concurrency.MainActor @preconcurrency public func use(controls: MuviPlayer.MuviPlayerControls)
+  @_Concurrency.MainActor @preconcurrency public func didForwardBackward(with seekDuration: Swift.Double)
+  @_Concurrency.MainActor @preconcurrency public func updateControls(toTime time: CoreMedia.CMTime)
+  @_Concurrency.MainActor @preconcurrency open func addExtension(extension ext: MuviPlayer.MuviPlayerExtension, with name: Swift.String)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency open func getExtension(with name: Swift.String) -> MuviPlayer.MuviPlayerExtension?
+  #endif
+  @_Concurrency.MainActor @preconcurrency open func prepare()
+  @_Concurrency.MainActor @preconcurrency open func startBuffering()
+  @_Concurrency.MainActor @preconcurrency open func stopBuffering()
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency open func layout(view: UIKit.UIView, into: UIKit.UIView? = nil)
+  #endif
+  @_Concurrency.MainActor @preconcurrency open func generateVideoFrames(from spriteImageUrl: Swift.String, with interval: Foundation.TimeInterval, rowCount: Swift.Int, columnCount: Swift.Int)
+  @_Concurrency.MainActor @preconcurrency open func setNativePip(enabled: Swift.Bool)
+  @_Concurrency.MainActor @preconcurrency open func setFullscreen(enabled: Swift.Bool)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency open func replacePlayer(item: MuviPlayer.MuviPlayerItem?, playerState: MuviPlayer.MuviPlayerState = .play, time: CoreMedia.CMTime?, resolutionChanged: Swift.Bool = false)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency open func set(item: MuviPlayer.MuviPlayerItem?, seekTime: CoreMedia.CMTime = CMTime.zero, playerState: MuviPlayer.MuviPlayerState = .play)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc @IBAction @_Concurrency.MainActor @preconcurrency open func play(sender: Any? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency open func replay(sender: Any? = nil, seekTime: CoreMedia.CMTime, playerState: MuviPlayer.MuviPlayerState)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc @IBAction @_Concurrency.MainActor @preconcurrency open func pause(sender: Any? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc @IBAction @_Concurrency.MainActor @preconcurrency open func togglePlayback(sender: Any? = nil)
+  #endif
+  @_Concurrency.MainActor @preconcurrency @objc public func pictureInPictureControllerDidStopPictureInPicture(_ pictureInPictureController: AVKit.AVPictureInPictureController)
+  @_Concurrency.MainActor @preconcurrency @objc public func pictureInPictureControllerDidStartPictureInPicture(_ pictureInPictureController: AVKit.AVPictureInPictureController)
+  @_Concurrency.MainActor @preconcurrency @objc public func pictureInPictureControllerWillStopPictureInPicture(_ pictureInPictureController: AVKit.AVPictureInPictureController)
+  @_Concurrency.MainActor @preconcurrency @objc public func pictureInPictureControllerWillStartPictureInPicture(_ pictureInPictureController: AVKit.AVPictureInPictureController)
+  @_Concurrency.MainActor @preconcurrency @objc public func pictureInPictureController(_ pictureInPictureController: AVKit.AVPictureInPictureController, failedToStartPictureInPictureWithError error: any Swift.Error)
+  @_Concurrency.MainActor @preconcurrency @objc public func pictureInPictureController(_ pictureInPictureController: AVKit.AVPictureInPictureController, restoreUserInterfaceForPictureInPictureStopWithCompletionHandler completionHandler: @escaping (Swift.Bool) -> Swift.Void)
+}
+@objc open class MuviPlayerExtension : ObjectiveC.NSObject {
+  open var player: MuviPlayer.MuviPlayerView
+  public init(with player: MuviPlayer.MuviPlayerView)
+  open func didAddExtension()
+  open func prepare()
+  @objc deinit
+}
+open class MuviPlayerControlsBehaviour {
+  weak public var controls: MuviPlayer.MuviPlayerControls!
+  public var showingControls: Swift.Bool
+  public var shouldHideControls: Swift.Bool
+  public var shouldShowControls: Swift.Bool
+  public var elapsedTime: Swift.Double
+  public var activationTime: Swift.Double
+  public var deactivationTimeInterval: Swift.Double
+  public var deactivationBlock: ((MuviPlayer.MuviPlayerControls) -> Swift.Void)?
+  public var activationBlock: ((MuviPlayer.MuviPlayerControls) -> Swift.Void)?
+  @objc deinit
+  public init(with controls: MuviPlayer.MuviPlayerControls)
+  open func update(with time: Foundation.TimeInterval)
+  open func defaultActivationBlock()
+  open func defaultDeactivationBlock()
+  open func hide()
+  open func show()
+}
+@objc @_Concurrency.MainActor @preconcurrency open class MuviPlayerRenderingView : UIKit.UIView {
+  @_Concurrency.MainActor @preconcurrency @objc override dynamic open class var layerClass: Swift.AnyClass {
+    @objc get
+  }
+  @_Concurrency.MainActor @preconcurrency public var playerLayer: AVFoundation.AVPlayerLayer {
+    get
+  }
+  @_Concurrency.MainActor @preconcurrency weak public var player: MuviPlayer.MuviPlayerView!
+  @objc deinit
+  @_Concurrency.MainActor @preconcurrency public init(with player: MuviPlayer.MuviPlayerView)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency @objc required dynamic public init?(coder aDecoder: Foundation.NSCoder)
+  #endif
+}
+@objc public class MuviSubtitles : ObjectiveC.NSObject {
+  public init(file filePath: Foundation.URL, encoding: Swift.String.Encoding = String.Encoding.utf8)
+  @objc public init(subtitles string: Swift.String)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @objc public func searchSubtitles(at time: Foundation.TimeInterval) -> Swift.String?
+  #endif
+  @objc deinit
+}
+extension MuviPlayer.MuviPlayerView {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor @preconcurrency public var subtitleLabel: UIKit.UILabel? {
+    get
+    set(value)
+  }
+  #endif
+  @_Concurrency.MainActor @preconcurrency public func setSubtitle(muvisubtitleData: [MuviPlayer.MuviSubtitleData])
+  @_Concurrency.MainActor @preconcurrency public func addSubtitles(fileFromRemote filePath: Foundation.URL, encoding: Swift.String.Encoding = String.Encoding.utf8, _ isfullscreen: Swift.Bool = false)
+  @_Concurrency.MainActor @preconcurrency public func addSubtitles(fileFromLocal filePath: Foundation.URL, encoding: Swift.String.Encoding = String.Encoding.utf8, _ isfullscreen: Swift.Bool = false)
+  @_Concurrency.MainActor @preconcurrency public func addSubtitleLabel(_isfullscreen: Swift.Bool = false)
+  @_Concurrency.MainActor @preconcurrency public func removeSubtitles()
+}
+public class MuviSubtitleData {
+  public var languageCode: Swift.String?
+  public var subtitleUrl: Swift.String?
+  public var languageType: Swift.String?
+  public var subtitleName: Swift.String?
+  public init(languageCode: Swift.String, subtitleUrl: Swift.String, languageType: Swift.String, subtitleName: Swift.String)
+  @objc deinit
+}
+public enum MuviPlayerViewPanGestureDirection : Swift.Int {
+  case vertical
+  case horizontal
+  case both
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+extension MuviPlayer.MuviPlayerPlaybackError : Swift.Equatable {}
+extension MuviPlayer.MuviPlayerPlaybackError : Swift.Hashable {}
+extension MuviPlayer.MSPopOverPosition : Swift.Equatable {}
+extension MuviPlayer.MSPopOverPosition : Swift.Hashable {}
+extension MuviPlayer.MuviPlayerLogoPosition : Swift.Equatable {}
+extension MuviPlayer.MuviPlayerLogoPosition : Swift.Hashable {}
+extension MuviPlayer.MuviWaterMarkPosition : Swift.Equatable {}
+extension MuviPlayer.MuviWaterMarkPosition : Swift.Hashable {}
+extension MuviPlayer.MuviPlayerState : Swift.Equatable {}
+extension MuviPlayer.MuviPlayerState : Swift.Hashable {}
+extension MuviPlayer.MuviPlayerViewPanGestureDirection : Swift.Equatable {}
+extension MuviPlayer.MuviPlayerViewPanGestureDirection : Swift.Hashable {}
+extension MuviPlayer.MuviPlayerViewPanGestureDirection : Swift.RawRepresentable {}

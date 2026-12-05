@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="20037" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="20020"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="StreamingSettingsViewController" customModule="MuviOnyx" customModuleProvider="target">
+            <connections>
+                <outlet property="subView" destination="tBD-8i-ssB" id="onH-Ma-egw"/>
+                <outlet property="tableView" destination="IRn-98-Sfq" id="fgI-a7-hMr"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="IRn-98-Sfq">
+                    <rect key="frame" x="8" y="0.0" width="359" height="607"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <color key="sectionIndexBackgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </tableView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="tBD-8i-ssB">
+                    <rect key="frame" x="0.0" y="607" width="375" height="60"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="60" id="Jjo-hy-uTi"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="fnl-2z-Ty3"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="tBD-8i-ssB" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" id="Ozo-L7-sfT"/>
+                <constraint firstItem="tBD-8i-ssB" firstAttribute="top" secondItem="IRn-98-Sfq" secondAttribute="bottom" id="RDB-0h-PDa"/>
+                <constraint firstItem="tBD-8i-ssB" firstAttribute="trailing" secondItem="fnl-2z-Ty3" secondAttribute="trailing" id="dgs-i3-ahc"/>
+                <constraint firstItem="tBD-8i-ssB" firstAttribute="bottom" secondItem="fnl-2z-Ty3" secondAttribute="bottom" id="evZ-BV-zWw"/>
+                <constraint firstItem="IRn-98-Sfq" firstAttribute="top" secondItem="fnl-2z-Ty3" secondAttribute="top" id="j8J-LQ-fFy"/>
+                <constraint firstItem="IRn-98-Sfq" firstAttribute="leading" secondItem="fnl-2z-Ty3" secondAttribute="leading" constant="8" id="kle-sr-KAg"/>
+                <constraint firstItem="fnl-2z-Ty3" firstAttribute="trailing" secondItem="IRn-98-Sfq" secondAttribute="trailing" constant="8" id="sOk-GX-Ktm"/>
+            </constraints>
+            <point key="canvasLocation" x="53.600000000000001" y="113.79310344827587"/>
+        </view>
+    </objects>
+</document>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24506"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PhoenixPlayerViewController" customModule="AFG" customModuleProvider="target">
+            <connections>
+                <outlet property="playerViewContainer" destination="gQL-58-QhA" id="bU3-uX-g7m"/>
+                <outlet property="playerViewContainerHeight" destination="xlh-qv-RmE" id="yK4-TJ-cqL"/>
+                <outlet property="playerViewContainerWidth" destination="8Si-BL-EK0" id="79W-cM-qmO"/>
+                <outlet property="view" destination="gGm-Oz-xcS" id="iAY-uE-IDg"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="gGm-Oz-xcS">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gQL-58-QhA">
+                    <rect key="frame" x="0.0" y="0.0" width="393" height="320"/>
+                    <color key="backgroundColor" systemColor="systemGreenColor"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="393" id="8Si-BL-EK0"/>
+                        <constraint firstAttribute="height" constant="320" id="xlh-qv-RmE"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="gQL-58-QhA" firstAttribute="top" secondItem="gGm-Oz-xcS" secondAttribute="top" id="h6f-P5-BvJ"/>
+                <constraint firstAttribute="trailing" secondItem="gQL-58-QhA" secondAttribute="trailing" id="pQb-k7-LEt"/>
+                <constraint firstItem="gQL-58-QhA" firstAttribute="leading" secondItem="gGm-Oz-xcS" secondAttribute="leading" id="ybd-2G-tlh"/>
+            </constraints>
+            <point key="canvasLocation" x="137.68115942028987" y="122.54464285714285"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="systemGreenColor">
+            <color red="0.20392156862745098" green="0.7803921568627451" blue="0.34901960784313724" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

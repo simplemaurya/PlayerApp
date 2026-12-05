@@ -1,0 +1,21 @@
+{
+  "images" : [
+    {
+      "filename" : "IpadPortraitForest_with_Centered_Chilling_Logo_High_Res-1733708597004.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "idiom" : "universal",
+      "scale" : "3x"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

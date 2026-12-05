@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="24411" systemVersion="25C56" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="AccessPeriodEntity" representedClassName="AccessPeriodEntity" syncable="YES">
+        <attribute name="accessExpiryTime" optional="YES" attributeType="String"/>
+        <attribute name="createdDate" optional="YES" attributeType="Double" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="movieStreamUniqueId" optional="YES" attributeType="String"/>
+        <attribute name="parentUuid" optional="YES" attributeType="String"/>
+        <attribute name="userId" optional="YES" attributeType="String"/>
+    </entity>
+    <entity name="ContentDetailsEntity" representedClassName="ContentDetailsEntity" syncable="YES">
+        <attribute name="addToQueue" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="bulkDownload" optional="YES" attributeType="String"/>
+        <attribute name="castDetails" optional="YES" attributeType="String"/>
+        <attribute name="childName" optional="YES" attributeType="String"/>
+        <attribute name="childPoster" optional="YES" attributeType="String"/>
+        <attribute name="childStory" optional="YES" attributeType="String"/>
+        <attribute name="chromeCastPoster" optional="YES" attributeType="String"/>
+        <attribute name="contentCreatedBy" optional="YES" attributeType="String"/>
+        <attribute name="contentLevel" optional="YES" attributeType="String"/>
+        <attribute name="contentName" optional="YES" attributeType="String"/>
+        <attribute name="contentParentUuid" optional="YES" attributeType="String"/>
+        <attribute name="contentRootParentUuid" optional="YES" attributeType="String"/>
+        <attribute name="contentTypesId" optional="YES" attributeType="String"/>
+        <attribute name="creationDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="downloadStatus" optional="YES" attributeType="String"/>
+        <attribute name="duration" optional="YES" attributeType="String"/>
+        <attribute name="episodeNumber" optional="YES" attributeType="String"/>
+        <attribute name="expiryDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="isAdminPlaylist" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="isParent" optional="YES" attributeType="String"/>
+        <attribute name="isUserPlaylist" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="maturityRating" optional="YES" attributeType="String"/>
+        <attribute name="movieStreamUniqueId" optional="YES" attributeType="String"/>
+        <attribute name="movieUniqueId" optional="YES" attributeType="String"/>
+        <attribute name="parentBanner" optional="YES" attributeType="String"/>
+        <attribute name="parentName" optional="YES" attributeType="String"/>
+        <attribute name="parentPoster" optional="YES" attributeType="String"/>
+        <attribute name="parentStory" optional="YES" attributeType="String"/>
+        <attribute name="parentUuid" optional="YES" attributeType="String"/>
+        <attribute name="permalink" optional="YES" attributeType="String"/>
+        <attribute name="seasonName" optional="YES" attributeType="String"/>
+        <attribute name="seasonNumber" optional="YES" attributeType="String"/>
+        <attribute name="seasonPoster" optional="YES" attributeType="String"/>
+        <attribute name="structureUuid" optional="YES" attributeType="String"/>
+        <attribute name="uploadedUserType" optional="YES" attributeType="String"/>
+        <attribute name="userId" optional="YES" attributeType="String"/>
+    </entity>
+    <entity name="CurrentDownloadEntity" representedClassName="CurrentDownloadEntity" syncable="YES">
+        <attribute name="bulkDownload" optional="YES" attributeType="String"/>
+        <attribute name="castDetails" optional="YES" attributeType="String"/>
+        <attribute name="childName" optional="YES" attributeType="String"/>
+        <attribute name="childPoster" optional="YES" attributeType="String"/>
+        <attribute name="childStory" optional="YES" attributeType="String"/>
+        <attribute name="chromeCastPoster" optional="YES" attributeType="String"/>
+        <attribute name="contentCreatedBy" optional="YES" attributeType="String"/>
+        <attribute name="contentLevel" optional="YES" attributeType="String"/>
+        <attribute name="contentName" optional="YES" attributeType="String"/>
+        <attribute name="contentParentUuid" optional="YES" attributeType="String"/>
+        <attribute name="contentRootParentUuid" optional="YES" attributeType="String"/>
+        <attribute name="contentTypesId" optional="YES" attributeType="String"/>
+        <attribute name="downloadStatus" optional="YES" attributeType="String"/>
+        <attribute name="duration" optional="YES" attributeType="String"/>
+        <attribute name="episodeNumber" optional="YES" attributeType="String"/>
+        <attribute name="isAdminPlaylist" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="isParent" optional="YES" attributeType="String"/>
+        <attribute name="isUserPlaylist" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="movieStreamUniqueId" optional="YES" attributeType="String"/>
+        <attribute name="movieUniqueId" optional="YES" attributeType="String"/>
+        <attribute name="parentBanner" optional="YES" attributeType="String"/>
+        <attribute name="parentName" optional="YES" attributeType="String"/>
+        <attribute name="parentPoster" optional="YES" attributeType="String"/>
+        <attribute name="parentStory" optional="YES" attributeType="String"/>
+        <attribute name="parentUuid" optional="YES" attributeType="String"/>
+        <attribute name="permalink" optional="YES" attributeType="String"/>
+        <attribute name="seasonName" optional="YES" attributeType="String"/>
+        <attribute name="seasonNumber" optional="YES" attributeType="String"/>
+        <attribute name="seasonPoster" optional="YES" attributeType="String"/>
+        <attribute name="uploadedUserType" optional="YES" attributeType="String"/>
+        <attribute name="userId" optional="YES" attributeType="String"/>
+    </entity>
+    <entity name="SubtitleDetailsEntity" representedClassName="SubtitleDetailsEntity" syncable="YES">
+        <attribute name="languageType" optional="YES" attributeType="String"/>
+        <attribute name="movieStreamUniqueId" optional="YES" attributeType="String"/>
+        <attribute name="parentUuid" optional="YES" attributeType="String"/>
+        <attribute name="subtitleLangCode" optional="YES" attributeType="String"/>
+        <attribute name="subtitleName" optional="YES" attributeType="String"/>
+        <attribute name="subtitleURL" optional="YES" attributeType="String"/>
+    </entity>
+    <entity name="VideoDetailsEntity" representedClassName="VideoDetailsEntity" syncable="YES">
+        <attribute name="bandwidth" optional="YES" attributeType="String"/>
+        <attribute name="duration" optional="YES" attributeType="String"/>
+        <attribute name="fileSize" optional="YES" attributeType="String"/>
+        <attribute name="licenseToken" optional="YES" attributeType="String"/>
+        <attribute name="movieStreamUniqueId" optional="YES" attributeType="String"/>
+        <attribute name="parentUuid" optional="YES" attributeType="String"/>
+        <attribute name="playedLength" optional="YES" attributeType="String"/>
+        <attribute name="userId" optional="YES" attributeType="String"/>
+        <attribute name="videoType" optional="YES" attributeType="String"/>
+        <attribute name="videoURL" optional="YES" attributeType="String"/>
+    </entity>
+</model>

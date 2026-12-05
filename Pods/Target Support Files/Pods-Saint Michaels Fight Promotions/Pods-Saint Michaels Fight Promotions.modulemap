@@ -1,0 +1,6 @@
+framework module Pods_Saint_Michaels_Fight_Promotions {
+  umbrella header "Pods-Saint Michaels Fight Promotions-umbrella.h"
+
+  export *
+  module * { export * }
+}

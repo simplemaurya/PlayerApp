@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="12121" systemVersion="16G29" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="12089"/>
+        <capability name="Constraints to layout margins" minToolsVersion="6.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="RobotoCondensed-Bold.ttf">
+            <string>RobotoCondensed-Bold</string>
+        </array>
+    </customFonts>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="PPVCell" rowHeight="43" id="fQL-uu-db3" customClass="PPVCell" customModule="Aatto" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="257" height="43"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="fQL-uu-db3" id="s5K-st-48A">
+                <rect key="frame" x="0.0" y="0.0" width="257" height="42.5"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qE0-Hl-lV8">
+                        <rect key="frame" x="0.0" y="0.0" width="257" height="43"/>
+                        <subviews>
+                            <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="uLT-By-eHR">
+                                <rect key="frame" x="5" y="13" width="20" height="20"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="20" id="mL9-cu-ZFS"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Arrow complete session" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5Cq-ph-tkN">
+                                <rect key="frame" x="28" y="14" width="135" height="17"/>
+                                <fontDescription key="fontDescription" name="RobotoCondensed-Bold" family="Roboto Condensed" pointSize="14"/>
+                                <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="v9q-Yv-KK9">
+                                <rect key="frame" x="0.0" y="43" width="257" height="1"/>
+                                <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
+                            </view>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="$ 07.00" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Mjz-xr-JsS">
+                                <rect key="frame" x="206" y="14" width="43" height="17"/>
+                                <fontDescription key="fontDescription" name="RobotoCondensed-Bold" family="Roboto Condensed" pointSize="14"/>
+                                <color key="textColor" red="1" green="0.093438191658279601" blue="0.23597498180033616" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="43" id="1Rw-J6-ozM"/>
+                            <constraint firstItem="uLT-By-eHR" firstAttribute="top" secondItem="qE0-Hl-lV8" secondAttribute="top" constant="13" id="4f7-mv-Uqo"/>
+                            <constraint firstItem="5Cq-ph-tkN" firstAttribute="centerY" secondItem="uLT-By-eHR" secondAttribute="centerY" id="AaR-Bo-rCb"/>
+                            <constraint firstAttribute="bottom" secondItem="v9q-Yv-KK9" secondAttribute="bottom" constant="-1" id="K9b-zK-5Hc"/>
+                            <constraint firstItem="Mjz-xr-JsS" firstAttribute="trailing" secondItem="qE0-Hl-lV8" secondAttribute="trailingMargin" id="Q0c-fM-vrP"/>
+                            <constraint firstItem="uLT-By-eHR" firstAttribute="leading" secondItem="qE0-Hl-lV8" secondAttribute="leading" constant="5" id="ZnB-S1-OW2"/>
+                            <constraint firstItem="v9q-Yv-KK9" firstAttribute="leading" secondItem="qE0-Hl-lV8" secondAttribute="leading" id="gly-X4-qPQ"/>
+                            <constraint firstAttribute="trailing" secondItem="v9q-Yv-KK9" secondAttribute="trailing" id="loE-Jp-u8f"/>
+                            <constraint firstItem="5Cq-ph-tkN" firstAttribute="leading" secondItem="uLT-By-eHR" secondAttribute="trailing" constant="3" id="qif-Ky-y2c"/>
+                            <constraint firstItem="Mjz-xr-JsS" firstAttribute="baseline" secondItem="5Cq-ph-tkN" secondAttribute="baseline" id="ti8-XR-qOn"/>
+                            <constraint firstItem="v9q-Yv-KK9" firstAttribute="top" secondItem="qE0-Hl-lV8" secondAttribute="top" constant="43" id="wA4-TX-KTp"/>
+                            <constraint firstItem="v9q-Yv-KK9" firstAttribute="top" secondItem="uLT-By-eHR" secondAttribute="bottom" constant="10" id="x8w-5q-KZA"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                <constraints>
+                    <constraint firstItem="qE0-Hl-lV8" firstAttribute="top" secondItem="s5K-st-48A" secondAttribute="top" id="bpi-s2-177"/>
+                    <constraint firstAttribute="trailing" secondItem="qE0-Hl-lV8" secondAttribute="trailing" id="gwS-Vf-INl"/>
+                    <constraint firstItem="qE0-Hl-lV8" firstAttribute="leading" secondItem="s5K-st-48A" secondAttribute="leading" id="h9A-Dy-cox"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+            <connections>
+                <outlet property="PvvPrice" destination="Mjz-xr-JsS" id="QpP-nm-CFn"/>
+                <outlet property="menuIcon" destination="uLT-By-eHR" id="wmt-WV-Nxv"/>
+                <outlet property="menuLable" destination="5Cq-ph-tkN" id="lrx-kl-v9d"/>
+                <outlet property="myView" destination="v9q-Yv-KK9" id="tAk-EE-t0N"/>
+            </connections>
+            <point key="canvasLocation" x="75.5" y="-109.5"/>
+        </tableViewCell>
+    </objects>
+</document>

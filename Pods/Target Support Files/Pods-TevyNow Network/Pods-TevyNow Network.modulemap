@@ -1,0 +1,6 @@
+framework module Pods_TevyNow_Network {
+  umbrella header "Pods-TevyNow Network-umbrella.h"
+
+  export *
+  module * { export * }
+}

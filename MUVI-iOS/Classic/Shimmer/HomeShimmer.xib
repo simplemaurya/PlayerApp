@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="18122" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_5" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="18093"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="HomeShimmer" customModule="MuviOnyx" customModuleProvider="target">
+            <connections>
+                <outlet property="mainView" destination="iN0-l3-epB" id="1eb-us-P5J"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="GSj-GP-BSu">
+                    <rect key="frame" x="0.0" y="44" width="414" height="277.66666666666669"/>
+                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9jP-p5-aZt">
+                    <rect key="frame" x="10" y="333.66666666666669" width="394" height="225.00000000000006"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Kar-Qv-Ov3" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="0.0" width="189" height="20"/>
+                            <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="20" id="fXU-6r-zvs"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Uyi-fz-8lR">
+                            <rect key="frame" x="0.0" y="30" width="374" height="200"/>
+                            <subviews>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Tmd-NK-hHr" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="0.0" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="Tmd-NK-hHr" secondAttribute="height" multiplier="14:20" id="NDH-kk-Ide"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="UER-dz-GwC" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="150" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="UER-dz-GwC" secondAttribute="height" multiplier="14:20" id="bT7-RF-0bk"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Qig-TS-dqu" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="300" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="Qig-TS-dqu" secondAttribute="height" multiplier="14:20" id="Odv-gX-MMS"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-Lz-f6V" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="450" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="Lb1-Lz-f6V" secondAttribute="height" multiplier="14:20" id="K5E-NK-fep"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hb5-yJ-ctd" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="600" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="hb5-yJ-ctd" secondAttribute="height" multiplier="14:20" id="70N-7e-jni"/>
+                                    </constraints>
+                                </view>
+                            </subviews>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstItem="UER-dz-GwC" firstAttribute="top" secondItem="Uyi-fz-8lR" secondAttribute="top" id="3Ut-Bd-xtt"/>
+                                <constraint firstItem="Lb1-Lz-f6V" firstAttribute="top" secondItem="Uyi-fz-8lR" secondAttribute="top" id="5xp-i1-FhG"/>
+                                <constraint firstItem="Tmd-NK-hHr" firstAttribute="leading" secondItem="Uyi-fz-8lR" secondAttribute="leading" id="A8N-Mh-KYz"/>
+                                <constraint firstItem="Tmd-NK-hHr" firstAttribute="bottom" secondItem="hb5-yJ-ctd" secondAttribute="bottom" id="Hyo-fQ-WHv"/>
+                                <constraint firstAttribute="height" constant="200" id="ICf-ls-bDk"/>
+                                <constraint firstItem="Tmd-NK-hHr" firstAttribute="top" secondItem="hb5-yJ-ctd" secondAttribute="top" id="Mag-Uz-hyr"/>
+                                <constraint firstItem="Tmd-NK-hHr" firstAttribute="bottom" secondItem="Lb1-Lz-f6V" secondAttribute="bottom" id="N1p-MM-tpN"/>
+                                <constraint firstItem="Tmd-NK-hHr" firstAttribute="top" secondItem="UER-dz-GwC" secondAttribute="top" id="Sdn-Vs-Qda"/>
+                                <constraint firstItem="Tmd-NK-hHr" firstAttribute="bottom" secondItem="Qig-TS-dqu" secondAttribute="bottom" id="TJI-XC-rwD"/>
+                                <constraint firstItem="Tmd-NK-hHr" firstAttribute="top" secondItem="Qig-TS-dqu" secondAttribute="top" id="bDv-9l-fa2"/>
+                                <constraint firstItem="Tmd-NK-hHr" firstAttribute="top" secondItem="Lb1-Lz-f6V" secondAttribute="top" id="bon-tC-Loh"/>
+                                <constraint firstItem="UER-dz-GwC" firstAttribute="leading" secondItem="Tmd-NK-hHr" secondAttribute="trailing" constant="10" id="d4g-C2-7zJ"/>
+                                <constraint firstItem="Tmd-NK-hHr" firstAttribute="bottom" secondItem="UER-dz-GwC" secondAttribute="bottom" id="d8w-xs-r7f"/>
+                                <constraint firstItem="hb5-yJ-ctd" firstAttribute="leading" secondItem="Lb1-Lz-f6V" secondAttribute="trailing" constant="10" id="ibr-YD-HaY"/>
+                                <constraint firstAttribute="bottom" secondItem="Tmd-NK-hHr" secondAttribute="bottom" id="rWb-YB-p8f"/>
+                                <constraint firstItem="Lb1-Lz-f6V" firstAttribute="leading" secondItem="Qig-TS-dqu" secondAttribute="trailing" constant="10" id="rt2-S5-21F"/>
+                                <constraint firstItem="Qig-TS-dqu" firstAttribute="top" secondItem="Uyi-fz-8lR" secondAttribute="top" id="tNE-nX-Jsl"/>
+                                <constraint firstItem="hb5-yJ-ctd" firstAttribute="top" secondItem="Uyi-fz-8lR" secondAttribute="top" id="u45-6o-Cau"/>
+                                <constraint firstItem="Qig-TS-dqu" firstAttribute="leading" secondItem="UER-dz-GwC" secondAttribute="trailing" constant="10" id="w2N-ay-0YM"/>
+                                <constraint firstItem="Tmd-NK-hHr" firstAttribute="top" secondItem="Uyi-fz-8lR" secondAttribute="top" id="wdK-sI-z56"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="225" id="7a8-cS-d3Q"/>
+                        <constraint firstItem="Uyi-fz-8lR" firstAttribute="top" secondItem="Kar-Qv-Ov3" secondAttribute="bottom" constant="10" id="930-dj-3r4"/>
+                        <constraint firstItem="Uyi-fz-8lR" firstAttribute="leading" secondItem="9jP-p5-aZt" secondAttribute="leading" id="GND-Oj-Z6Y"/>
+                        <constraint firstItem="Uyi-fz-8lR" firstAttribute="width" secondItem="9jP-p5-aZt" secondAttribute="width" multiplier="0.949239" id="fle-Iq-z07"/>
+                        <constraint firstItem="Kar-Qv-Ov3" firstAttribute="leading" secondItem="9jP-p5-aZt" secondAttribute="leading" id="ovb-Qr-7l4"/>
+                        <constraint firstItem="Kar-Qv-Ov3" firstAttribute="width" secondItem="9jP-p5-aZt" secondAttribute="width" multiplier="0.48" id="saE-ZY-axK"/>
+                        <constraint firstItem="Kar-Qv-Ov3" firstAttribute="top" secondItem="9jP-p5-aZt" secondAttribute="top" id="xQT-rj-GgQ"/>
+                        <constraint firstItem="Uyi-fz-8lR" firstAttribute="leading" secondItem="9jP-p5-aZt" secondAttribute="leading" id="z1v-37-3sX"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="mHv-mX-SRK">
+                    <rect key="frame" x="10" y="813.66666666666663" width="394" height="224.99999999999989"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="259-lL-WjF" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="0.0" width="197" height="20"/>
+                            <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="20" id="Au9-74-BzT"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="O49-Qo-fFY">
+                            <rect key="frame" x="0.0" y="30" width="374" height="200"/>
+                            <subviews>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="uzv-ai-01g" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="0.0" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="uzv-ai-01g" secondAttribute="height" multiplier="14:20" id="gT6-qW-ByF"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="eP2-oF-cm9" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="150" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="eP2-oF-cm9" secondAttribute="height" multiplier="14:20" id="X75-Kb-vZy"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lOs-oh-DVz" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="300" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="lOs-oh-DVz" secondAttribute="height" multiplier="14:20" id="Hri-xL-bad"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="z1h-tP-bEh" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="450" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="z1h-tP-bEh" secondAttribute="height" multiplier="14:20" id="goq-Is-3zA"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="V7s-f8-b8w" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="600" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="V7s-f8-b8w" secondAttribute="height" multiplier="14:20" id="jQE-Q1-2j7"/>
+                                    </constraints>
+                                </view>
+                            </subviews>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstItem="V7s-f8-b8w" firstAttribute="top" secondItem="O49-Qo-fFY" secondAttribute="top" id="A39-4d-sQe"/>
+                                <constraint firstItem="eP2-oF-cm9" firstAttribute="leading" secondItem="uzv-ai-01g" secondAttribute="trailing" constant="10" id="Dce-t0-G1F"/>
+                                <constraint firstItem="uzv-ai-01g" firstAttribute="top" secondItem="lOs-oh-DVz" secondAttribute="top" id="EpH-UY-Otr"/>
+                                <constraint firstItem="uzv-ai-01g" firstAttribute="bottom" secondItem="lOs-oh-DVz" secondAttribute="bottom" id="GMS-9Q-sg0"/>
+                                <constraint firstItem="uzv-ai-01g" firstAttribute="leading" secondItem="O49-Qo-fFY" secondAttribute="leading" id="GP7-gw-OMR"/>
+                                <constraint firstItem="lOs-oh-DVz" firstAttribute="top" secondItem="O49-Qo-fFY" secondAttribute="top" id="MZn-pB-xPc"/>
+                                <constraint firstItem="z1h-tP-bEh" firstAttribute="top" secondItem="O49-Qo-fFY" secondAttribute="top" id="U5V-JH-BXV"/>
+                                <constraint firstItem="uzv-ai-01g" firstAttribute="top" secondItem="z1h-tP-bEh" secondAttribute="top" id="XAd-Rd-DSi"/>
+                                <constraint firstItem="uzv-ai-01g" firstAttribute="top" secondItem="O49-Qo-fFY" secondAttribute="top" id="blF-iW-NlJ"/>
+                                <constraint firstItem="uzv-ai-01g" firstAttribute="top" secondItem="V7s-f8-b8w" secondAttribute="top" id="cWW-RI-fzX"/>
+                                <constraint firstItem="eP2-oF-cm9" firstAttribute="top" secondItem="O49-Qo-fFY" secondAttribute="top" id="dus-it-Iad"/>
+                                <constraint firstItem="V7s-f8-b8w" firstAttribute="leading" secondItem="z1h-tP-bEh" secondAttribute="trailing" constant="10" id="fJv-BP-mve"/>
+                                <constraint firstAttribute="bottom" secondItem="uzv-ai-01g" secondAttribute="bottom" id="g3r-w5-U1H"/>
+                                <constraint firstItem="uzv-ai-01g" firstAttribute="top" secondItem="eP2-oF-cm9" secondAttribute="top" id="iqV-xl-0ED"/>
+                                <constraint firstItem="uzv-ai-01g" firstAttribute="bottom" secondItem="z1h-tP-bEh" secondAttribute="bottom" id="jIy-Fp-ZeH"/>
+                                <constraint firstItem="uzv-ai-01g" firstAttribute="bottom" secondItem="V7s-f8-b8w" secondAttribute="bottom" id="kr6-cf-Lkn"/>
+                                <constraint firstItem="lOs-oh-DVz" firstAttribute="leading" secondItem="eP2-oF-cm9" secondAttribute="trailing" constant="10" id="oXd-XS-LJH"/>
+                                <constraint firstItem="uzv-ai-01g" firstAttribute="bottom" secondItem="eP2-oF-cm9" secondAttribute="bottom" id="pG1-zV-Kch"/>
+                                <constraint firstAttribute="height" constant="200" id="qWA-Rs-OyZ"/>
+                                <constraint firstItem="z1h-tP-bEh" firstAttribute="leading" secondItem="lOs-oh-DVz" secondAttribute="trailing" constant="10" id="yPg-3E-azP"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="O49-Qo-fFY" firstAttribute="leading" secondItem="mHv-mX-SRK" secondAttribute="leading" id="Clh-1c-R42"/>
+                        <constraint firstItem="259-lL-WjF" firstAttribute="leading" secondItem="mHv-mX-SRK" secondAttribute="leading" id="DAM-UA-a7f"/>
+                        <constraint firstAttribute="height" constant="225" id="EsK-nP-iod"/>
+                        <constraint firstItem="O49-Qo-fFY" firstAttribute="leading" secondItem="mHv-mX-SRK" secondAttribute="leading" id="K9Z-oc-iIV"/>
+                        <constraint firstItem="O49-Qo-fFY" firstAttribute="width" secondItem="mHv-mX-SRK" secondAttribute="width" multiplier="0.949239" id="KHX-N4-Xft"/>
+                        <constraint firstItem="259-lL-WjF" firstAttribute="width" secondItem="mHv-mX-SRK" secondAttribute="width" multiplier="0.5" id="mRN-ka-e8g"/>
+                        <constraint firstItem="O49-Qo-fFY" firstAttribute="top" secondItem="259-lL-WjF" secondAttribute="bottom" constant="10" id="n5M-fQ-wBk"/>
+                        <constraint firstItem="259-lL-WjF" firstAttribute="top" secondItem="mHv-mX-SRK" secondAttribute="top" id="w1E-7f-7DK"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="mwv-P1-ArR">
+                    <rect key="frame" x="10" y="573.66666666666663" width="394" height="225"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="j9p-vz-Uu4" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="0.0" width="189" height="20"/>
+                            <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="20" id="4Qp-XO-DWh"/>
+                            </constraints>
+                        </view>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="npu-Wj-yf0">
+                            <rect key="frame" x="0.0" y="30" width="374" height="200"/>
+                            <subviews>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="9De-Ya-rqe" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="0.0" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="9De-Ya-rqe" secondAttribute="height" multiplier="14:20" id="szF-Uk-bVx"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="G0s-XO-vMK" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="150" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="G0s-XO-vMK" secondAttribute="height" multiplier="14:20" id="bh8-vB-Flr"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="6hX-je-Zd2" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="300" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="6hX-je-Zd2" secondAttribute="height" multiplier="14:20" id="U4A-Er-CML"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="nan-4O-1qN" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="450" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="nan-4O-1qN" secondAttribute="height" multiplier="14:20" id="gjh-8e-OHW"/>
+                                    </constraints>
+                                </view>
+                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CBL-Uy-lq0" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                                    <rect key="frame" x="600" y="0.0" width="140" height="200"/>
+                                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" secondItem="CBL-Uy-lq0" secondAttribute="height" multiplier="14:20" id="saC-95-Qto"/>
+                                    </constraints>
+                                </view>
+                            </subviews>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstItem="6hX-je-Zd2" firstAttribute="leading" secondItem="G0s-XO-vMK" secondAttribute="trailing" constant="10" id="0cf-9h-qxG"/>
+                                <constraint firstItem="9De-Ya-rqe" firstAttribute="bottom" secondItem="6hX-je-Zd2" secondAttribute="bottom" id="1lP-DA-c80"/>
+                                <constraint firstItem="9De-Ya-rqe" firstAttribute="top" secondItem="G0s-XO-vMK" secondAttribute="top" id="5E7-8v-hqN"/>
+                                <constraint firstItem="9De-Ya-rqe" firstAttribute="leading" secondItem="npu-Wj-yf0" secondAttribute="leading" id="8lx-sA-Zuc"/>
+                                <constraint firstItem="9De-Ya-rqe" firstAttribute="top" secondItem="npu-Wj-yf0" secondAttribute="top" id="Awi-3P-XBp"/>
+                                <constraint firstItem="nan-4O-1qN" firstAttribute="leading" secondItem="6hX-je-Zd2" secondAttribute="trailing" constant="10" id="BO7-3v-v4a"/>
+                                <constraint firstItem="CBL-Uy-lq0" firstAttribute="top" secondItem="npu-Wj-yf0" secondAttribute="top" id="Lnk-V8-dG4"/>
+                                <constraint firstItem="G0s-XO-vMK" firstAttribute="leading" secondItem="9De-Ya-rqe" secondAttribute="trailing" constant="10" id="MOG-W5-TCd"/>
+                                <constraint firstItem="9De-Ya-rqe" firstAttribute="bottom" secondItem="G0s-XO-vMK" secondAttribute="bottom" id="N0o-Vb-fpv"/>
+                                <constraint firstItem="6hX-je-Zd2" firstAttribute="top" secondItem="npu-Wj-yf0" secondAttribute="top" id="QU4-YZ-PdO"/>
+                                <constraint firstItem="9De-Ya-rqe" firstAttribute="top" secondItem="6hX-je-Zd2" secondAttribute="top" id="aC4-iW-4BZ"/>
+                                <constraint firstAttribute="bottom" secondItem="9De-Ya-rqe" secondAttribute="bottom" id="asn-Ny-IUb"/>
+                                <constraint firstItem="G0s-XO-vMK" firstAttribute="top" secondItem="npu-Wj-yf0" secondAttribute="top" id="g42-lC-ILT"/>
+                                <constraint firstItem="9De-Ya-rqe" firstAttribute="top" secondItem="nan-4O-1qN" secondAttribute="top" id="hnU-hp-A7T"/>
+                                <constraint firstItem="9De-Ya-rqe" firstAttribute="bottom" secondItem="CBL-Uy-lq0" secondAttribute="bottom" id="ndz-61-CMu"/>
+                                <constraint firstItem="9De-Ya-rqe" firstAttribute="bottom" secondItem="nan-4O-1qN" secondAttribute="bottom" id="o7D-aM-dwJ"/>
+                                <constraint firstItem="CBL-Uy-lq0" firstAttribute="leading" secondItem="nan-4O-1qN" secondAttribute="trailing" constant="10" id="r7L-rl-Nvi"/>
+                                <constraint firstAttribute="height" constant="200" id="rqK-q2-plx"/>
+                                <constraint firstItem="nan-4O-1qN" firstAttribute="top" secondItem="npu-Wj-yf0" secondAttribute="top" id="vTy-ki-SXT"/>
+                                <constraint firstItem="9De-Ya-rqe" firstAttribute="top" secondItem="CBL-Uy-lq0" secondAttribute="top" id="zWp-IT-VXX"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstItem="j9p-vz-Uu4" firstAttribute="top" secondItem="mwv-P1-ArR" secondAttribute="top" id="2ay-cA-tFz"/>
+                        <constraint firstItem="npu-Wj-yf0" firstAttribute="width" secondItem="mwv-P1-ArR" secondAttribute="width" multiplier="0.949239" id="7JM-ma-Fae"/>
+                        <constraint firstItem="npu-Wj-yf0" firstAttribute="leading" secondItem="mwv-P1-ArR" secondAttribute="leading" id="ADe-Ea-XjD"/>
+                        <constraint firstAttribute="height" constant="225" id="Alf-Zr-Fr0"/>
+                        <constraint firstItem="npu-Wj-yf0" firstAttribute="top" secondItem="j9p-vz-Uu4" secondAttribute="bottom" constant="10" id="Iik-Hf-zxz"/>
+                        <constraint firstItem="npu-Wj-yf0" firstAttribute="leading" secondItem="mwv-P1-ArR" secondAttribute="leading" id="csP-Ru-e1D"/>
+                        <constraint firstItem="j9p-vz-Uu4" firstAttribute="leading" secondItem="mwv-P1-ArR" secondAttribute="leading" id="kZ1-aN-ftu"/>
+                        <constraint firstItem="j9p-vz-Uu4" firstAttribute="width" secondItem="mwv-P1-ArR" secondAttribute="width" multiplier="0.48" id="o5U-Ja-lu3"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="mwv-P1-ArR" firstAttribute="top" secondItem="9jP-p5-aZt" secondAttribute="bottom" constant="15" id="Hcc-hi-t6g"/>
+                <constraint firstItem="mHv-mX-SRK" firstAttribute="top" secondItem="mwv-P1-ArR" secondAttribute="bottom" constant="15" id="RC1-it-Bn5"/>
+                <constraint firstItem="GSj-GP-BSu" firstAttribute="height" secondItem="iN0-l3-epB" secondAttribute="height" multiplier="0.31" id="RUd-2v-qO5"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="mwv-P1-ArR" secondAttribute="trailing" constant="10" id="TN8-fS-cQ4"/>
+                <constraint firstItem="GSj-GP-BSu" firstAttribute="centerX" secondItem="iN0-l3-epB" secondAttribute="centerX" id="bTu-6F-GCn"/>
+                <constraint firstItem="9jP-p5-aZt" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="10" id="dpe-oi-18y"/>
+                <constraint firstItem="mHv-mX-SRK" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="10" id="eLN-ci-ADW"/>
+                <constraint firstItem="mwv-P1-ArR" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="10" id="fUH-fk-tS8"/>
+                <constraint firstItem="GSj-GP-BSu" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="gxV-vX-mx3"/>
+                <constraint firstItem="9jP-p5-aZt" firstAttribute="top" secondItem="GSj-GP-BSu" secondAttribute="bottom" constant="12" id="laq-8V-hZk"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="mHv-mX-SRK" secondAttribute="trailing" constant="10" id="r7X-g6-wdG"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="9jP-p5-aZt" secondAttribute="trailing" constant="10" id="t0I-CR-GlL"/>
+                <constraint firstItem="GSj-GP-BSu" firstAttribute="width" secondItem="iN0-l3-epB" secondAttribute="width" id="yMn-9V-8Ym"/>
+            </constraints>
+            <point key="canvasLocation" x="8.203125" y="153.73352855051243"/>
+        </view>
+    </objects>
+</document>

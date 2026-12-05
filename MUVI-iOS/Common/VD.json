@@ -1,0 +1,91 @@
+
+{
+    "code": 200,
+    "status": "Success",
+    "message": "Successful",
+    "data": {
+        "theme": {
+            "headercolor": "#0cb9f2",
+            "backgroundcolor": "#000000",
+            "texticoncolor": "#ffffff",
+            "descriptioncolor": "#999999",
+            "buttoncolor": "#0cb9f2"
+        },
+        "font": {
+            "fontid": "2",
+            "name": "\"Roboto\", sans-serif"
+        },
+        "apppages": [
+            {
+                "homepage": {
+                    "childelements": [
+                        {
+                            "widgetid": "header",
+                            "datasrc": [
+                                "BANNER_DATA"
+                            ]
+                        },
+                        {
+                            "widgetid": "banner",
+                            "datasrc": [
+                                "BANNER_DATA"
+                            ],
+                            "content": [
+                                {
+                                    "file_url": "https://d250n7duzgh7t2.cloudfront.net/9EpYPGo5qFEgTH0T2r7Hz8F0oJQ13rxz/3D28C83C85544F0D9517DD2E7C7EEDAA/il/00706B7F439647E0BB8452D01E229F57/New-Project_1555493458_1600x900-1612181310613.png",
+                                    "file_name": "",
+                                    "file_uuid": "defult"
+                                },
+                                {
+                                    "file_url": "https://dawkijsu20ml4.cloudfront.net/intranet/er/131770/1617776805_Banner_2.png",
+                                    "file_name": "",
+                                    "file_uuid": "defult",
+                                    "banner_video": ""
+                                },
+                                {
+                                    "file_url": "https://dawkijsu20ml4.cloudfront.net/intranet/er/131770/1617776807_1614610326_Banner-2.png",
+                                    "file_name": "",
+                                    "file_uuid": "defult",
+                                    "banner_video": ""
+                                }
+                            ]
+                        },
+                        {
+                            "widgetid": "feature_section"
+                        }
+                    ]
+                }
+            }
+        ],
+        "menu": {
+            "mainmenu": [
+                {
+                    "title": "Video",
+                    "categoryuuid": "e6ca3174cd74426da63431351915aee9",
+                    "setting": "",
+                    "id": "904525762"
+                },
+                {
+                    "title": "Songs",
+                    "categoryuuid": "66caaf4e0f1441ed8b336a0b5c14d7a3",
+                    "setting": "",
+                    "id": "1624431393137"
+                }
+            ],
+            "staticpage": [
+                {
+                    "iscustom": "",
+                    "title": "Static Page",
+                    "url": "",
+                    "id": "800012576"
+                },
+                {
+                    "iscustom": "",
+                    "title": "contacts",
+                    "url": "https://youtube.com",
+                    "id": "1626344801713"
+                }
+            ]
+        }
+    }
+}

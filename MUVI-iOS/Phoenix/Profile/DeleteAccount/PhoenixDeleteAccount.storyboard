@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <customFonts key="customFonts">
+        <array key="Roboto-Bold.ttf">
+            <string>Roboto-Bold</string>
+        </array>
+        <array key="Roboto-Regular.ttf">
+            <string>Roboto-Regular</string>
+        </array>
+    </customFonts>
+    <scenes>
+        <!--Phoenix Delete Account View Controller-->
+        <scene sceneID="E89-f2-f9N">
+            <objects>
+                <viewController storyboardIdentifier="PhoenixDeleteAccountViewController" useStoryboardIdentifierAsRestorationIdentifier="YES" id="jVP-h1-FzK" customClass="PhoenixDeleteAccountViewController" customModule="MuviOnyx" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="3Dm-xf-LTb">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="1" sectionFooterHeight="28" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="6Nn-gX-xLH">
+                                <rect key="frame" x="0.0" y="48" width="414" height="814"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="PhoenixDeleteAccountTableViewCell" rowHeight="287" id="UeI-TU-aP9" userLabel="MessageView" customClass="PhoenixDeleteAccountTableViewCell" customModule="MuviOnyx" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="414" height="287"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="UeI-TU-aP9" id="neO-QI-Noy">
+                                            <rect key="frame" x="0.0" y="0.0" width="414" height="287"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vWF-yu-hnz" userLabel="Alert View">
+                                                    <rect key="frame" x="25" y="15" width="364" height="50"/>
+                                                    <subviews>
+                                                        <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" alignment="center" spacing="17" translatesAutoresizingMaskIntoConstraints="NO" id="C5t-BI-Rgb">
+                                                            <rect key="frame" x="16" y="10" width="332" height="30"/>
+                                                            <subviews>
+                                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="delete_account_alert" translatesAutoresizingMaskIntoConstraints="NO" id="I81-AZ-ght">
+                                                                    <rect key="frame" x="0.0" y="5" width="18" height="20"/>
+                                                                    <constraints>
+                                                                        <constraint firstAttribute="width" constant="18" id="11A-aJ-yWK"/>
+                                                                    </constraints>
+                                                                </imageView>
+                                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Account Closure Is A Permanent Action" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontForContentSizeCategory="YES" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4b1-Em-6xm">
+                                                                    <rect key="frame" x="35" y="7.5" width="297" height="15.5"/>
+                                                                    <fontDescription key="fontDescription" name="Roboto-Bold" family="Roboto" pointSize="13"/>
+                                                                    <color key="textColor" red="0.45882352941176469" green="0.2196078431372549" blue="0.22745098039215686" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                                    <nil key="highlightedColor"/>
+                                                                    <variation key="heightClass=regular-widthClass=regular">
+                                                                        <fontDescription key="fontDescription" name="Roboto-Light" family="Roboto" pointSize="14"/>
+                                                                    </variation>
+                                                                </label>
+                                                            </subviews>
+                                                        </stackView>
+                                                    </subviews>
+                                                    <color key="backgroundColor" red="0.94901961089999998" green="0.84705877299999999" blue="0.85490196939999996" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                    <constraints>
+                                                        <constraint firstItem="C5t-BI-Rgb" firstAttribute="top" secondItem="vWF-yu-hnz" secondAttribute="top" constant="10" id="AMp-QR-VyG"/>
+                                                        <constraint firstItem="C5t-BI-Rgb" firstAttribute="centerY" secondItem="vWF-yu-hnz" secondAttribute="centerY" id="aVv-Jr-TDG"/>
+                                                        <constraint firstItem="C5t-BI-Rgb" firstAttribute="leading" secondItem="vWF-yu-hnz" secondAttribute="leading" constant="16" id="gve-kj-zlf"/>
+                                                        <constraint firstAttribute="trailing" secondItem="C5t-BI-Rgb" secondAttribute="trailing" constant="16" id="mHm-ei-Cdc"/>
+                                                        <constraint firstAttribute="height" constant="50" id="tiC-dd-e3z"/>
+                                                    </constraints>
+                                                    <userDefinedRuntimeAttributes>
+                                                        <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                            <integer key="value" value="4"/>
+                                                        </userDefinedRuntimeAttribute>
+                                                        <userDefinedRuntimeAttribute type="boolean" keyPath="layer.masksToBounds" value="YES"/>
+                                                    </userDefinedRuntimeAttributes>
+                                                </view>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="PLEASE READ THIS CAREFULLY:" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tDH-fN-259">
+                                                    <rect key="frame" x="25" y="86" width="364" height="19"/>
+                                                    <fontDescription key="fontDescription" name="Roboto-Bold" family="Roboto" pointSize="16"/>
+                                                    <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <nil key="highlightedColor"/>
+                                                    <variation key="heightClass=regular-widthClass=regular">
+                                                        <fontDescription key="fontDescription" name="Roboto-Bold" family="Roboto" pointSize="18"/>
+                                                    </variation>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="o6f-Jt-oGH">
+                                                    <rect key="frame" x="25" y="127" width="364" height="61"/>
+                                                    <string key="text">You are about to submit a request for us to permanently close your account and delete your data. Once your account is closed all of the services accessed through your account will no longer be available to you, across all platforms globally.</string>
+                                                    <fontDescription key="fontDescription" name="Roboto-Regular" family="Roboto" pointSize="13"/>
+                                                    <color key="textColor" red="1" green="1" blue="1" alpha="0.60464498299319724" colorSpace="custom" customColorSpace="displayP3"/>
+                                                    <nil key="highlightedColor"/>
+                                                    <variation key="heightClass=regular-widthClass=regular">
+                                                        <fontDescription key="fontDescription" name="Roboto-Regular" family="Roboto" pointSize="15"/>
+                                                    </variation>
+                                                </label>
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Sh2-kV-MsW" userLabel="Confirmation View">
+                                                    <rect key="frame" x="25" y="209" width="364" height="59"/>
+                                                    <subviews>
+                                                        <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="empty_checkbox" translatesAutoresizingMaskIntoConstraints="NO" id="dsL-Bj-Lte">
+                                                            <rect key="frame" x="3" y="5" width="14" height="14"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" constant="14" id="Vvt-TX-SPp"/>
+                                                                <constraint firstAttribute="height" constant="14" id="vTf-bU-7Lo"/>
+                                                            </constraints>
+                                                        </imageView>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Rzf-m7-GrE">
+                                                            <rect key="frame" x="3" y="5" width="14" height="14"/>
+                                                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                            <connections>
+                                                                <action selector="Action_ManageCheckbox:" destination="jVP-h1-FzK" eventType="touchUpInside" id="afc-Rs-u8k"/>
+                                                            </connections>
+                                                        </button>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Yes, I want to permanently close my account and delete my data" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7Kx-hY-gQ1">
+                                                            <rect key="frame" x="29" y="3" width="335" height="33"/>
+                                                            <fontDescription key="fontDescription" name="Roboto-Regular" family="Roboto" pointSize="14"/>
+                                                            <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            <nil key="highlightedColor"/>
+                                                            <variation key="heightClass=regular-widthClass=regular">
+                                                                <fontDescription key="fontDescription" name="Roboto-Regular" family="Roboto" pointSize="16"/>
+                                                            </variation>
+                                                        </label>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="m6I-MG-rIM">
+                                                            <rect key="frame" x="3" y="5" width="361" height="30"/>
+                                                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                            <connections>
+                                                                <action selector="Action_ManageCheckbox:" destination="jVP-h1-FzK" eventType="touchUpInside" id="N9o-c0-8sB"/>
+                                                            </connections>
+                                                        </button>
+                                                    </subviews>
+                                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                    <constraints>
+                                                        <constraint firstItem="m6I-MG-rIM" firstAttribute="trailing" secondItem="7Kx-hY-gQ1" secondAttribute="trailing" id="AsR-M2-Q2P"/>
+                                                        <constraint firstItem="Rzf-m7-GrE" firstAttribute="bottom" secondItem="dsL-Bj-Lte" secondAttribute="bottom" id="DIV-AE-1Au"/>
+                                                        <constraint firstItem="Rzf-m7-GrE" firstAttribute="leading" secondItem="dsL-Bj-Lte" secondAttribute="leading" id="PJ1-pq-btq"/>
+                                                        <constraint firstItem="Rzf-m7-GrE" firstAttribute="top" secondItem="dsL-Bj-Lte" secondAttribute="top" id="S08-HB-Ntv"/>
+                                                        <constraint firstAttribute="bottom" secondItem="7Kx-hY-gQ1" secondAttribute="bottom" constant="23" id="YLk-ej-EqO"/>
+                                                        <constraint firstItem="Rzf-m7-GrE" firstAttribute="trailing" secondItem="dsL-Bj-Lte" secondAttribute="trailing" id="ZPC-3j-moj"/>
+                                                        <constraint firstAttribute="trailing" secondItem="7Kx-hY-gQ1" secondAttribute="trailing" id="ari-jv-Lr9"/>
+                                                        <constraint firstItem="m6I-MG-rIM" firstAttribute="top" secondItem="dsL-Bj-Lte" secondAttribute="top" id="kMr-s4-hT8"/>
+                                                        <constraint firstItem="dsL-Bj-Lte" firstAttribute="top" secondItem="Sh2-kV-MsW" secondAttribute="top" constant="5" id="nXp-aM-NjB"/>
+                                                        <constraint firstItem="7Kx-hY-gQ1" firstAttribute="leading" secondItem="dsL-Bj-Lte" secondAttribute="trailing" constant="12" id="qma-Hm-M7o"/>
+                                                        <constraint firstItem="m6I-MG-rIM" firstAttribute="leading" secondItem="dsL-Bj-Lte" secondAttribute="leading" id="tVe-Wv-LQE"/>
+                                                        <constraint firstItem="7Kx-hY-gQ1" firstAttribute="top" secondItem="Sh2-kV-MsW" secondAttribute="top" constant="3" id="vFE-Us-EsS"/>
+                                                        <constraint firstItem="dsL-Bj-Lte" firstAttribute="leading" secondItem="Sh2-kV-MsW" secondAttribute="leading" constant="3" id="wKB-2Q-pcC"/>
+                                                    </constraints>
+                                                </view>
+                                            </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <constraints>
+                                                <constraint firstItem="vWF-yu-hnz" firstAttribute="leading" secondItem="neO-QI-Noy" secondAttribute="leading" constant="25" id="0Bj-Qq-gci"/>
+                                                <constraint firstItem="Sh2-kV-MsW" firstAttribute="top" secondItem="o6f-Jt-oGH" secondAttribute="bottom" constant="21" id="Dtx-vF-iYJ"/>
+                                                <constraint firstItem="o6f-Jt-oGH" firstAttribute="leading" secondItem="vWF-yu-hnz" secondAttribute="leading" id="Htm-yn-K2A"/>
+                                                <constraint firstItem="tDH-fN-259" firstAttribute="leading" secondItem="vWF-yu-hnz" secondAttribute="leading" id="Kiy-zd-YDs"/>
+                                                <constraint firstItem="Sh2-kV-MsW" firstAttribute="trailing" secondItem="vWF-yu-hnz" secondAttribute="trailing" id="OAL-58-BW8"/>
+                                                <constraint firstItem="o6f-Jt-oGH" firstAttribute="top" secondItem="tDH-fN-259" secondAttribute="bottom" constant="22" id="Oo1-cf-unf"/>
+                                                <constraint firstAttribute="trailing" secondItem="vWF-yu-hnz" secondAttribute="trailing" constant="25" id="VXe-yv-jJK"/>
+                                                <constraint firstItem="tDH-fN-259" firstAttribute="top" secondItem="vWF-yu-hnz" secondAttribute="bottom" constant="21" id="dOl-51-KXi"/>
+                                                <constraint firstAttribute="bottom" secondItem="Sh2-kV-MsW" secondAttribute="bottom" constant="19" id="klK-v7-esf"/>
+                                                <constraint firstItem="tDH-fN-259" firstAttribute="trailing" secondItem="vWF-yu-hnz" secondAttribute="trailing" id="l47-tA-MqH"/>
+                                                <constraint firstItem="Sh2-kV-MsW" firstAttribute="leading" secondItem="vWF-yu-hnz" secondAttribute="leading" id="lR0-rg-RXx"/>
+                                                <constraint firstItem="o6f-Jt-oGH" firstAttribute="trailing" secondItem="vWF-yu-hnz" secondAttribute="trailing" id="pyh-VE-vie"/>
+                                                <constraint firstItem="vWF-yu-hnz" firstAttribute="top" secondItem="neO-QI-Noy" secondAttribute="top" constant="15" id="zuQ-nn-kgB"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <connections>
+                                            <outlet property="checkboxButton" destination="Rzf-m7-GrE" id="52e-EC-TSf"/>
+                                            <outlet property="checkboxSelectionImageView" destination="dsL-Bj-Lte" id="mad-xQ-BDy"/>
+                                            <outlet property="closureLabel" destination="4b1-Em-6xm" id="TAq-jx-ajb"/>
+                                            <outlet property="confirmationMsgLabel" destination="7Kx-hY-gQ1" id="xsk-iY-SCv"/>
+                                            <outlet property="message1Label" destination="o6f-Jt-oGH" id="9Bq-98-QBx"/>
+                                            <outlet property="titleLabel" destination="tDH-fN-259" id="r11-KB-pBM"/>
+                                        </connections>
+                                    </tableViewCell>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="PhoenixDeleteFooterViewCell" rowHeight="320" id="8hR-aS-UfW" userLabel="FooterView" customClass="PhoenixDeleteFooterViewCell" customModule="MuviOnyx" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="337" width="414" height="320"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="8hR-aS-UfW" id="pZT-sC-9Sl">
+                                            <rect key="frame" x="0.0" y="0.0" width="414" height="320"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillProportionally" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="iL6-nR-Eio">
+                                                    <rect key="frame" x="25" y="2" width="364" height="308"/>
+                                                    <subviews>
+                                                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="x2Z-6O-dSR">
+                                                            <rect key="frame" x="0.0" y="0.0" width="364" height="50"/>
+                                                            <color key="backgroundColor" red="0.047058823529411764" green="0.72549019607843135" blue="0.95294117647058818" alpha="1" colorSpace="calibratedRGB"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="height" constant="50" id="GQa-5d-DvO"/>
+                                                            </constraints>
+                                                            <fontDescription key="fontDescription" name="Roboto-Regular" family="Roboto" pointSize="16"/>
+                                                            <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                            <state key="normal" title="Close my account">
+                                                                <color key="titleColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                            </state>
+                                                            <connections>
+                                                                <action selector="Action_CloseAccount:" destination="jVP-h1-FzK" eventType="touchUpInside" id="CEu-7x-hCs"/>
+                                                            </connections>
+                                                        </button>
+                                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BZ8-6j-T7v">
+                                                            <rect key="frame" x="0.0" y="62" width="364" height="101"/>
+                                                            <string key="text">Please note account closure is a permanent action and once your account is closed it will no longer be available to you and cannot be restored. If you decide later that you want to stream on our platform us again or if you would like to use products and services that require an account, you will need to create a new account.</string>
+                                                            <fontDescription key="fontDescription" name="Roboto-Regular" family="Roboto" pointSize="13"/>
+                                                            <color key="textColor" red="1" green="1" blue="1" alpha="0.60464498300000002" colorSpace="custom" customColorSpace="displayP3"/>
+                                                            <nil key="highlightedColor"/>
+                                                            <variation key="heightClass=regular-widthClass=regular">
+                                                                <fontDescription key="fontDescription" name="Roboto-Regular" family="Roboto" pointSize="15"/>
+                                                            </variation>
+                                                        </label>
+                                                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="OGK-lc-Gy2">
+                                                            <rect key="frame" x="0.0" y="175" width="364" height="133"/>
+                                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        </view>
+                                                    </subviews>
+                                                </stackView>
+                                            </subviews>
+                                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                            <constraints>
+                                                <constraint firstItem="iL6-nR-Eio" firstAttribute="leading" secondItem="pZT-sC-9Sl" secondAttribute="leading" constant="25" id="MUG-gY-lNN"/>
+                                                <constraint firstAttribute="bottom" secondItem="iL6-nR-Eio" secondAttribute="bottom" constant="10" id="Qak-aY-Y16"/>
+                                                <constraint firstItem="iL6-nR-Eio" firstAttribute="top" secondItem="pZT-sC-9Sl" secondAttribute="top" constant="2" id="bit-NW-hde"/>
+                                                <constraint firstAttribute="trailing" secondItem="iL6-nR-Eio" secondAttribute="trailing" constant="25" id="pUz-aD-4yy"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <connections>
+                                            <outlet property="buttonStackView" destination="iL6-nR-Eio" id="3WY-Zl-i5Q"/>
+                                            <outlet property="closeAccountButton" destination="x2Z-6O-dSR" id="Xvc-k0-i2U"/>
+                                            <outlet property="message2Label" destination="BZ8-6j-T7v" id="Nqo-qw-jMG"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                                <sections/>
+                                <connections>
+                                    <outlet property="dataSource" destination="jVP-h1-FzK" id="ayt-h0-pWW"/>
+                                    <outlet property="delegate" destination="jVP-h1-FzK" id="iAl-ue-9Db"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="DII-oQ-cdW"/>
+                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="6Nn-gX-xLH" firstAttribute="trailing" secondItem="DII-oQ-cdW" secondAttribute="trailing" id="BpT-od-ukw"/>
+                            <constraint firstItem="6Nn-gX-xLH" firstAttribute="bottom" secondItem="DII-oQ-cdW" secondAttribute="bottom" id="bcK-CE-oLQ"/>
+                            <constraint firstItem="6Nn-gX-xLH" firstAttribute="leading" secondItem="DII-oQ-cdW" secondAttribute="leading" id="ikb-4c-min"/>
+                            <constraint firstItem="6Nn-gX-xLH" firstAttribute="top" secondItem="DII-oQ-cdW" secondAttribute="top" id="uRy-hh-4DE"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="deleteAccountTableView" destination="6Nn-gX-xLH" id="t7t-fu-gsC"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Nyu-lQ-dz6" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="621.73913043478262" y="54.910714285714285"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="delete_account_alert" width="20" height="20"/>
+        <image name="empty_checkbox" width="14" height="14"/>
+    </resources>
+</document>

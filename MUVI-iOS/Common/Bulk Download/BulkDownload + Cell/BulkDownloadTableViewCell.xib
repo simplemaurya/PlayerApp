@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" restorationIdentifier="BulkDownloadTableViewCell" selectionStyle="none" indentationWidth="10" reuseIdentifier="BulkDownloadTableViewCell" rowHeight="54" id="krR-2G-Sc0" customClass="BulkDownloadTableViewCell" customModule="AFG" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="514" height="54"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="krR-2G-Sc0" id="b0c-zW-ZRJ">
+                <rect key="frame" x="0.0" y="0.0" width="514" height="54"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Season-1" lineBreakMode="tailTruncation" numberOfLines="4" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="63s-na-6LU">
+                        <rect key="frame" x="10" y="5" width="454" height="44"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CrW-cC-ZnR" customClass="MuviDownloadButton" customModule="AFG" customModuleProvider="target">
+                        <rect key="frame" x="474" y="5" width="30" height="44"/>
+                        <subviews>
+                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gTd-84-KMC">
+                                <rect key="frame" x="0.0" y="43" width="30" height="1"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="1" id="6De-Ep-4iA"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="gTd-84-KMC" firstAttribute="leading" secondItem="CrW-cC-ZnR" secondAttribute="leading" id="0nG-6h-Cfh"/>
+                            <constraint firstAttribute="trailing" secondItem="gTd-84-KMC" secondAttribute="trailing" id="InA-LD-S0w"/>
+                            <constraint firstAttribute="width" constant="30" id="an5-dQ-cH2"/>
+                            <constraint firstAttribute="bottom" secondItem="gTd-84-KMC" secondAttribute="bottom" id="yE9-wz-1Dg"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="CrW-cC-ZnR" secondAttribute="bottom" constant="5" id="A9o-on-MUd"/>
+                    <constraint firstItem="63s-na-6LU" firstAttribute="top" secondItem="b0c-zW-ZRJ" secondAttribute="top" constant="5" id="Iv4-Qs-1ZC"/>
+                    <constraint firstItem="63s-na-6LU" firstAttribute="leading" secondItem="b0c-zW-ZRJ" secondAttribute="leading" constant="10" id="VFV-jM-QzU"/>
+                    <constraint firstItem="CrW-cC-ZnR" firstAttribute="leading" secondItem="63s-na-6LU" secondAttribute="trailing" constant="10" id="hK7-OU-Azi"/>
+                    <constraint firstAttribute="trailing" secondItem="CrW-cC-ZnR" secondAttribute="trailing" constant="10" id="o7q-TI-dC5"/>
+                    <constraint firstItem="CrW-cC-ZnR" firstAttribute="top" secondItem="b0c-zW-ZRJ" secondAttribute="top" constant="5" id="wSD-Kt-zvz"/>
+                    <constraint firstAttribute="bottom" secondItem="63s-na-6LU" secondAttribute="bottom" constant="5" id="yPZ-1E-pzN"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="4xC-pu-vMc"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="download" destination="CrW-cC-ZnR" id="LZB-bA-cri"/>
+                <outlet property="downloadLbl" destination="gTd-84-KMC" id="EqD-Y4-xYN"/>
+                <outlet property="seasonLbl" destination="63s-na-6LU" id="CVe-Nc-D8P"/>
+            </connections>
+            <point key="canvasLocation" x="77.862595419847324" y="23.239436619718312"/>
+        </tableViewCell>
+    </objects>
+</document>

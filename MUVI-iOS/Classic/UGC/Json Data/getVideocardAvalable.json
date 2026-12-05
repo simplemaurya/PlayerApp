@@ -1,0 +1,48 @@
+
+{
+    "is_watermark": {
+        "status": 0
+    },
+    "videoResolution": "480",
+    "videoDetails": [
+        {
+            "resolution": "BEST",
+            "url": "https:\/\/dgjpr8smyf82o.cloudfront.net\/88\/EncodedVideo\/uploads\/movie_stream\/full_movie\/7519\/Y292ZXJyLW9pbC1yaWctYXR0cmFjdGlvbi0xNTY3MjQ0OTU0ODM5Lm1wNA__.mp4?buffer_log_id=56811&Expires=1572408455&Signature=PDxXJrOpG7KkhL2LPC4RtEmh~ewZeiAG0T6FyrIl-TdbVH3URg2B1Lr5490miMoLNOp1JuDX9kPLFQZ5y8-AVPTvkUiGHULHWLIXMOkGSott6iKa1ZIZaQOq-p9FdtKi31gqXY9nvztgODcEgWV~lRDkxJrO2kkLdQkj2UmtbV7HNFVcbFbAhz29NO2sulWmR7Z7Wv3lF2hkyrOkfxHGXJz17bX382pJ1UyznIxuWBTB5iyJXE7Lc2xTy9Geqxu4j~gQ2W9JTEU0LQ~JAKR-aNhJMDgk1~tetmnNsAQ-Fa7KyJs1utTbaGI6n6RE6Z0iBnyClyWpg7DGAHgSqktAFw__&Key-Pair-Id=APKAJYIDWFG3D6CNOYVA"
+        },
+        {
+            "resolution": "1080",
+            "url": "https:\/\/dgjpr8smyf82o.cloudfront.net\/88\/EncodedVideo\/uploads\/movie_stream\/full_movie\/7519\/Y292ZXJyLW9pbC1yaWctYXR0cmFjdGlvbi0xNTY3MjQ0OTU0ODM5Lm1wNA___1080.mp4?buffer_log_id=56811&Expires=1572408455&Signature=mYOgdPlo6GNjVXgTCjUOinzzbOje-I0LtlFVlKzp6r6XhLLISv7WDjGtPE93hIJitLzvzGRQFTqNuDu004zo6nM55yk5hjQvDmpWZk78F-Tl6qLvnEE-oXf8eqAVbCud2547rDWdSkMkirW3yCElaWDSmfbums0mhpm7Bs00YJcKebdn83DxNXMJe3T-9UTeVi1zw3O8hQf3pMaPDLJwfOFbGsUtBBkSXcY-~kW50nsH0P7cN6Oxrl7k18HLfLI93eDSPqct1am0z8L9-fiWnynBuCzO-LET1anedEHmkrpV8IQaJI0D5Rvs41sXKIYS~1LT3HhxF6Ti36URxnQpOA__&Key-Pair-Id=APKAJYIDWFG3D6CNOYVA"
+        },
+        {
+            "resolution": "720",
+            "url": "https:\/\/dgjpr8smyf82o.cloudfront.net\/88\/EncodedVideo\/uploads\/movie_stream\/full_movie\/7519\/Y292ZXJyLW9pbC1yaWctYXR0cmFjdGlvbi0xNTY3MjQ0OTU0ODM5Lm1wNA___720.mp4?buffer_log_id=56811&Expires=1572408455&Signature=enDjBWNP3~wyg2Ep-PnwD0Li5iJbY5RSXc1YZU3NUmFQF1h~TWX22kGFVLHlZ0rWO9liGVL2TlHZkvz8qciJS-5584IdtQRiX74fVibvcf3S1jKUieNkST8iijwWp~MDe9HK8PeCym8JgUF8XcVL6wdAw~49mD~vqCXCsF8FGr3ekCVbk4kiCEgMQnmp0dvVrwm~yUIAAMm7YqTZxCVCpvcD1YAgOJl~KIyp7iCPOphr9x4HLyF~7nYO7b~9qEByqsZyS1k6bVI~MepHjWrIFMGdidxUd5mC2nKu-NOdS-ETjkJkOIWkDYGakutHzsPSFZCVQTkG5-8lrdISWo0jng__&Key-Pair-Id=APKAJYIDWFG3D6CNOYVA"
+        },
+        {
+            "resolution": "480",
+            "url": "https:\/\/dgjpr8smyf82o.cloudfront.net\/88\/EncodedVideo\/uploads\/movie_stream\/full_movie\/7519\/Y292ZXJyLW9pbC1yaWctYXR0cmFjdGlvbi0xNTY3MjQ0OTU0ODM5Lm1wNA___480.mp4?buffer_log_id=56811&Expires=1572408455&Signature=gYg6jHz-C9EK5t40EQ40UidkXkSaVRaLJKNWQA82C0tLDPtRqVosPsETnCc8Z~z~~AoLIB~X7YYJUjE8fNaNoaaXCEGBZGj28PF-W6x54bhYycGrXvoZ1TYkBgYV66tHiD7bGvJkNemTvSMr7ZBlmXksujtUZoUMTbsMZZWagfVV2mPe3jFOmx7nfI-veg5Uhab7TBovSkl2llPjVwRYdo9zDWSXBFBy550EbytDQFNdu0yYZTp8wqKLwidOsz0EhXByNA0F0czLIRwIWMXjbGlkRVqh~e4eMKNGPxM51jmJ41gA2YBSKWrdPr0ImrzEFXhxBjtI1LFQ9hxUvL7U9A__&Key-Pair-Id=APKAJYIDWFG3D6CNOYVA"
+        }
+    ],
+    "is_offline": 0,
+    "is_free": 0,
+    "purchase_status": 0,
+    "code": 200,
+    "status": "OK",
+    "msg": "Video Details",
+    "videoUrl": "https:\/\/dgjpr8smyf82o.cloudfront.net\/88\/EncodedVideo\/uploads\/movie_stream\/full_movie\/7519\/Y292ZXJyLW9pbC1yaWctYXR0cmFjdGlvbi0xNTY3MjQ0OTU0ODM5Lm1wNA___480.mp4?buffer_log_id=56811&Expires=1572408455&Signature=gYg6jHz-C9EK5t40EQ40UidkXkSaVRaLJKNWQA82C0tLDPtRqVosPsETnCc8Z~z~~AoLIB~X7YYJUjE8fNaNoaaXCEGBZGj28PF-W6x54bhYycGrXvoZ1TYkBgYV66tHiD7bGvJkNemTvSMr7ZBlmXksujtUZoUMTbsMZZWagfVV2mPe3jFOmx7nfI-veg5Uhab7TBovSkl2llPjVwRYdo9zDWSXBFBy550EbytDQFNdu0yYZTp8wqKLwidOsz0EhXByNA0F0czLIRwIWMXjbGlkRVqh~e4eMKNGPxM51jmJ41gA2YBSKWrdPr0ImrzEFXhxBjtI1LFQ9hxUvL7U9A__&Key-Pair-Id=APKAJYIDWFG3D6CNOYVA",
+    "hls_url": "",
+    "thirdparty_url": "",
+    "played_length": "",
+    "subTitle": [],
+    "streaming_restriction": 0,
+    "no_streaming_device": 0,
+    "subtitle_status": 1,
+    "user_subtitle_preference": {
+        "subtitle_lang_code": "",
+        "subtitle_name": "",
+        "display_subtitle_status": ""
+    },
+    "no_of_views": "1",
+    "download_status": 0,
+    "is_secondary_media": 0,
+    "has_video_card": 1
+}

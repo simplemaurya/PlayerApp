@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_5" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="VodMultiPartShimmer" customModule="MuviOnyx" customModuleProvider="target">
+            <connections>
+                <outlet property="collectionViews" destination="gkm-6L-e7r" id="92z-oP-phg"/>
+                <outlet property="mainvodMultiPart" destination="iN0-l3-epB" id="0mZ-FO-5Wl"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB">
+            <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="eNy-G7-oCz">
+                    <rect key="frame" x="0.0" y="44" width="414" height="218"/>
+                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="width" secondItem="eNy-G7-oCz" secondAttribute="height" multiplier="1.9" id="vrx-DP-wqk"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="zwF-gS-Tld" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                    <rect key="frame" x="5" y="277" width="195.33333333333334" height="18"/>
+                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="18" id="ItW-20-fgN"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="fm3-Lz-Vb5" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                    <rect key="frame" x="5" y="300" width="154" height="18"/>
+                    <color key="backgroundColor" white="0.33333333333333331" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="18" id="JzP-h1-sB0"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qOQ-mr-ybB" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                    <rect key="frame" x="5" y="332" width="404" height="18"/>
+                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="18" id="DeV-br-NUs"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="q86-B4-yJy" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                    <rect key="frame" x="5" y="355" width="404" height="18"/>
+                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="18" id="iLs-Q7-Jvi"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Ot0-nR-byz" customClass="CustomShimmer" customModule="MuviOnyx" customModuleProvider="target">
+                    <rect key="frame" x="5" y="378" width="234" height="18"/>
+                    <color key="backgroundColor" white="0.33333333329999998" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="18" id="OkR-Fh-p4N"/>
+                    </constraints>
+                </view>
+                <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="none" translatesAutoresizingMaskIntoConstraints="NO" id="gkm-6L-e7r">
+                    <rect key="frame" x="5" y="414" width="404" height="443"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                    <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="10" minimumInteritemSpacing="10" id="0Vy-5b-hU5">
+                        <size key="itemSize" width="128" height="128"/>
+                        <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                        <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                        <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                    </collectionViewFlowLayout>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="yOM-Gs-UiP"/>
+                        <outlet property="delegate" destination="-1" id="oWc-WA-UJo"/>
+                    </connections>
+                </collectionView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="Ot0-nR-byz" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="5" id="0Is-pD-GmM"/>
+                <constraint firstItem="q86-B4-yJy" firstAttribute="top" secondItem="qOQ-mr-ybB" secondAttribute="bottom" constant="5" id="3qS-j6-PSM"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="bottom" secondItem="gkm-6L-e7r" secondAttribute="bottom" constant="5" id="5bH-fH-8dA"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="qOQ-mr-ybB" secondAttribute="trailing" constant="5" id="GF5-w6-z2v"/>
+                <constraint firstItem="zwF-gS-Tld" firstAttribute="width" secondItem="iN0-l3-epB" secondAttribute="width" multiplier="0.471981" id="Mhz-jZ-WFT"/>
+                <constraint firstItem="fm3-Lz-Vb5" firstAttribute="width" secondItem="iN0-l3-epB" secondAttribute="width" multiplier="0.371981" id="Oi3-72-jir"/>
+                <constraint firstItem="zwF-gS-Tld" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="5" id="QnN-fI-Fzf"/>
+                <constraint firstItem="gkm-6L-e7r" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="5" id="UYv-Aa-xD0"/>
+                <constraint firstItem="Ot0-nR-byz" firstAttribute="width" secondItem="iN0-l3-epB" secondAttribute="width" multiplier="0.565217" id="Zaz-9v-PW6"/>
+                <constraint firstItem="qOQ-mr-ybB" firstAttribute="top" secondItem="fm3-Lz-Vb5" secondAttribute="bottom" constant="14" id="a0O-sY-gUl"/>
+                <constraint firstItem="q86-B4-yJy" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="5" id="cTb-Ss-WFp"/>
+                <constraint firstItem="zwF-gS-Tld" firstAttribute="top" secondItem="eNy-G7-oCz" secondAttribute="bottom" constant="15" id="h6u-4r-7Wl"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="q86-B4-yJy" secondAttribute="trailing" constant="5" id="hGg-Ul-xx9"/>
+                <constraint firstItem="fm3-Lz-Vb5" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="5" id="hbn-WS-Xle"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="gkm-6L-e7r" secondAttribute="trailing" constant="5" id="hnj-ZW-oVK"/>
+                <constraint firstItem="eNy-G7-oCz" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="lE2-l2-bHp"/>
+                <constraint firstItem="eNy-G7-oCz" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="rtq-1t-Q2S"/>
+                <constraint firstItem="Ot0-nR-byz" firstAttribute="top" secondItem="q86-B4-yJy" secondAttribute="bottom" constant="5" id="uKv-4o-7S0"/>
+                <constraint firstItem="qOQ-mr-ybB" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" constant="5" id="uTG-Zw-X0O"/>
+                <constraint firstItem="gkm-6L-e7r" firstAttribute="top" secondItem="Ot0-nR-byz" secondAttribute="bottom" constant="18" id="vel-5d-98D"/>
+                <constraint firstItem="fm3-Lz-Vb5" firstAttribute="top" secondItem="zwF-gS-Tld" secondAttribute="bottom" constant="5" id="yfu-5B-Tn2"/>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="eNy-G7-oCz" secondAttribute="trailing" id="zbU-JJ-hZN"/>
+            </constraints>
+            <point key="canvasLocation" x="8.6956521739130448" y="89.0625"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

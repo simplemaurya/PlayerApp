@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>556791334231-2qunts1klj6aecdlag357qbo9huv1h8k.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.556791334231-2qunts1klj6aecdlag357qbo9huv1h8k</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>556791334231-721hiprafpf9eb48q7hdnrhbo51cvfjm.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDhGjp312LZ76Xfxof73YaQm8mlkM3SU5o</string>
+	<key>GCM_SENDER_ID</key>
+	<string>556791334231</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.realese.thanthione</string>
+	<key>PROJECT_ID</key>
+	<string>thanthi-479f3</string>
+	<key>STORAGE_BUCKET</key>
+	<string>thanthi-479f3.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:556791334231:ios:5bef882ed9e70158542a12</string>
+</dict>
+</plist>

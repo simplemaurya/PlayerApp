@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="forgotPageFuncViewController" customModule="AppStoreCollectionViewLayout_Demo" customModuleProvider="target">
+            <connections>
+                <outlet property="backgroundIMage" destination="XAf-bb-DAM" id="lTb-4s-MIh"/>
+                <outlet property="backgroundImageGradient" destination="CRP-sa-Dh7" id="3fu-ts-swk"/>
+                <outlet property="emailTextField" destination="acz-CM-Xl1" id="VwL-9K-59K"/>
+                <outlet property="logoImage" destination="P3n-vE-k52" id="EnJ-2T-9Re"/>
+                <outlet property="submit" destination="eCM-Gn-NEr" id="353-o1-umz"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BackgroundImage" translatesAutoresizingMaskIntoConstraints="NO" id="XAf-bb-DAM">
+                    <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                </imageView>
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="CRP-sa-Dh7">
+                    <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                </imageView>
+                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="line" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="acz-CM-Xl1">
+                    <rect key="frame" x="16" y="256" width="343" height="50"/>
+                    <color key="backgroundColor" red="0.0" green="0.0" blue="0.0" alpha="0.20000000000000001" colorSpace="calibratedRGB"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="50" id="KSQ-pq-YMZ"/>
+                    </constraints>
+                    <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                    <textInputTraits key="textInputTraits"/>
+                    <connections>
+                        <action selector="touchUpinsideTextField:" destination="-1" eventType="editingDidBegin" id="SgT-Qx-6XA"/>
+                    </connections>
+                </textField>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eCM-Gn-NEr">
+                    <rect key="frame" x="16" y="351" width="343" height="45"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="45" id="jEp-ZA-AK0"/>
+                    </constraints>
+                    <state key="normal" title="Submit"/>
+                    <connections>
+                        <action selector="submitButtonFunc:" destination="-1" eventType="touchUpInside" id="s9W-gt-1zM"/>
+                    </connections>
+                </button>
+                <imageView hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="logoImage.png" translatesAutoresizingMaskIntoConstraints="NO" id="P3n-vE-k52">
+                    <rect key="frame" x="117.5" y="79" width="140" height="140"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="140" id="JJ9-Kd-CIt"/>
+                        <constraint firstAttribute="width" constant="140" id="oKC-CS-h5G"/>
+                    </constraints>
+                </imageView>
+            </subviews>
+            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <constraints>
+                <constraint firstItem="P3n-vE-k52" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="79" id="2kt-bk-xZj"/>
+                <constraint firstItem="acz-CM-Xl1" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="4NK-zf-cvC"/>
+                <constraint firstAttribute="trailing" secondItem="acz-CM-Xl1" secondAttribute="trailing" constant="16" id="7WU-4a-Lee"/>
+                <constraint firstItem="P3n-vE-k52" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="DBP-3r-ZyD"/>
+                <constraint firstItem="eCM-Gn-NEr" firstAttribute="top" secondItem="acz-CM-Xl1" secondAttribute="bottom" constant="45" id="EaO-RE-nxY"/>
+                <constraint firstAttribute="trailing" secondItem="XAf-bb-DAM" secondAttribute="trailing" id="Faq-NL-g4S"/>
+                <constraint firstAttribute="bottom" secondItem="CRP-sa-Dh7" secondAttribute="bottom" id="G7Z-YX-VJh"/>
+                <constraint firstItem="CRP-sa-Dh7" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="HxE-6S-Gj2"/>
+                <constraint firstItem="CRP-sa-Dh7" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="I14-LU-oHs"/>
+                <constraint firstItem="eCM-Gn-NEr" firstAttribute="trailing" secondItem="acz-CM-Xl1" secondAttribute="trailing" id="RGs-aA-Zde"/>
+                <constraint firstAttribute="trailing" secondItem="CRP-sa-Dh7" secondAttribute="trailing" id="gH5-5h-ewH"/>
+                <constraint firstItem="XAf-bb-DAM" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="h4p-DG-qC0"/>
+                <constraint firstAttribute="bottom" secondItem="XAf-bb-DAM" secondAttribute="bottom" id="hrJ-Vc-8i7"/>
+                <constraint firstItem="acz-CM-Xl1" firstAttribute="centerY" secondItem="i5M-Pr-FkT" secondAttribute="centerY" constant="-52.5" id="ldW-1h-v29"/>
+                <constraint firstItem="XAf-bb-DAM" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="moa-t1-kuL"/>
+                <constraint firstItem="acz-CM-Xl1" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" constant="16" id="nJG-nF-Phq"/>
+                <constraint firstItem="eCM-Gn-NEr" firstAttribute="leading" secondItem="acz-CM-Xl1" secondAttribute="leading" id="ujL-XC-IiF"/>
+            </constraints>
+            <point key="canvasLocation" x="34.5" y="69.5"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="BackgroundImage" width="1536" height="2048"/>
+        <image name="logoImage.png" width="1024" height="1024"/>
+    </resources>
+</document>

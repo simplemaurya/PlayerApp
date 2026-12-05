@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="12121" systemVersion="16G29" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="12089"/>
+        <capability name="Constraints to layout margins" minToolsVersion="6.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="91" id="ZFD-WR-kle" customClass="MyPlanCell" customModule="CMAX_TV" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="85"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="ZFD-WR-kle" id="LoB-Ld-SC6">
+                <rect key="frame" x="0.0" y="0.0" width="375" height="85"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CoV-iV-Dxr">
+                        <rect key="frame" x="6" y="9" width="361" height="66"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="k3v-fa-tTI">
+                                <rect key="frame" x="2" y="2" width="357" height="62"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Plan Name" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="VHy-v9-RQe">
+                                        <rect key="frame" x="8" y="8" width="340" height="18"/>
+                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Expiry Date" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JPo-8J-X8q">
+                                        <rect key="frame" x="8" y="33" width="340" height="19"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="19" id="HiJ-mE-k6Q"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                <constraints>
+                                    <constraint firstItem="VHy-v9-RQe" firstAttribute="centerX" secondItem="k3v-fa-tTI" secondAttribute="centerX" id="5Wh-8f-6l5"/>
+                                    <constraint firstItem="VHy-v9-RQe" firstAttribute="leading" secondItem="k3v-fa-tTI" secondAttribute="leadingMargin" id="Aiq-Bv-EcV"/>
+                                    <constraint firstItem="VHy-v9-RQe" firstAttribute="top" secondItem="k3v-fa-tTI" secondAttribute="topMargin" id="ZCO-zw-wIM"/>
+                                    <constraint firstItem="JPo-8J-X8q" firstAttribute="trailing" secondItem="VHy-v9-RQe" secondAttribute="trailing" id="i5N-Vn-m31"/>
+                                    <constraint firstItem="JPo-8J-X8q" firstAttribute="leading" secondItem="VHy-v9-RQe" secondAttribute="leading" id="s4s-xX-eTo"/>
+                                    <constraint firstItem="JPo-8J-X8q" firstAttribute="top" secondItem="VHy-v9-RQe" secondAttribute="bottom" constant="7" id="xVP-pM-aiz"/>
+                                </constraints>
+                            </view>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="1" colorSpace="calibratedWhite"/>
+                        <constraints>
+                            <constraint firstItem="k3v-fa-tTI" firstAttribute="top" secondItem="CoV-iV-Dxr" secondAttribute="top" constant="2" id="Imu-hn-Jw6"/>
+                            <constraint firstItem="k3v-fa-tTI" firstAttribute="centerX" secondItem="CoV-iV-Dxr" secondAttribute="centerX" id="Oab-GJ-Fxo"/>
+                            <constraint firstItem="k3v-fa-tTI" firstAttribute="leading" secondItem="CoV-iV-Dxr" secondAttribute="leading" constant="2" id="YN5-GD-Lok"/>
+                            <constraint firstItem="k3v-fa-tTI" firstAttribute="centerY" secondItem="CoV-iV-Dxr" secondAttribute="centerY" id="ehu-bu-vbH"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="CoV-iV-Dxr" firstAttribute="leading" secondItem="LoB-Ld-SC6" secondAttribute="leadingMargin" constant="-2" id="A3D-ub-StX"/>
+                    <constraint firstItem="CoV-iV-Dxr" firstAttribute="top" secondItem="LoB-Ld-SC6" secondAttribute="topMargin" constant="1" id="nbr-UU-CCs"/>
+                    <constraint firstItem="CoV-iV-Dxr" firstAttribute="trailing" secondItem="LoB-Ld-SC6" secondAttribute="trailingMargin" id="utl-Vh-ppP"/>
+                    <constraint firstAttribute="bottomMargin" secondItem="CoV-iV-Dxr" secondAttribute="bottom" constant="2" id="zqK-lS-GPw"/>
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet property="expiryDate" destination="JPo-8J-X8q" id="xOR-aH-htz"/>
+                <outlet property="planName" destination="VHy-v9-RQe" id="0yu-9D-yvg"/>
+            </connections>
+            <point key="canvasLocation" x="-51" y="-98"/>
+        </tableViewCell>
+    </objects>
+</document>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24412" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24405"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="EPGDetailsPageInfoTableViewCell" rowHeight="203" id="KGk-i7-Jjw" customClass="EPGDetailsPageInfoTableViewCell" customModule="AFG" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="435" height="203"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="435" height="203"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="45W-pk-taa">
+                        <rect key="frame" x="15" y="15" width="405" height="173"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="First Move With Julia Chatterley First Move With Julia Chatterley First Move With Julia Chatterley" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="c0z-2e-OBz">
+                                <rect key="frame" x="0.0" y="0.0" width="405" height="40.666666666666664"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="hkD-cL-2TE">
+                                <rect key="frame" x="0.0" y="50.666666666666671" width="329.33333333333331" height="26.333333333333329"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="U5a-iX-tOs">
+                                        <rect key="frame" x="0.0" y="0.0" width="40" height="20"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="20" id="2ia-6C-HNF"/>
+                                            <constraint firstAttribute="width" constant="40" id="rPl-f0-r39"/>
+                                        </constraints>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tue 12 Nov   |   07:00 AM   |   30 Mins" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7j5-g4-qjU">
+                                        <rect key="frame" x="50" y="0.0" width="279.33333333333331" height="20"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="7j5-g4-qjU" firstAttribute="centerY" secondItem="U5a-iX-tOs" secondAttribute="centerY" id="Jq9-XD-dmo"/>
+                                </constraints>
+                            </stackView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Host Julia Chatterley shares updates on the business sector and invites experts to share their insights on important topics." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Xlp-xT-5pC" customClass="ExpandableLabel" customModule="AFG" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="87" width="405" height="61"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstItem="c0z-2e-OBz" firstAttribute="top" secondItem="45W-pk-taa" secondAttribute="top" id="ETx-P5-8fg"/>
+                            <constraint firstItem="hkD-cL-2TE" firstAttribute="top" secondItem="c0z-2e-OBz" secondAttribute="bottom" constant="10" id="MR4-7V-tlp"/>
+                            <constraint firstItem="c0z-2e-OBz" firstAttribute="leading" secondItem="45W-pk-taa" secondAttribute="leading" id="Ohq-63-IKU"/>
+                            <constraint firstItem="hkD-cL-2TE" firstAttribute="leading" secondItem="c0z-2e-OBz" secondAttribute="leading" id="TEM-hZ-eJV"/>
+                            <constraint firstAttribute="trailing" secondItem="Xlp-xT-5pC" secondAttribute="trailing" id="V4o-HC-hXq"/>
+                            <constraint firstItem="Xlp-xT-5pC" firstAttribute="leading" secondItem="45W-pk-taa" secondAttribute="leading" id="WvO-Gf-ADX"/>
+                            <constraint firstAttribute="bottom" secondItem="Xlp-xT-5pC" secondAttribute="bottom" constant="25" id="aBJ-cR-6js"/>
+                            <constraint firstItem="Xlp-xT-5pC" firstAttribute="top" secondItem="hkD-cL-2TE" secondAttribute="bottom" constant="10" id="pjX-k3-oNP"/>
+                            <constraint firstAttribute="trailing" secondItem="c0z-2e-OBz" secondAttribute="trailing" id="xDa-4N-0TF"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="45W-pk-taa" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="15" id="4XH-9Z-joU"/>
+                    <constraint firstAttribute="trailing" secondItem="45W-pk-taa" secondAttribute="trailing" constant="15" id="8QX-ZT-E5Q"/>
+                    <constraint firstAttribute="bottom" secondItem="45W-pk-taa" secondAttribute="bottom" constant="15" id="LyI-cG-kew"/>
+                    <constraint firstItem="45W-pk-taa" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="mKe-NW-mXt"/>
+                </constraints>
+            </tableViewCellContentView>
+            <connections>
+                <outlet property="contentTitleLabel" destination="c0z-2e-OBz" id="QcT-eX-0w3"/>
+                <outlet property="descriptionLabel" destination="Xlp-xT-5pC" id="p1X-PS-INw"/>
+                <outlet property="innerStackView" destination="hkD-cL-2TE" id="New-BY-gMk"/>
+                <outlet property="innerView" destination="45W-pk-taa" id="pO6-88-1bK"/>
+                <outlet property="liveIcon" destination="U5a-iX-tOs" id="ZuF-bX-NTx"/>
+                <outlet property="timeDescLabel" destination="7j5-g4-qjU" id="Jct-Ll-hbK"/>
+            </connections>
+            <point key="canvasLocation" x="60.305343511450381" y="75.704225352112687"/>
+        </tableViewCell>
+    </objects>
+</document>

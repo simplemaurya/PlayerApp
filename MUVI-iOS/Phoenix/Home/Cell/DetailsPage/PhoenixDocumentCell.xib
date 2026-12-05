@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="PhoenixDocumentCell" rowHeight="80" id="KGk-i7-Jjw" customClass="PhoenixDocumentCell" customModule="AFG" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="479" height="80"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="479" height="80"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="AIR-b7-R4H">
+                        <rect key="frame" x="20" y="8" width="64" height="64"/>
+                        <color key="backgroundColor" red="1" green="0.61960784310000006" blue="0.1176470588" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="64" id="HFV-Sv-Ua2"/>
+                            <constraint firstAttribute="width" constant="64" id="k3R-FE-jUN"/>
+                        </constraints>
+                    </imageView>
+                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="06c-bg-G7j">
+                        <rect key="frame" x="104" y="17.333333333333332" width="226" height="45.666666666666671"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Like It Us" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TQY-FS-fcz">
+                                <rect key="frame" x="0.0" y="0.0" width="70" height="20.333333333333332"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Song, Zara Larsson, Tyga, Kygo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="gMH-g8-85V">
+                                <rect key="frame" x="0.0" y="25.333333333333336" width="226" height="20.333333333333336"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                    </stackView>
+                    <stackView opaque="NO" contentMode="scaleToFill" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="CYo-dr-OlV">
+                        <rect key="frame" x="380" y="23" width="89" height="34"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="vM3-fp-sVN" customClass="MuviDownloadButton" customModule="AFG" customModuleProvider="target">
+                                <rect key="frame" x="0.0" y="0.0" width="34" height="34"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="34" id="Tmk-zG-ZSO"/>
+                                    <constraint firstAttribute="height" constant="34" id="Zue-jc-4Ny"/>
+                                </constraints>
+                            </view>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="eOy-1k-Dfg">
+                                <rect key="frame" x="39" y="0.0" width="50" height="34"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="34" id="7s7-Md-Ape"/>
+                                    <constraint firstAttribute="width" constant="50" id="Ywc-eU-UXO"/>
+                                </constraints>
+                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                <state key="normal" image="IconMore"/>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </stackView>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="JmY-25-Z5p">
+                        <rect key="frame" x="20" y="8" width="64" height="64"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="doc_icon" translatesAutoresizingMaskIntoConstraints="NO" id="xWX-Ay-4Gx">
+                                <rect key="frame" x="20" y="20" width="26" height="27"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                        </subviews>
+                    </view>
+                    <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OOH-QO-3ig">
+                        <rect key="frame" x="335" y="30" width="40" height="20"/>
+                        <color key="backgroundColor" red="0.066666666669999999" green="0.5450980392" blue="0.65098039220000004" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="20" id="NL4-Jt-9lk"/>
+                            <constraint firstAttribute="width" constant="40" id="OYx-Bg-LCe"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                        <state key="normal" title="Free"/>
+                    </button>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="trailing" secondItem="CYo-dr-OlV" secondAttribute="trailing" constant="10" id="4s0-6T-13T"/>
+                    <constraint firstItem="JmY-25-Z5p" firstAttribute="height" secondItem="AIR-b7-R4H" secondAttribute="height" id="9fV-Tf-uIp"/>
+                    <constraint firstItem="AIR-b7-R4H" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="DPW-tD-SG2"/>
+                    <constraint firstItem="JmY-25-Z5p" firstAttribute="width" secondItem="AIR-b7-R4H" secondAttribute="width" id="L8P-pa-s8x"/>
+                    <constraint firstItem="OOH-QO-3ig" firstAttribute="leading" secondItem="06c-bg-G7j" secondAttribute="trailing" constant="5" id="ML8-O2-ZaA"/>
+                    <constraint firstItem="06c-bg-G7j" firstAttribute="leading" secondItem="AIR-b7-R4H" secondAttribute="trailing" constant="20" id="Onj-Rk-YT9"/>
+                    <constraint firstItem="CYo-dr-OlV" firstAttribute="leading" secondItem="OOH-QO-3ig" secondAttribute="trailing" constant="5" id="WMG-MM-VzD"/>
+                    <constraint firstItem="06c-bg-G7j" firstAttribute="centerY" secondItem="AIR-b7-R4H" secondAttribute="centerY" id="aMP-wL-Pad"/>
+                    <constraint firstItem="JmY-25-Z5p" firstAttribute="centerX" secondItem="AIR-b7-R4H" secondAttribute="centerX" id="fNQ-9f-lxR"/>
+                    <constraint firstItem="JmY-25-Z5p" firstAttribute="centerY" secondItem="AIR-b7-R4H" secondAttribute="centerY" id="gLs-TH-fZG"/>
+                    <constraint firstItem="OOH-QO-3ig" firstAttribute="centerY" secondItem="06c-bg-G7j" secondAttribute="centerY" id="jWO-hV-wV7"/>
+                    <constraint firstItem="CYo-dr-OlV" firstAttribute="centerY" secondItem="AIR-b7-R4H" secondAttribute="centerY" id="rsN-A8-oGo"/>
+                    <constraint firstItem="AIR-b7-R4H" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="20" id="wGt-Ns-7LB"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="audioPosterLeadingConstraint" destination="wGt-Ns-7LB" id="Od3-qm-BZ3"/>
+                <outlet property="btnDownload" destination="vM3-fp-sVN" id="sGS-eT-xan"/>
+                <outlet property="btnExpand" destination="eOy-1k-Dfg" id="q2w-Vy-lRc"/>
+                <outlet property="docIconBGView" destination="JmY-25-Z5p" id="Sv1-Ez-IlZ"/>
+                <outlet property="documentImage" destination="xWX-Ay-4Gx" id="c1E-pY-bVc"/>
+                <outlet property="freeTag" destination="OOH-QO-3ig" id="j1X-zw-6TW"/>
+                <outlet property="freeTagWidthConst" destination="OYx-Bg-LCe" id="bmM-qi-JTG"/>
+                <outlet property="imgPoster" destination="AIR-b7-R4H" id="Fh1-oI-hE9"/>
+                <outlet property="lblDesc" destination="gMH-g8-85V" id="4op-BG-EMV"/>
+                <outlet property="lblTitle" destination="TQY-FS-fcz" id="kDR-tg-Bxe"/>
+            </connections>
+            <point key="canvasLocation" x="16.030534351145036" y="32.394366197183103"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="IconMore" width="24" height="24"/>
+        <image name="doc_icon" width="24" height="24"/>
+    </resources>
+</document>

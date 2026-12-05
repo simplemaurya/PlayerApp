@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25098" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES" initialViewController="zfo-Ey-OUo">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25073"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Phoenix Splash Screen View Controller-->
+        <scene sceneID="O6y-ex-StP">
+            <objects>
+                <viewController storyboardIdentifier="PhoenixSplashScreenViewController" id="zfo-Ey-OUo" customClass="PhoenixSplashScreenViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="IHC-ma-MQP"/>
+                        <viewControllerLayoutGuide type="bottom" id="Liv-Pq-zFD"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="u9L-Nm-IKh">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="BackgroundImageI" translatesAutoresizingMaskIntoConstraints="NO" id="hWg-Xi-4Rt">
+                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </imageView>
+                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Phoenix" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="WFh-JJ-lTL">
+                                <rect key="frame" x="39.333333333333343" y="401" width="314.33333333333326" height="50"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="YFN-Xh-Nza"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="boldSystem" pointSize="48"/>
+                                <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" name="PhonixDark"/>
+                        <constraints>
+                            <constraint firstItem="WFh-JJ-lTL" firstAttribute="centerY" secondItem="u9L-Nm-IKh" secondAttribute="centerY" id="36i-hj-3OB"/>
+                            <constraint firstAttribute="trailing" secondItem="hWg-Xi-4Rt" secondAttribute="trailing" id="4a8-Ae-qff"/>
+                            <constraint firstItem="WFh-JJ-lTL" firstAttribute="width" secondItem="u9L-Nm-IKh" secondAttribute="width" multiplier="0.8" id="RMi-3W-E7C"/>
+                            <constraint firstItem="WFh-JJ-lTL" firstAttribute="centerX" secondItem="u9L-Nm-IKh" secondAttribute="centerX" id="SqV-sQ-Jca"/>
+                            <constraint firstItem="hWg-Xi-4Rt" firstAttribute="leading" secondItem="u9L-Nm-IKh" secondAttribute="leading" id="gB7-ZW-Zy8"/>
+                            <constraint firstItem="hWg-Xi-4Rt" firstAttribute="top" secondItem="u9L-Nm-IKh" secondAttribute="top" id="kmd-Og-dc7"/>
+                            <constraint firstAttribute="bottom" secondItem="hWg-Xi-4Rt" secondAttribute="bottom" id="sPk-wQ-Sjw"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="imgBackground" destination="hWg-Xi-4Rt" id="jM5-wi-7Lb"/>
+                        <outlet property="lblWelcome" destination="WFh-JJ-lTL" id="ykx-mw-N89"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="RhB-Oi-bpM" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-4394" y="935"/>
+        </scene>
+        <!--Phoenix Tabbar View Controller-->
+        <scene sceneID="DkX-ju-kfg">
+            <objects>
+                <tabBarController storyboardIdentifier="PhoenixTabbarViewController" id="qjk-sA-M8C" customClass="PhoenixTabbarViewController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <nil key="simulatedTopBarMetrics"/>
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" translucent="NO" id="9bY-sv-eY3">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="49"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </tabBar>
+                    <connections>
+                        <outlet property="audioStickyPlayer" destination="gFd-7M-VDE" id="e9l-Q0-euS"/>
+                        <outlet property="castView" destination="H1h-Cc-vfs" id="8Hr-aD-NdO"/>
+                        <segue destination="l43-SQ-fXk" kind="relationship" relationship="viewControllers" id="Sa3-Qh-glT"/>
+                        <segue destination="Wac-48-n9m" kind="relationship" relationship="viewControllers" id="JaF-HE-Vy6"/>
+                        <segue destination="FV8-qE-yhF" kind="relationship" relationship="viewControllers" id="RVd-FI-d2o"/>
+                        <segue destination="BP6-yU-W24" kind="relationship" relationship="viewControllers" id="gda-zD-eD2"/>
+                        <segue destination="hnh-Y6-P3d" kind="relationship" relationship="viewControllers" id="Yay-4n-3vv"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="06j-Va-QIb" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <view hidden="YES" contentMode="scaleToFill" id="gFd-7M-VDE">
+                    <rect key="frame" x="0.0" y="0.0" width="401" height="128"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                </view>
+                <view contentMode="scaleToFill" id="H1h-Cc-vfs">
+                    <rect key="frame" x="0.0" y="0.0" width="401" height="128"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                </view>
+            </objects>
+            <point key="canvasLocation" x="-3225" y="935"/>
+        </scene>
+        <!--Custom Navigation Controller-->
+        <scene sceneID="ZeE-x8-z5L">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="l43-SQ-fXk" customClass="CustomNavigationController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="" image="Icon_home" selectedImage="Icon_home" id="rhm-e5-hgz"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" translucent="NO" id="1r6-K8-wmo">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="K3Y-y3-4UY" kind="relationship" relationship="rootViewController" id="ZtR-IC-qI0"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dza-D7-piu" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-186" y="-397"/>
+        </scene>
+        <!--PhoenixHomeViewController-->
+        <scene sceneID="Nrj-ka-RTf">
+            <objects>
+                <viewControllerPlaceholder storyboardName="PhoenixHome" referencedIdentifier="PhoenixHomeViewController" id="K3Y-y3-4UY" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="SFa-mt-A2a"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="33A-fM-CCM" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="495" y="-399"/>
+        </scene>
+        <!--EPGViewController-->
+        <scene sceneID="rCP-lp-iic">
+            <objects>
+                <viewControllerPlaceholder storyboardName="EPG" referencedIdentifier="EPGViewController" id="kpa-cl-4Sw" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Item" id="vrb-1O-wj3"/>
+                    <navigationItem key="navigationItem" id="qLx-21-A3k"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="8iv-iu-3hq" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="516" y="254"/>
+        </scene>
+        <!--Custom Navigation Controller-->
+        <scene sceneID="zGv-Jo-SKx">
+            <objects>
+                <navigationController id="FV8-qE-yhF" customClass="CustomNavigationController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="" image="shorts_icon" selectedImage="shorts_icon" id="68T-LB-N8S"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="4ve-jj-23q">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="g3P-Qo-4Hh" kind="relationship" relationship="rootViewController" id="DzF-fn-dOZ"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="bFX-T0-XV3" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-187" y="2479"/>
+        </scene>
+        <!--Custom Navigation Controller-->
+        <scene sceneID="APm-E6-tOW">
+            <objects>
+                <navigationController id="941-LU-r8a" customClass="CustomNavigationController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" tag="4" title="" image="Icon_menu" selectedImage="Icon_menu" id="zU8-t5-dde"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" translucent="NO" id="B8i-cF-7qF">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="vwB-7j-Jlg" kind="relationship" relationship="rootViewController" id="lma-fu-4pN"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="YZo-6l-VZu" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-192" y="3229"/>
+        </scene>
+        <!--PhoenixMenuViewController-->
+        <scene sceneID="8VB-DQ-0RV">
+            <objects>
+                <viewControllerPlaceholder storyboardName="PhoenixMenu" referencedIdentifier="PhoenixMenuViewController" id="vwB-7j-Jlg" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="3IJ-jt-wrG"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="DP5-bx-5Ax" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="785" y="3229"/>
+        </scene>
+        <!--Custom Navigation Controller-->
+        <scene sceneID="WKp-X2-zg8">
+            <objects>
+                <navigationController id="hnh-Y6-P3d" customClass="CustomNavigationController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" tag="3" title="" image="Icon_user" selectedImage="Icon_user" id="pFS-Oo-ERL"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" translucent="NO" id="Q7R-nm-R2T">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="h8q-pZ-o7z" kind="relationship" relationship="rootViewController" id="jMj-pb-TNz"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Hop-Xl-XNk" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-191" y="1718"/>
+        </scene>
+        <!--PhoenixProfileViewController-->
+        <scene sceneID="Jds-AV-Xs9">
+            <objects>
+                <viewControllerPlaceholder storyboardName="PhoenixProfile" referencedIdentifier="PhoenixProfileViewController" id="h8q-pZ-o7z" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="1Ef-p4-XfV"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="yti-lj-Z86" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="723" y="1718"/>
+        </scene>
+        <!--PhoenixSearchViewController-->
+        <scene sceneID="cuE-CV-x88">
+            <objects>
+                <viewControllerPlaceholder storyboardName="PhoenixHome" referencedIdentifier="PhoenixSearchViewController" id="7hi-Yg-m8c" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Item" id="82T-DH-ohD"/>
+                    <navigationItem key="navigationItem" id="3AG-iV-4cS"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Knk-I9-xej" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="652" y="971"/>
+        </scene>
+        <!--Custom Navigation Controller-->
+        <scene sceneID="WXo-CH-OEW">
+            <objects>
+                <navigationController id="BP6-yU-W24" customClass="CustomNavigationController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" tag="2" title="" image="Icon_search" selectedImage="Icon_search" id="vmW-cH-yQM"/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" translucent="NO" id="OAT-B8-7A5">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="7hi-Yg-m8c" kind="relationship" relationship="rootViewController" id="8Xm-yL-uNz"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ZBa-tV-WyD" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-191" y="972"/>
+        </scene>
+        <!--Custom Navigation Controller-->
+        <scene sceneID="qUI-xa-hJ4">
+            <objects>
+                <navigationController id="Wac-48-n9m" customClass="CustomNavigationController" customModule="AFG" customModuleProvider="target" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" tag="2" title="" image="epgSelectedIcon" selectedImage="epgSelectedIcon" id="c0T-US-cIe">
+                        <inset key="imageInsets" minX="0.0" minY="0.0" maxX="0.0" maxY="-2"/>
+                        <color key="badgeColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </tabBarItem>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" translucent="NO" id="mN5-vQ-Dmi">
+                        <rect key="frame" x="0.0" y="118" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="kpa-cl-4Sw" kind="relationship" relationship="rootViewController" id="GCH-rg-d11"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="ttF-Gx-5ny" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-190" y="254"/>
+        </scene>
+        <!--PhoenixShortsViewController-->
+        <scene sceneID="Qds-kf-IMG">
+            <objects>
+                <viewControllerPlaceholder storyboardName="PhoenixShorts" referencedIdentifier="PhoenixShortsViewController" id="g3P-Qo-4Hh" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" id="76Y-RG-CPN"/>
+                </viewControllerPlaceholder>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="9rX-Ow-9zA" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="696" y="2479"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="BackgroundImageI" width="1536" height="2048"/>
+        <image name="Icon_home" width="24" height="24"/>
+        <image name="Icon_menu" width="24" height="24"/>
+        <image name="Icon_search" width="24" height="24"/>
+        <image name="Icon_user" width="24.333333969116211" height="24"/>
+        <image name="epgSelectedIcon" width="24.333333969116211" height="24"/>
+        <image name="shorts_icon" width="32" height="23"/>
+        <namedColor name="PhonixDark">
+            <color red="0.10199999809265137" green="0.10999999940395355" blue="0.14900000393390656" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

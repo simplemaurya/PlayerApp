@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="AddToQueuePlayListViewController" customModule="AWM" customModuleProvider="target">
+            <connections>
+                <outlet property="addToPlayList" destination="d5y-NP-r5T" id="fy4-0T-Gy4"/>
+                <outlet property="addToQueueButton" destination="qWI-2t-2lu" id="37t-Or-qOL"/>
+                <outlet property="headerView" destination="SpV-9d-u5L" id="kqh-YP-qSB"/>
+                <outlet property="lblGenre" destination="Byn-t3-O34" id="WS8-Qm-IfN"/>
+                <outlet property="miniView" destination="LFK-sg-tNj" id="bUn-A6-z4V"/>
+                <outlet property="playListImageView" destination="9D2-Yz-zPJ" id="iN1-0j-2UJ"/>
+                <outlet property="playListLabel" destination="m0H-hE-44M" id="6HL-QG-zVq"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="LFK-sg-tNj">
+                    <rect key="frame" x="0.0" y="547" width="375" height="120"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" translatesAutoresizingMaskIntoConstraints="NO" id="6vt-Xx-fCJ">
+                            <rect key="frame" x="8" y="24" width="359" height="72"/>
+                            <subviews>
+                                <button opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="249" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="d5y-NP-r5T">
+                                    <rect key="frame" x="0.0" y="0.0" width="359" height="39"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="tintColor" red="0.0" green="0.47843137250000001" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    <state key="normal" title="Add to PlayList">
+                                        <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
+                                    </state>
+                                    <connections>
+                                        <action selector="playListFunc:" destination="-1" eventType="touchUpInside" id="xva-Hf-vpw"/>
+                                    </connections>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qWI-2t-2lu">
+                                    <rect key="frame" x="0.0" y="39" width="359" height="33"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <state key="normal" title="Add to Queue">
+                                        <color key="titleColor" cocoaTouchSystemColor="darkTextColor"/>
+                                    </state>
+                                    <connections>
+                                        <action selector="addToQueueFunc:" destination="-1" eventType="touchUpInside" id="QgF-14-LFM"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="72" id="Icv-88-KMc"/>
+                            </constraints>
+                        </stackView>
+                        <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="SpV-9d-u5L">
+                            <rect key="frame" x="0.0" y="0.0" width="375" height="40"/>
+                            <subviews>
+                                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="logo2" translatesAutoresizingMaskIntoConstraints="NO" id="9D2-Yz-zPJ">
+                                    <rect key="frame" x="16" y="7" width="32" height="32"/>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="32" id="YMq-Ia-5I8"/>
+                                        <constraint firstAttribute="width" constant="32" id="aR7-AO-L4D"/>
+                                    </constraints>
+                                </imageView>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="m0H-hE-44M">
+                                    <rect key="frame" x="57" y="7" width="42" height="21"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="XYZ" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Byn-t3-O34">
+                                    <rect key="frame" x="56" y="23" width="311" height="17"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="17" id="TyC-SD-Yu3"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                    <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="bottom" secondItem="m0H-hE-44M" secondAttribute="bottom" constant="12" id="0c7-SX-Fta"/>
+                                <constraint firstItem="m0H-hE-44M" firstAttribute="leading" secondItem="9D2-Yz-zPJ" secondAttribute="trailing" constant="9" id="2Ml-bO-cau"/>
+                                <constraint firstAttribute="trailing" secondItem="Byn-t3-O34" secondAttribute="trailing" constant="8" id="4H1-wa-XPK"/>
+                                <constraint firstAttribute="bottom" secondItem="Byn-t3-O34" secondAttribute="bottom" id="4rQ-SD-nCn"/>
+                                <constraint firstItem="9D2-Yz-zPJ" firstAttribute="top" secondItem="SpV-9d-u5L" secondAttribute="top" constant="7" id="9zZ-vQ-y6K"/>
+                                <constraint firstAttribute="bottom" secondItem="9D2-Yz-zPJ" secondAttribute="bottom" constant="1" id="Kod-zL-Z9c"/>
+                                <constraint firstItem="9D2-Yz-zPJ" firstAttribute="leading" secondItem="SpV-9d-u5L" secondAttribute="leading" constant="16" id="T2U-gD-yEw"/>
+                                <constraint firstAttribute="height" constant="40" id="meL-SC-dWy"/>
+                                <constraint firstItem="Byn-t3-O34" firstAttribute="leading" secondItem="9D2-Yz-zPJ" secondAttribute="trailing" constant="8" id="t9E-Ck-7Im"/>
+                                <constraint firstItem="m0H-hE-44M" firstAttribute="top" secondItem="SpV-9d-u5L" secondAttribute="top" constant="7" id="yM2-f8-DI7"/>
+                            </constraints>
+                        </view>
+                    </subviews>
+                    <color key="backgroundColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="120" id="7vT-9i-1rA"/>
+                        <constraint firstItem="6vt-Xx-fCJ" firstAttribute="leading" secondItem="LFK-sg-tNj" secondAttribute="leading" constant="8" id="9Q9-qC-GZZ"/>
+                        <constraint firstItem="SpV-9d-u5L" firstAttribute="leading" secondItem="LFK-sg-tNj" secondAttribute="leading" id="EVZ-cn-uRr"/>
+                        <constraint firstItem="6vt-Xx-fCJ" firstAttribute="centerY" secondItem="LFK-sg-tNj" secondAttribute="centerY" id="NhW-E1-wBa"/>
+                        <constraint firstItem="SpV-9d-u5L" firstAttribute="top" secondItem="LFK-sg-tNj" secondAttribute="top" id="U82-zj-Izt"/>
+                        <constraint firstAttribute="trailing" secondItem="6vt-Xx-fCJ" secondAttribute="trailing" constant="8" id="WXP-nu-o3T"/>
+                        <constraint firstItem="6vt-Xx-fCJ" firstAttribute="centerX" secondItem="LFK-sg-tNj" secondAttribute="centerX" id="atg-P2-zMZ"/>
+                        <constraint firstAttribute="trailing" secondItem="SpV-9d-u5L" secondAttribute="trailing" id="mDl-CI-GSb"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+            <constraints>
+                <constraint firstAttribute="trailing" secondItem="LFK-sg-tNj" secondAttribute="trailing" id="NS9-4C-aoq"/>
+                <constraint firstItem="LFK-sg-tNj" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="SGR-nR-iq8"/>
+                <constraint firstAttribute="bottom" secondItem="LFK-sg-tNj" secondAttribute="bottom" id="hLa-Tj-Vf7"/>
+            </constraints>
+            <point key="canvasLocation" x="33.5" y="93.5"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="logo2" width="1024" height="1024"/>
+    </resources>
+</document>

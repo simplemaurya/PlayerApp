@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>11899235447-obql5qnl1i29bp9q6jg24njcb3bhab17.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.11899235447-obql5qnl1i29bp9q6jg24njcb3bhab17</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDuqnVNfyvA66GAb0IlcopgKGdUKwN3ePI</string>
+	<key>GCM_SENDER_ID</key>
+	<string>11899235447</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.release.onyx</string>
+	<key>PROJECT_ID</key>
+	<string>only-sapphire</string>
+	<key>STORAGE_BUCKET</key>
+	<string>only-sapphire.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:11899235447:ios:147eaceb7010574f66ea72</string>
+	<key>DATABASE_URL</key>
+	<string>https://only-sapphire.firebaseio.com</string>
+</dict>
+</plist>

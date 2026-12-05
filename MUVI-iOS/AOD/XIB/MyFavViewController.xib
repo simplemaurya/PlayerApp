@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="MyFavViewController" customModule="AppStoreCollectionViewLayout_Demo" customModuleProvider="target">
+            <connections>
+                <outlet property="backImage" destination="XS8-IU-V56" id="HVM-Nz-uao"/>
+                <outlet property="tableView" destination="6um-YM-XXF" id="l2m-6y-JoZ"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="search-page-bg.png" translatesAutoresizingMaskIntoConstraints="NO" id="XS8-IU-V56">
+                    <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                </imageView>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="44" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="6um-YM-XXF">
+                    <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="E50-fG-Hry"/>
+                        <outlet property="delegate" destination="-1" id="L2J-kr-itO"/>
+                    </connections>
+                </tableView>
+            </subviews>
+            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <constraints>
+                <constraint firstAttribute="bottom" secondItem="XS8-IU-V56" secondAttribute="bottom" id="0WN-rm-Amn"/>
+                <constraint firstItem="6um-YM-XXF" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="5V6-PR-jOP"/>
+                <constraint firstAttribute="bottom" secondItem="6um-YM-XXF" secondAttribute="bottom" id="LkP-SS-9q2"/>
+                <constraint firstAttribute="trailing" secondItem="6um-YM-XXF" secondAttribute="trailing" id="fQF-4R-09l"/>
+                <constraint firstItem="XS8-IU-V56" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="r8w-gr-mok"/>
+                <constraint firstItem="XS8-IU-V56" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" id="rzl-0g-Exd"/>
+                <constraint firstAttribute="trailing" secondItem="XS8-IU-V56" secondAttribute="trailing" id="u0y-kc-aqQ"/>
+                <constraint firstItem="6um-YM-XXF" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="x3D-a4-Xt0"/>
+            </constraints>
+            <point key="canvasLocation" x="33.5" y="74.5"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="search-page-bg.png" width="718" height="1280"/>
+    </resources>
+</document>

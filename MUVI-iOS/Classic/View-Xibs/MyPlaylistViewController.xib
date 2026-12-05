@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="14460.31" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait">
+        <adaptation id="fullscreen"/>
+    </device>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="14460.20"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="MyPlaylistViewController" customModule="AWM" customModuleProvider="target">
+            <connections>
+                <outlet property="audioMiniheit" destination="Um9-jp-y1y" id="86n-lo-ISr"/>
+                <outlet property="backImage" destination="tQk-cG-igj" id="J4m-4U-EwE"/>
+                <outlet property="createPlayLisyButton" destination="rwa-uf-VIi" id="pRK-JC-IcG"/>
+                <outlet property="subView" destination="1l8-Gk-2tb" id="iC3-Eb-zEo"/>
+                <outlet property="tableView" destination="wXs-5i-8pr" id="NcW-4a-z9w"/>
+                <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view clearsContextBeforeDrawing="NO" contentMode="scaleToFill" id="i5M-Pr-FkT">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="search-page-bg.png" translatesAutoresizingMaskIntoConstraints="NO" id="tQk-cG-igj">
+                    <rect key="frame" x="0.0" y="107" width="375" height="560"/>
+                </imageView>
+                <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="e9d-UQ-XGK">
+                    <rect key="frame" x="0.0" y="105" width="375" height="2"/>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="2" id="ZjS-uy-Wbd"/>
+                    </constraints>
+                </view>
+                <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" style="plain" separatorStyle="none" rowHeight="44" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="wXs-5i-8pr">
+                    <rect key="frame" x="0.0" y="107" width="375" height="504"/>
+                    <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                    <connections>
+                        <outlet property="dataSource" destination="-1" id="3Ey-gv-6Vh"/>
+                        <outlet property="delegate" destination="-1" id="Wdj-Ad-o0A"/>
+                    </connections>
+                </tableView>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="rwa-uf-VIi">
+                    <rect key="frame" x="64.5" y="30" width="246" height="45"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="246" id="IUQ-bk-WKq"/>
+                        <constraint firstAttribute="height" constant="45" id="LEZ-ht-TZj"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                    <state key="normal" title="+ CREATE NEW PLAYLIST "/>
+                    <connections>
+                        <action selector="createPlayListButtonFunc:" destination="-1" eventType="touchUpInside" id="5oe-La-p4f"/>
+                    </connections>
+                </button>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="1l8-Gk-2tb">
+                    <rect key="frame" x="0.0" y="610" width="375" height="57"/>
+                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="57" id="NDW-Hv-bgE"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <constraints>
+                <constraint firstItem="wXs-5i-8pr" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="0Kl-J5-RzQ"/>
+                <constraint firstAttribute="trailing" secondItem="1l8-Gk-2tb" secondAttribute="trailing" id="0ks-YD-coy"/>
+                <constraint firstItem="rwa-uf-VIi" firstAttribute="centerX" secondItem="i5M-Pr-FkT" secondAttribute="centerX" id="7S0-rR-vPX"/>
+                <constraint firstAttribute="trailing" secondItem="wXs-5i-8pr" secondAttribute="trailing" id="A3D-5K-AVt"/>
+                <constraint firstItem="rwa-uf-VIi" firstAttribute="top" secondItem="i5M-Pr-FkT" secondAttribute="top" constant="30" id="ElB-yR-xvy">
+                    <variation key="heightClass=regular-widthClass=compact" constant="30"/>
+                    <variation key="heightClass=regular-widthClass=regular" constant="45"/>
+                </constraint>
+                <constraint firstAttribute="trailing" secondItem="tQk-cG-igj" secondAttribute="trailing" id="PBe-ti-trF"/>
+                <constraint firstItem="1l8-Gk-2tb" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="TZO-LG-NBm"/>
+                <constraint firstAttribute="bottom" secondItem="wXs-5i-8pr" secondAttribute="bottom" constant="56" id="Um9-jp-y1y"/>
+                <constraint firstItem="wXs-5i-8pr" firstAttribute="top" secondItem="e9d-UQ-XGK" secondAttribute="bottom" id="VHu-Q5-E2u"/>
+                <constraint firstAttribute="trailing" secondItem="e9d-UQ-XGK" secondAttribute="trailing" id="YkR-hC-E8f"/>
+                <constraint firstAttribute="bottom" secondItem="tQk-cG-igj" secondAttribute="bottom" id="kEK-Oo-Bop"/>
+                <constraint firstItem="e9d-UQ-XGK" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="mFo-5I-upQ"/>
+                <constraint firstAttribute="bottom" secondItem="1l8-Gk-2tb" secondAttribute="bottom" id="n7A-F6-Z1I"/>
+                <constraint firstItem="tQk-cG-igj" firstAttribute="leading" secondItem="i5M-Pr-FkT" secondAttribute="leading" id="tre-cO-3pw"/>
+                <constraint firstItem="e9d-UQ-XGK" firstAttribute="top" secondItem="rwa-uf-VIi" secondAttribute="bottom" constant="30" id="xM8-aG-aR1">
+                    <variation key="heightClass=regular-widthClass=compact" constant="30"/>
+                </constraint>
+                <constraint firstItem="tQk-cG-igj" firstAttribute="top" secondItem="e9d-UQ-XGK" secondAttribute="bottom" id="yMj-fI-3oj"/>
+            </constraints>
+            <point key="canvasLocation" x="32.799999999999997" y="82.3088455772114"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="search-page-bg.png" width="718" height="1280"/>
+    </resources>
+</document>

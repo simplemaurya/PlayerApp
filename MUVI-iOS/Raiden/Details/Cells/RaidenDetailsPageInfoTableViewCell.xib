@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24412" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24405"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="RaidenDetailsPageInfoTableViewCell" rowHeight="325" id="KGk-i7-Jjw" customClass="RaidenDetailsPageInfoTableViewCell" customModule="AFG" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="497" height="440"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="497" height="440"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="bq4-md-SFF">
+                        <rect key="frame" x="8" y="8" width="481" height="424"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="brk-SO-emP">
+                                <rect key="frame" x="0.0" y="0.0" width="481" height="220"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="top" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="GDT-x0-eWM">
+                                        <rect key="frame" x="0.0" y="0.0" width="434.33333333333331" height="188"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="749" text="Pirates of the Caribbean bdjedhekdkewdjewjdejdlejdlejdlwjdlejdljeldel" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fVT-4F-6wC">
+                                                <rect key="frame" x="0.0" y="0.0" width="338.33333333333331" height="40.666666666666664"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="280" id="eNU-GQ-oPg"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="2h 33min" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ti9-Rf-8Hk">
+                                                <rect key="frame" x="362.33333333333331" y="0.0" width="72" height="40.666666666666664"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="70" id="ghj-SV-pbl"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="Ti9-Rf-8Hk" firstAttribute="centerY" secondItem="fVT-4F-6wC" secondAttribute="centerY" id="OvR-aw-zU8"/>
+                                        </constraints>
+                                    </stackView>
+                                    <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="cNH-lO-fbj">
+                                        <rect key="frame" x="0.0" y="168" width="314" height="20"/>
+                                        <subviews>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="pSr-9F-cbz">
+                                                <rect key="frame" x="0.0" y="0.0" width="40" height="20"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="20" id="QTq-RL-k4a"/>
+                                                    <constraint firstAttribute="width" constant="40" id="j6t-ZB-ysG"/>
+                                                </constraints>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                            </button>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="1000" text="-  13/04/26 14:00" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kiK-p7-xFp">
+                                                <rect key="frame" x="45" y="0.0" width="132" height="20"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="-  13/04/26 14:00" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="jGS-bc-Awg">
+                                                <rect key="frame" x="182" y="0.0" width="132" height="20"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                <nil key="textColor"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="au6-ze-Jf8">
+                                        <rect key="frame" x="0.0" y="198" width="323" height="22"/>
+                                        <subviews>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="CQu-om-td6">
+                                                <rect key="frame" x="0.0" y="0.0" width="110" height="22"/>
+                                                <subviews>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jYu-r8-xEH">
+                                                        <rect key="frame" x="0.0" y="0.0" width="110" height="22"/>
+                                                        <accessibility key="accessibilityConfiguration">
+                                                            <accessibilityTraits key="traits" button="YES" image="YES"/>
+                                                        </accessibility>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="110" id="bg6-yR-Lqk"/>
+                                                            <constraint firstAttribute="height" constant="22" id="nZd-d6-r46"/>
+                                                        </constraints>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                        <inset key="titleEdgeInsets" minX="5" minY="0.0" maxX="5" maxY="0.0"/>
+                                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="5" maxY="0.0"/>
+                                                        <state key="normal" title="Watch Trailer" image="raidenWatchTrailer">
+                                                            <color key="titleColor" systemColor="labelColor"/>
+                                                        </state>
+                                                    </button>
+                                                </subviews>
+                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                <constraints>
+                                                    <constraint firstItem="jYu-r8-xEH" firstAttribute="centerY" secondItem="CQu-om-td6" secondAttribute="centerY" id="2kL-I8-rbN"/>
+                                                    <constraint firstItem="jYu-r8-xEH" firstAttribute="centerX" secondItem="CQu-om-td6" secondAttribute="centerX" id="kCb-FL-ZPw"/>
+                                                    <constraint firstAttribute="width" constant="110" id="uq1-NF-3x1"/>
+                                                </constraints>
+                                            </view>
+                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="y5m-qC-ZeS">
+                                                <rect key="frame" x="125" y="0.0" width="50" height="22"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="22" id="F0B-wf-CRu"/>
+                                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="45" id="IAf-BM-6ot"/>
+                                                </constraints>
+                                                <inset key="contentEdgeInsets" minX="10" minY="0.0" maxX="10" maxY="0.0"/>
+                                                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                <state key="normal" title="18+">
+                                                    <color key="titleColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                </state>
+                                            </button>
+                                            <stackView opaque="NO" contentMode="scaleToFill" distribution="equalSpacing" spacing="15" translatesAutoresizingMaskIntoConstraints="NO" id="owe-oV-eR4">
+                                                <rect key="frame" x="190" y="0.0" width="133" height="22"/>
+                                                <subviews>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SSB-aT-vmg">
+                                                        <rect key="frame" x="0.0" y="0.0" width="22" height="22"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="22" id="bEC-Rq-Whk"/>
+                                                            <constraint firstAttribute="height" constant="22" id="zKT-7U-Ixe"/>
+                                                        </constraints>
+                                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                        <state key="normal" image="raidenHeart"/>
+                                                    </button>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="z9U-lH-7bI">
+                                                        <rect key="frame" x="37" y="0.0" width="22" height="22"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="22" id="rtj-6V-36F"/>
+                                                            <constraint firstAttribute="width" constant="22" id="uo2-Ft-IF4"/>
+                                                        </constraints>
+                                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                        <state key="normal" image="raidenShare"/>
+                                                    </button>
+                                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="BvO-73-Evy" customClass="MuviDownloadButton" customModule="AFG" customModuleProvider="target">
+                                                        <rect key="frame" x="74" y="0.0" width="22" height="22"/>
+                                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="height" constant="22" id="bNV-wh-YrG"/>
+                                                            <constraint firstAttribute="width" constant="22" id="mos-Bu-35G"/>
+                                                        </constraints>
+                                                    </view>
+                                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FNP-nB-hAL">
+                                                        <rect key="frame" x="111" y="0.0" width="22" height="22"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="22" id="WH4-6E-BN0"/>
+                                                            <constraint firstAttribute="height" constant="22" id="blk-Uq-qxg"/>
+                                                        </constraints>
+                                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                                        <state key="normal" image="raidenAddToPlaylist"/>
+                                                    </button>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="BvO-73-Evy" firstAttribute="top" secondItem="owe-oV-eR4" secondAttribute="top" id="ccY-Tt-8Nb"/>
+                                                </constraints>
+                                            </stackView>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="au6-ze-Jf8" firstAttribute="top" secondItem="cNH-lO-fbj" secondAttribute="bottom" constant="10" id="74H-Hf-nBQ"/>
+                                    <constraint firstItem="au6-ze-Jf8" firstAttribute="leading" secondItem="brk-SO-emP" secondAttribute="leading" id="WUW-Pq-zTX"/>
+                                    <constraint firstAttribute="bottom" secondItem="au6-ze-Jf8" secondAttribute="bottom" id="wsA-Ek-JyK"/>
+                                </constraints>
+                            </stackView>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Qfm-3h-Xsw">
+                                <rect key="frame" x="0.0" y="235" width="481" height="88"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="I04-Pa-DMY">
+                                        <rect key="frame" x="0.0" y="0.0" width="481" height="40"/>
+                                        <color key="backgroundColor" systemColor="systemRedColor"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="40" id="OGd-Nd-Wj6"/>
+                                        </constraints>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="   Resume" image="resumeIcon"/>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Okb-aG-I1a">
+                                        <rect key="frame" x="0.0" y="48" width="481" height="40"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="40" id="09U-SU-IlL"/>
+                                        </constraints>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" image="startOver" title="   Start Over"/>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="number" keyPath="borderRadius">
+                                                <integer key="value" value="8"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="6pr-e3-UNP">
+                                <rect key="frame" x="0.0" y="338" width="481" height="86"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="249" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZhR-Xe-p4r" customClass="ExpandableLabel" customModule="AFG" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="0.0" width="481" height="61"/>
+                                        <string key="text">After Thanos, an intergalactic warlord, disintegrates half of the universe, the Avengers must reunite and assemble again to reinvigorate their trounced allies and restore balance.</string>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="bottom" secondItem="ZhR-Xe-p4r" secondAttribute="bottom" constant="25" id="46s-1T-gHS"/>
+                                    <constraint firstItem="ZhR-Xe-p4r" firstAttribute="top" secondItem="6pr-e3-UNP" secondAttribute="top" id="HoW-yW-kif"/>
+                                    <constraint firstItem="ZhR-Xe-p4r" firstAttribute="leading" secondItem="6pr-e3-UNP" secondAttribute="leading" id="IoV-4K-VuD"/>
+                                    <constraint firstAttribute="trailing" secondItem="ZhR-Xe-p4r" secondAttribute="trailing" id="MjS-GY-rEs"/>
+                                </constraints>
+                            </view>
+                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="KZT-B2-KW4">
+                                <rect key="frame" x="0.0" y="424" width="481" height="170"/>
+                                <subviews>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="UXz-c8-Qez">
+                                        <rect key="frame" x="0.0" y="0.0" width="481" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="rHE-Lg-ESl"/>
+                                        </constraints>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="Join Meeting"/>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Stj-tP-s0q">
+                                        <rect key="frame" x="0.0" y="60" width="481" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="zIz-IO-9o8"/>
+                                        </constraints>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="Watch Live"/>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tdL-S9-pzk">
+                                        <rect key="frame" x="0.0" y="120" width="481" height="50"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" constant="50" id="bAr-10-vDg"/>
+                                        </constraints>
+                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
+                                        <state key="normal" title="Remind Me"/>
+                                    </button>
+                                </subviews>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </stackView>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="bq4-md-SFF" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="8" id="Dbw-Es-U2o"/>
+                    <constraint firstItem="bq4-md-SFF" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="8" id="cBp-Oa-uYk"/>
+                    <constraint firstAttribute="bottom" secondItem="bq4-md-SFF" secondAttribute="bottom" constant="8" id="isI-KC-DjF"/>
+                    <constraint firstAttribute="trailing" secondItem="bq4-md-SFF" secondAttribute="trailing" constant="8" id="tQe-qN-nHa"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="btnResume" destination="I04-Pa-DMY" id="xqf-vq-6Qt"/>
+                <outlet property="btnStack" destination="owe-oV-eR4" id="DUn-OU-7W2"/>
+                <outlet property="btnStartOver" destination="Okb-aG-I1a" id="9IC-vD-ybd"/>
+                <outlet property="contentDesc" destination="ZhR-Xe-p4r" id="2G2-qg-zzc"/>
+                <outlet property="contentDescBottomConstraint" destination="46s-1T-gHS" id="NSH-yz-ezV"/>
+                <outlet property="contentDescView" destination="6pr-e3-UNP" id="BbN-6p-XQU"/>
+                <outlet property="contentDuration" destination="Ti9-Rf-8Hk" id="QS2-CU-ke8"/>
+                <outlet property="contentName" destination="fVT-4F-6wC" id="Sle-Gk-FZd"/>
+                <outlet property="customButtonView" destination="KZT-B2-KW4" id="Emt-Ij-odq"/>
+                <outlet property="downloadBtn" destination="BvO-73-Evy" id="34R-bg-FwG"/>
+                <outlet property="endDateTime" destination="jGS-bc-Awg" id="x4c-Y6-JSL"/>
+                <outlet property="favBtn" destination="SSB-aT-vmg" id="VI6-aF-qVC"/>
+                <outlet property="joinMeetingButton" destination="UXz-c8-Qez" id="CfB-r2-9gS"/>
+                <outlet property="liveIcon" destination="pSr-9F-cbz" id="TsS-eV-crB"/>
+                <outlet property="mainButtonStackView" destination="au6-ze-Jf8" id="FZm-3h-4wu"/>
+                <outlet property="maturityRatingBTN" destination="y5m-qC-ZeS" id="CVy-hL-Z1s"/>
+                <outlet property="plusBtn" destination="FNP-nB-hAL" id="ajy-0Q-NgH"/>
+                <outlet property="remindMeButton" destination="tdL-S9-pzk" id="ByB-rR-06c"/>
+                <outlet property="shareBtn" destination="z9U-lH-7bI" id="npf-8S-MQU"/>
+                <outlet property="stackLiveView" destination="cNH-lO-fbj" id="jga-2Y-Slo"/>
+                <outlet property="stackStartOver" destination="Qfm-3h-Xsw" id="7Hf-eR-dBy"/>
+                <outlet property="startDateTime" destination="kiK-p7-xFp" id="hxm-vk-adZ"/>
+                <outlet property="watchLiveButton" destination="Stj-tP-s0q" id="Iyw-SI-PTz"/>
+                <outlet property="watchTrailerBtn" destination="jYu-r8-xEH" id="K0l-Dc-t6e"/>
+                <outlet property="watchTrailerView" destination="CQu-om-td6" id="jhq-4M-apJ"/>
+            </connections>
+            <point key="canvasLocation" x="107.63358778625954" y="62.323943661971832"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="raidenAddToPlaylist" width="18.666666030883789" height="19"/>
+        <image name="raidenHeart" width="18" height="18"/>
+        <image name="raidenShare" width="18" height="18"/>
+        <image name="raidenWatchTrailer" width="12" height="12"/>
+        <image name="resumeIcon" width="20.333333969116211" height="20"/>
+        <image name="startOver" width="20.333333969116211" height="20"/>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

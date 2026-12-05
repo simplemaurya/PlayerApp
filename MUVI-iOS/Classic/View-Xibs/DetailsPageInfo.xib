@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21225" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina4_7" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21207"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="none" indentationWidth="10" reuseIdentifier="DetailsPageInfo" rowHeight="121" id="adK-wT-0fI" customClass="DetailsPageInfo" customModule="MuviOnyx" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="441" height="112"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="adK-wT-0fI" id="mhn-ZI-QIT">
+                <rect key="frame" x="0.0" y="0.0" width="441" height="112"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="2" translatesAutoresizingMaskIntoConstraints="NO" id="i5Z-Fl-zcI">
+                        <rect key="frame" x="8" y="8" width="425" height="100"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="4Qu-h3-mxL">
+                                <rect key="frame" x="0.0" y="0.0" width="425" height="37"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Azy-53-AWy">
+                                        <rect key="frame" x="0.0" y="7" width="374" height="23"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="19"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <view contentMode="scaleAspectFill" translatesAutoresizingMaskIntoConstraints="NO" id="doD-tV-Z9z" customClass="MuviDownloadButton" customModule="MuviOnyx" customModuleProvider="target">
+                                        <rect key="frame" x="384" y="0.0" width="37" height="37"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="doD-tV-Z9z" secondAttribute="height" multiplier="1:1" id="rWe-sp-JXU"/>
+                                            <constraint firstAttribute="height" constant="37" id="szN-de-WTy"/>
+                                        </constraints>
+                                        <userDefinedRuntimeAttributes>
+                                            <userDefinedRuntimeAttribute type="color" keyPath="outlineColor">
+                                                <color key="value" systemColor="systemGroupedBackgroundColor"/>
+                                            </userDefinedRuntimeAttribute>
+                                        </userDefinedRuntimeAttributes>
+                                    </view>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstItem="Azy-53-AWy" firstAttribute="centerY" secondItem="4Qu-h3-mxL" secondAttribute="centerY" id="76Q-YB-glb"/>
+                                    <constraint firstItem="doD-tV-Z9z" firstAttribute="top" secondItem="4Qu-h3-mxL" secondAttribute="top" id="DXB-Nd-QYE"/>
+                                    <constraint firstItem="doD-tV-Z9z" firstAttribute="leading" secondItem="Azy-53-AWy" secondAttribute="trailing" constant="10" id="MuM-IO-KkP"/>
+                                    <constraint firstItem="doD-tV-Z9z" firstAttribute="centerY" secondItem="4Qu-h3-mxL" secondAttribute="centerY" id="Ph7-bo-0bU"/>
+                                    <constraint firstItem="Azy-53-AWy" firstAttribute="leading" secondItem="4Qu-h3-mxL" secondAttribute="leading" id="VDi-Gs-3eK"/>
+                                    <constraint firstAttribute="trailing" secondItem="doD-tV-Z9z" secondAttribute="trailing" constant="4" id="fSu-4P-kil"/>
+                                </constraints>
+                            </view>
+                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" translatesAutoresizingMaskIntoConstraints="NO" id="M9Y-Ec-a7v">
+                                <rect key="frame" x="0.0" y="39" width="425" height="61"/>
+                                <subviews>
+                                    <label opaque="NO" multipleTouchEnabled="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Smc-Kd-o5T">
+                                        <rect key="frame" x="0.0" y="0.0" width="425" height="61"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="7bV-ex-tWg">
+                                        <rect key="frame" x="425" y="0.0" width="120" height="61"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="120" id="T2f-an-U7S"/>
+                                        </constraints>
+                                        <inset key="contentEdgeInsets" minX="8" minY="0.0" maxX="8" maxY="0.0"/>
+                                        <state key="normal">
+                                            <color key="titleColor" systemColor="systemOrangeColor"/>
+                                        </state>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </stackView>
+                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" distribution="fillProportionally" translatesAutoresizingMaskIntoConstraints="NO" id="e0Z-cq-L1b">
+                                <rect key="frame" x="0.0" y="100" width="425" height="0.0"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hnk-X6-pJI">
+                                        <rect key="frame" x="0.0" y="0.0" width="141.5" height="0.0"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="uD6-OC-wBU">
+                                        <rect key="frame" x="141.5" y="0.0" width="142" height="0.0"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="aux-kD-OC0">
+                                        <rect key="frame" x="283.5" y="0.0" width="141.5" height="0.0"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                </subviews>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            </stackView>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </stackView>
+                    <button hidden="YES" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="PMg-LA-jG6">
+                        <rect key="frame" x="334" y="8" width="99" height="40"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="40" id="eqq-GV-ARB"/>
+                            <constraint firstAttribute="width" constant="99" id="zTD-Th-mf4"/>
+                        </constraints>
+                        <state key="normal" title="Button"/>
+                    </button>
+                </subviews>
+                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="i5Z-Fl-zcI" secondAttribute="bottom" constant="4" id="3cw-um-qsF"/>
+                    <constraint firstItem="i5Z-Fl-zcI" firstAttribute="top" secondItem="mhn-ZI-QIT" secondAttribute="top" constant="8" id="CMe-08-af7"/>
+                    <constraint firstItem="PMg-LA-jG6" firstAttribute="top" secondItem="mhn-ZI-QIT" secondAttribute="top" constant="8" id="FIu-78-EZT"/>
+                    <constraint firstItem="i5Z-Fl-zcI" firstAttribute="leading" secondItem="mhn-ZI-QIT" secondAttribute="leading" constant="8" id="W24-8q-9HF"/>
+                    <constraint firstAttribute="trailing" secondItem="i5Z-Fl-zcI" secondAttribute="trailing" constant="8" id="YOb-9T-sWI"/>
+                    <constraint firstAttribute="trailing" secondItem="PMg-LA-jG6" secondAttribute="trailing" constant="8" id="abm-3A-Xxj"/>
+                    <constraint firstItem="PMg-LA-jG6" firstAttribute="leading" secondItem="i5Z-Fl-zcI" secondAttribute="trailing" constant="10" id="bZf-b5-mXs"/>
+                </constraints>
+                <variation key="default">
+                    <mask key="subviews">
+                        <exclude reference="PMg-LA-jG6"/>
+                    </mask>
+                </variation>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="oQj-qS-Yvw"/>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="censorRatingLabel" destination="uD6-OC-wBU" id="kgy-5n-mey"/>
+                <outlet property="downloadButton" destination="doD-tV-Z9z" id="wZO-gB-06v"/>
+                <outlet property="durationLabel" destination="hnk-X6-pJI" id="UZe-IV-jCS"/>
+                <outlet property="followButton" destination="7bV-ex-tWg" id="4f7-A3-ziM"/>
+                <outlet property="genreAndfollowStackView" destination="M9Y-Ec-a7v" id="WGt-72-10o"/>
+                <outlet property="genreLabel" destination="Smc-Kd-o5T" id="aLP-7e-RdL"/>
+                <outlet property="nameLabel" destination="Azy-53-AWy" id="aH9-Ab-Abu"/>
+                <outlet property="relaseYearLabel" destination="aux-kD-OC0" id="ryA-cZ-i9u"/>
+                <outlet property="veiwTrailerButton" destination="PMg-LA-jG6" id="QSl-jJ-EWg"/>
+                <outlet property="view" destination="mhn-ZI-QIT" id="7pP-nl-BdH"/>
+            </connections>
+            <point key="canvasLocation" x="56.799999999999997" y="84.107946026986511"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <systemColor name="systemGroupedBackgroundColor">
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemOrangeColor">
+            <color red="1" green="0.58431372549019611" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
